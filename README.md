@@ -2,6 +2,8 @@
 
 **2026年12月4日：先生の指示に合わせた[RAM配置版の追加比較](ram_experiment_v11/README.md)を用意しました．Arduinoでの新しいRAM値は取得待ちです．**
 
+[RAM配置版のレポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word版](ram_experiment_v11/report/report.docx) は，論理RAM容量とRAM版コードでのPC再評価を反映しています．実機RAM・コンパイル結果・時間は未取得と記載しています．
+
 これまでの[報告書PDF](experiment_report_v10/report.pdf)は，旧配置で確認したFlash・静的RAM・速度・精度の記録です．RAM版の結果は分けて取得し，反映します．
 2026年11月27日更新．提出用レポートは用語表と重複説明を削り，句読点を「．」「，」に統一しました．内容を理解するための解説PDFも用意しています．
 図表キャプションは中央揃え・句読点なしです．MSEは小数第2位まで表示し，第3位以降を切り捨てています．元の測定データは保持しています．
@@ -12,7 +14,8 @@
 | やりたいこと | 開く場所 |
 | --- | --- |
 | constを使わずRAMで比較する | [RAM版コードと手順](ram_experiment_v11/README.md) ／ [Arduino用ZIP](ram_experiment_v11/downloads/ram_probe_v11.zip) |
-| 提出用の報告書を見る | [報告書PDF](experiment_report_v10/report.pdf) |
+| RAM配置版の報告書を見る | [RAM版PDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) |
+| 旧配置の報告書・測定記録を見る | [旧版PDF](experiment_report_v10/report.pdf) |
 | 完成版を口頭で説明する練習をする | [口頭説明用PDF](experiment_report_v10/explanation/oral_guide.pdf) |
 | 目的・方法・MSE集計まで確認する | [途中稿PDF（完成版からの抜粋）](experiment_report_v10/draft/report_draft.pdf) |
 | レポートの内容を理解する | [本人用の解説PDF（8ページ）](experiment_report_v10/explanation/guide.pdf) |

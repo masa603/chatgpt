@@ -19,6 +19,10 @@
 #define RAM_NOINLINE
 #endif
 
+// Explicit declarations also support Arduino's sketch prototype generator.
+void modelPredict(float *input,float *output);
+uint32_t timeGroup(int group,double &checksum);
+
 struct RAMBlock { uint8_t *address; size_t bytes; };
 #define RAM_BLOCK(name) {reinterpret_cast<uint8_t *>(ram_model::name), sizeof(ram_model::name)}
 RAMBlock modelBlocks[]={

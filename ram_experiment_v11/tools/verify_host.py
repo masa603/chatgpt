@@ -100,11 +100,18 @@ def execute(command,**kwargs):
 def verify():
     folder=HERE/'ram_probe_v11'
     metadata=json.loads((folder/'conditions.json').read_text())
-    records=[]
+    records=[];fresh_segments=[]
     paths=[PACKAGE/'data'/n for n in ['training135.csv','old_saved_input9.csv','threshold_validation128.csv']]
     paths+=sorted((PACKAGE/'source_snapshot/teacher_result_v10/fresh_readings').glob('capture_*/inputs.csv'))
     for path in paths:
-        with path.open() as f:records+=list(csv.DictReader(f))
+        with path.open() as f:current=list(csv.DictReader(f))
+        if path.parent.name.startswith('capture_'):
+            fresh_segments.append((int(path.parent.name.split('_')[1]),len(records),current))
+        records+=current
+    assert len(fresh_segments)==10 and all(len(rows)==9 for _,_,rows in fresh_segments)
+    with (PACKAGE/'data/physical10_mse_all80.csv').open() as f:
+        original_mse={(int(r['capture_counter']),int(r['H']),r['format']):r for r in csv.DictReader(f)}
+    replay_rows=[]
     cases=np.concatenate([np.array([[r[f'input_{c}'] for c in 'rgb'] for r in records],np.float32),
         np.random.default_rng(42).random((256,3),dtype=np.float32),
         np.array(list(itertools.product([0,1],repeat=3)),np.float32)])
@@ -132,6 +139,18 @@ def verify():
             assert np.allclose(actual[:,:3],expected,rtol=1e-6,atol=1e-6)
             pixels=np.floor(np.clip(expected.astype(float),0,1)*255+.5).astype(int)
             assert np.array_equal(actual[:,3:],pixels)
+            for capture,start,rows in fresh_segments:
+                predicted=actual[start:start+9,3:].astype(int)
+                targets=np.array([[r[f'target_{c}8'] for c in 'rgb'] for r in rows],int)
+                ppm=PACKAGE/f'color_images/capture_{capture:02}/h{h}_{condition["format"].lower()}.ppm'
+                saved_pixels=np.array(ppm.read_text().split()[4:],int).reshape(9,3)
+                assert np.array_equal(predicted,saved_pixels)
+                mse=float(np.mean((predicted-targets)**2))
+                original=float(original_mse[capture,h,condition['format']]['mse_from_received_ppm'])
+                assert abs(mse-original)<1e-12
+                replay_rows.append({'capture':capture,'H':h,'format':condition['format'],'colors':9,
+                    'mse_pc_ram_code':mse,'mse_original_received_ppm':original,'max_rgb8_difference':0,
+                    'scope':'PC_REPLAY_OF_ARCHIVED_PHYSICAL_INPUTS; NO_NEW_SENSOR_CAPTURE'})
             smoke=execute([str(exe),'smoke'])
             assert 'NO_ARDUINO_RAM_MEASUREMENT' in smoke
             optimized=temp/f'optimized_h{h}_{mode}'
@@ -148,6 +167,7 @@ def verify():
                 'max_abs_FP32_error':float(np.max(np.abs(actual[:,:3]-expected))),
                 'asan_ubsan':'PASS','LTO_writable_symbols':'PASS','startup_preserves_every_model_byte':'PASS',
                 'prediction_observes_RAM_write_and_restore':'PASS','saved9_replay':'PASS',
+                'archived_physical90_RGB8_exact':True,
                 'device_ram_bytes':None,'device_timing_us':None})
             print(f'PASS H={h} {condition["format"]}:626 cases,writable data,LTO,replay',flush=True)
         for h,mode in [(50,0),(40,2)]:
@@ -156,6 +176,22 @@ def verify():
             assert r.returncode!=0
     report['files_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
         for p in [folder/'ram_probe_v11.ino',folder/'ram_model_v11.h',folder/'conditions.json']}
+    assert len(replay_rows)==80
+    with (HERE/'pc_replay_mse_all80.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,list(replay_rows[0]),lineterminator='\n');writer.writeheader()
+        writer.writerows(sorted(replay_rows,key=lambda r:(r['capture'],r['H'],r['format'])))
+    summary=[]
+    for h in [40,60,80,100]:
+        for fmt in ['DENSE','CSR']:
+            values=[r['mse_pc_ram_code'] for r in replay_rows if r['H']==h and r['format']==fmt]
+            summary.append({'H':h,'format':fmt,'archived_captures':10,
+                'mean_mse':float(np.mean(values)),'sample_stddev_mse':float(np.std(values,ddof=1)),
+                'min_mse':min(values),'max_mse':max(values),'reads_with_mse_le300':sum(v<=300 for v in values),
+                'scope':'PC_REPLAY_OF_ARCHIVED_PHYSICAL_INPUTS; NOT_DEVICE_RAM_EXECUTION'})
+    with (HERE/'pc_replay_mse_summary.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,list(summary[0]),lineterminator='\n');writer.writeheader();writer.writerows(summary)
+    report['archived_physical90_replayed_in_all8_conditions']=True
+    report['all80_MSE_match_original_received_PPM']=True
     (HERE/'host_verification.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PASS:8 conditions verified on PC;Arduino compile/RAM/run/timing remain pending.')
 

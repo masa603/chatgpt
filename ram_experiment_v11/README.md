@@ -4,6 +4,8 @@
 
 **[Arduino用ZIPをダウンロード](downloads/ram_probe_v11.zip)**
 
+[RAM配置版のレポートPDF](report/report.pdf) ／ [Word](report/report.docx) を追加しました．モデル配列の論理RAM容量，保存済み90入力のPC再評価，未取得の実機測定を区別しています．[PC再評価80個のMSE](pc_replay_mse_all80.csv)と[10回分の集計](pc_replay_mse_summary.csv)も保存しました．
+
 最終V10と同じ40・60・80・100次元，同じFP32重み，同じ枝刈り閾値を使います．変更は保存場所と測定用プログラムです．学習・閾値選択・紙の新規測定は行っていません．旧版は元の記録として残しています．
 
 ## 最初にすること
@@ -107,4 +109,4 @@ python3 ram_experiment_v11/tools/verify_host.py
 python3 ram_experiment_v11/tools/verify_tools.py
 ```
 
-再生成と数値検査にはNumPyとg++が必要です．Arduino IDEでの手動検証と，自動コンパイル用スクリプトは再学習を行いません．旧レポートの本文・測定値は変更せず，RAM版の結果を受け取ってから追加します．
+再生成と数値検査にはNumPyとg++が必要です．Arduino IDEでの手動検証と，自動コンパイル用スクリプトは再学習を行いません．旧レポートの本文・測定値は変更せず，RAM版レポートを別に作成しています．実機結果は受領後に反映します．レポートは`python3 ram_experiment_v11/tools/build_report.py`で再作成できます．

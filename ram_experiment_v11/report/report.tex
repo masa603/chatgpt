@@ -1,0 +1,924 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Noto Serif CJK JP}
+  \setsansfont[]{Noto Sans CJK JP}
+  \setmonofont[]{Noto Sans Mono CJK JP}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{needspace,etoolbox}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.15}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\renewcommand{\CommentTok}[1]{\textcolor[rgb]{0.25,0.25,0.25}{#1}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{22mm}
+{\Large アジャイルワーク2　実験報告書（RAM配置版）\par}
+\vspace{24mm}
+\rule{0.88\linewidth}{0.7pt}\par
+\vspace{9mm}
+{\Huge\bfseries 枝刈り・CSRによる\par 色補正モデルのRAM容量削減\par}
+\vspace{9mm}
+\rule{0.88\linewidth}{0.7pt}\par
+\vfill
+\renewcommand{\arraystretch}{1.6}
+{\large
+\begin{tabular}{rl}
+学籍番号 & 25G1017 \\
+氏名 & 岩澤大心 \\
+作成日 & 2026年12月4日\end{tabular}
+}
+\vspace*{25mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+\section{はじめに}\label{ux306fux3058ux3081ux306b}
+
+\subsection{背景と課題}\label{ux80ccux666fux3068ux8ab2ux984c}
+
+色読取装置では，センサの読取値をニューラルネットワークで補正する．Arduinoのようなマイコンは，実行時の変数やモデルを保持するRAM（Random
+Access
+Memory）の容量が限られる．本モデルは隠れ層を2層もち，各層の大きさHを増やすと隠れ層間だけで
+\(H^2\)
+個の重みを必要とする．全重みを保存・計算する密行列形式（Dense）では，Hの拡大に伴うRAM使用量と演算量の増加が課題となる．
+
+\subsection{採用手法と目的}\label{ux63a1ux7528ux624bux6cd5ux3068ux76eeux7684}
+
+そこで，絶対値の小さい重みを0にする枝刈りと，非ゼロ重みを位置情報とともに保存する圧縮行格納形式（Compressed
+Sparse
+Row：CSR）を採用した．通常配列に0を残すだけでは領域が減らないため，CSRで0の格納を省き，残った重みだけで積和計算を行う．重み・バイアス・CSR索引は変更可能なRAM配列として実装した．
+
+本実験の目的は，RAMにモデルを置く場合の必要容量と搭載可否を調べ，推論時間・補正精度との関係を評価することである．平均二乗誤差（Mean
+Squared
+Error：MSE）のDenseに対する増加5\%以下を精度維持の条件とし，MSE300以下も別に判定した．
+
+\subsection{比較の構成}\label{ux6bd4ux8f03ux306eux69cbux6210}
+
+Hを40・60・80・100とし，Denseと枝刈り＋CSRの計8条件を比較する構成とした．入出力は赤・緑・青（Red，Green，Blue：RGB）の3成分である．精度は，保存した9色×10回の実測入力を，同一の固定モデルをもつRAM版コードでパーソナルコンピュータ（Personal
+Computer：PC）上から再評価した．実機のRAM・搭載可否・速度は，1条件ずつ含む同じ構成のスケッチで取得する．
+
+\Needspace{14\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics{figures/comparison_flow.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図1　同一入力による比較
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+データ・操作
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+学習 & 過去の実測135行：3×3チャート111行，6×4チャート24行 \\
+閾値選択 & 別の8×8チャートを2回読んだ128入力と，学習内9入力 \\
+精度評価 & 保存済みの3×3チャート10回分，計90入力をRAM版コードでPC再生 \\
+容量評価 & RAMに置く数値配列の手計算と，単独ビルドの静的RAM表示 \\
+速度評価 & 保存済み実測9入力を使う単独条件の計時 \\
+\end{longtable}
+
+10回分の評価入力は学習・閾値選択に追加していない．色自体は学習時と同じであり，未知色の独立した最終評価ではない．
+
+\section{仕組みと計算方法}\label{ux4ed5ux7d44ux307fux3068ux8a08ux7b97ux65b9ux6cd5}
+
+\subsection{ネットワークと学習}\label{ux30cdux30c3ux30c8ux30efux30fcux30afux3068ux5b66ux7fd2}
+
+センサの読取値を黒白校正で正規化し，3−H−H−3の全結合ネットワークへ入力した．隠れ層の活性化関数はRectified
+Linear
+Unit（ReLU）とした．図2は層の構成と，計算単位1個の処理を示す模式図である．Hは各隠れ層の計算単位数であり，入力・出力はRGBの3成分である．
+
+\Needspace{18\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/theory_network.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図2　ネットワークと計算単位
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+RGB成分cの読取値を \(v_c\)，黒・白の校正値を \(v_{B,c},v_{W,c}\)
+とすると，入力は式\hyperref[eq:normalization]{(1)}で求める．clipは範囲外の値を0または1へ収める処理である．
+
+\begin{equation}\label{eq:normalization}
+x_c=\operatorname{clip}_{[0,1]}\left(\frac{v_c-v_{B,c}}{v_{W,c}-v_{B,c}}\right)
+\end{equation}
+
+重みは接続ごとに入力へ掛ける係数，バイアスは各計算単位へ加える調整値である．最初の隠れ層の計算単位1個では，式\hyperref[eq:affine]{(2)}のように入力と重みの積を合計する．例えば入力(0.7,0.2,0.1)，重み(0.5,−0.2,0.3)，バイアス0.01なら，合計は0.35となる．これは仕組みの説明用の値である．
+
+\begin{equation}\label{eq:affine}
+z=w_Rx_R+w_Gx_G+w_Bx_B+b
+\end{equation}
+
+全計算単位を行列でまとめたものが式\hyperref[eq:network]{(3)}である．\(W_1,W_2,W_3\)
+の大きさは順に \(H\times3,H\times H,3\times H\) となる．
+
+\begin{equation}\label{eq:network}
+\begin{aligned}
+\boldsymbol h_1&=\operatorname{ReLU}(W_1\boldsymbol x+\boldsymbol b_1),\\
+\boldsymbol h_2&=\operatorname{ReLU}(W_2\boldsymbol h_1+\boldsymbol b_2),\\
+\boldsymbol y&=W_3\boldsymbol h_2+\boldsymbol b_3
+\end{aligned}
+\end{equation}
+
+隠れ層には式\hyperref[eq:relu]{(4)}を用い，負の値を0にする．非線形処理を挟むことで，複数の線形変換だけでは表せない入力と出力の関係を学習できる．出力層は線形とし，評価時にクリップする．
+
+\begin{equation}\label{eq:relu}
+\operatorname{ReLU}(z)=\max(0,z)
+\end{equation}
+
+図3はPCでの学習の流れである．色の誤差とL1ノルムを用いた正則化（L1正則化）{[}1{]}から損失を計算し，\texttt{backward()}で勾配を求め，Adam（Adaptive
+Moment
+Estimation）で重み・バイアスを更新する．学習時は正解RGBを255で割った尺度を使用した．
+
+\Needspace{18\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/theory_learning.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図3　学習と損失の関係
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+損失は式\hyperref[eq:loss]{(5)}とした．\(E_i\)
+は学習行iのRGB誤差の平均，\(a_i>0\) はその行の重要度，\(M=135\)
+は学習行数である．前半は行の重要度付き平均，後半はL1正則化であり，重要度
+\(a_i\) とモデルの重み \(W\) は区別する．
+
+\begin{equation}\label{eq:loss}
+\begin{aligned}
+E_i&=\frac13\sum_{c\in\{R,G,B\}}\rho_\beta(\widehat y_{i,c}-t_{i,c}),\\
+\mathcal L&=\frac{\sum_{i=1}^{M}a_iE_i}{\sum_{i=1}^{M}a_i}
++\lambda\sum_{\ell=1}^{3}\sum_{j,k}|(W_\ell)_{jk}|,\qquad\lambda=10^{-6}
+\end{aligned}
+\end{equation}
+
+RGB誤差には式\hyperref[eq:smooth-l1]{(6)}のSmooth
+L1{[}5{]}を用いた．\(e\)
+は予測と正解の差である．小さい誤差では二乗，大きい誤差では直線的に損失が増え，一部の大きな残差の影響を抑える．\(\beta=0.05\)
+はその切替値である．
+
+\begin{equation}\label{eq:smooth-l1}
+\rho_\beta(e)=\begin{cases}e^2/(2\beta)&(|e|<\beta),\\|e|-\beta/2&(|e|\geq\beta),\end{cases}\qquad \beta=0.05
+\end{equation}
+
+L1項は3層の重みの絶対値を足し，大きな重みへ罰則を与える．層番号を
+\(\ell\)，行列内の位置をj,kとし，バイアスは罰則の対象から除いた．小さな重みを作る方向に作用するが，重みを実際に0へ変更する処理は次節の枝刈りで行う．
+
+\subsection{枝刈りとCSR}\label{ux679dux5208ux308aux3068csr}
+
+枝刈り{[}2{]}では，学習後の重みへ式\hyperref[eq:pruning]{(7)}を適用する．\(\tau\)
+は閾値であり，絶対値が小さい重みを0にする．バイアスは変更しない．
+
+\begin{equation}\label{eq:pruning}
+w^{(\tau)}=\begin{cases}0&(|w|<\tau),\\w&(|w|\geq\tau)\end{cases}
+\end{equation}
+
+図4は閾値0.05を用いた説明例である．0.03や−0.02は0になり，0.5や−0.2は残る．実験で採用した閾値は表3に示す．枝刈りの
+\(\tau\) と，Smooth L1の \(\beta\) は用途が異なる．
+
+\Needspace{14\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics[width=0.98\textwidth,height=\textheight]{figures/theory_pruning_csr.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図4　枝刈りとCSR変換
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+0を配列に残したままでは保存領域が必要なため，非ゼロ重みだけをCSR{[}3{]}で保存する．\texttt{values}
+は重みの値，\texttt{col} は元の列番号，\texttt{row}
+は各行の開始位置と終端を表す．図4の \texttt{row={[}0,1,3{]}}
+では，行0にvaluesの0番，行1に1〜2番を使う．列番号を使えば，省略した0の位置も含めて元と同じ積和計算ができる．
+
+CSR変換は枝刈り後の行列を表現し直す処理であり，精度への影響は枝刈り前のDenseとの比較で確認する．3層の非ゼロ重み数をKとしたとき，式\hyperref[eq:sparsity]{(8)}は重みを0にした割合を表す．
+
+\begin{equation}\label{eq:sparsity}
+S=1-\frac{K}{H^2+6H}
+\end{equation}
+
+\subsection{メモリ容量の手計算}\label{ux30e1ux30e2ux30eaux5bb9ux91cfux306eux624bux8a08ux7b97}
+
+図2の各接続に重みが1個ずつあるため，Denseの重み数は \(N_w=3H+H^2+3H\)
+となる．各計算単位のバイアスは \(N_b=2H+3\)
+個である．32ビット単精度浮動小数点形式（32-bit Floating
+Point：FP32）は1個4
+byteなので，式\hyperref[eq:dense-bytes]{(9)}で配列容量を求める．
+
+\begin{equation}\label{eq:dense-bytes}
+B_{\mathrm{Dense}}=4(N_w+N_b)=4(H^2+8H+3)\quad[\mathrm{byte}]
+\end{equation}
+
+CSRは非ゼロ重みK個をFP32，列番号を符号なし8ビット整数（uint8），行開始位置を符号なし16ビット整数（uint16）で保存する．容量はそれぞれ4K，K，\(2(2H+6)\)
+byteとなる．行位置の個数は各層の行数に終端を1個ずつ足した
+\((H+1)+(H+1)+(3+1)=2H+6\)
+個である．バイアスを全て残すと，総容量は式\hyperref[eq:csr-bytes]{(10)}となる．
+
+\begin{equation}\label{eq:csr-bytes}
+\begin{aligned}
+B_{\mathrm{CSR}}&=4K+K+2(2H+6)+4(2H+3)\\
+&=5K+12H+24\quad[\mathrm{byte}]
+\end{aligned}
+\end{equation}
+
+H60では重み3,960個，バイアス123個，枝刈り後K=1,141個なので，式\hyperref[eq:h60-capacity]{(11)}のように計算できる．CSR行位置は61＋61＋4＝126個で252
+byte，バイアスは123個で492 byteである．
+
+\begin{equation}\label{eq:h60-capacity}
+\begin{aligned}
+B_{\mathrm{Dense}}&=4(60^2+8\cdot60+3)=16,332,\\
+B_{\mathrm{CSR}}&=4,564+1,141+252+492=6,449,\\
+R_B&=100(1-6,449/16,332)=60.51\%
+\end{aligned}
+\end{equation}
+
+\Needspace{10\baselineskip}
+
+全HのCSR配列の内訳を示す．単位はbyteである．
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+H & 非ゼロ重み & 列番号 & 行位置 & バイアス & 合計byte \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & 1,880 & 470 & 172 & 332 & 2,854 \\
+60 & 4,564 & 1,141 & 252 & 492 & 6,449 \\
+80 & 6,596 & 1,649 & 332 & 652 & 9,229 \\
+100 & 9,496 & 2,374 & 412 & 812 & 13,094 \\
+\end{longtable}
+
+CSRでは位置情報も保存するため，非ゼロ重みが多いと容量が減らない．\(B_{\mathrm{CSR}}<B_{\mathrm{Dense}}\)
+を整理した式\hyperref[eq:capacity-condition]{(12)}を，採用した4条件は全て満たす．
+
+\begin{equation}\label{eq:capacity-condition}
+5K<4H^2+20H-12
+\end{equation}
+
+この計算はRAMに置く数値配列のみを対象とする．構造体・アラインメント・Arduinoの共通変数を含む静的RAMは，Arduinoの統合開発環境（Integrated
+Development Environment：IDE）の表示で別に取得する．
+
+\subsection{評価指標}\label{ux8a55ux4fa1ux6307ux6a19}
+
+出力を0〜1へクリップし，255倍して四捨五入した整数RGBで評価した．9色の補正値
+\(y\) と正解 \(t\)
+から，式\hyperref[eq:mse]{(13)}でMSEを求める．9色×RGBの3成分で，比較数は27個となる．
+
+\begin{equation}\label{eq:mse}
+\mathrm{MSE}=\frac{1}{27}\sum_{i=1}^{9}\sum_{c\in\{R,G,B\}}(y_{i,c}-t_{i,c})^2
+\end{equation}
+
+説明例として，1色の正解が(255,0,0)，予測が(245,10,5)で，残り8色が一致した場合，二乗誤差の合計は225，MSEは
+\(225/27=8.33\ldots\) となる．MSEは小さいほど正解に近い．
+
+各回のMSEを \(m_r\)
+とし，式\hyperref[eq:statistics]{(14)}で10回平均と標本標準偏差（Standard
+Deviation：SD）を算出した．平均で誤差の大きさ，SDで読取ごとのばらつきを評価する．
+
+\begin{equation}\label{eq:statistics}
+\overline m=\frac1{10}\sum_{r=1}^{10}m_r,\qquad
+s_m=\sqrt{\frac1{9}\sum_{r=1}^{10}(m_r-\overline m)^2}
+\end{equation}
+
+MSE・標本SD・対応差は小数第2位まで表示し，第3位以降を切り捨てる．集計・増加率の計算には切り捨て前の値を使用する．
+
+同じ読取回における差を式\hyperref[eq:paired-difference]{(15)}で求める．正の値はCSRで誤差が増えたことを示す．
+
+\begin{equation}\label{eq:paired-difference}
+d_r=m_{r,\mathrm{CSR}}-m_{r,\mathrm{Dense}}
+\end{equation}
+
+MSE増加率は式\hyperref[eq:mse-change]{(16)}で求め，5\%以下を精度維持の条件とした．各回の割合を平均するのではなく，両方式の10回平均を比較する．
+
+\begin{equation}\label{eq:mse-change}
+R_{\mathrm{MSE}}=100\left(\frac{\overline m_{\mathrm{CSR}}}{\overline m_{\mathrm{Dense}}}-1\right)\quad[\%]
+\end{equation}
+
+容量Bと推論時間Tの削減率は式\hyperref[eq:reductions]{(17)}で算出した．いずれもDenseを基準とし，正の値が容量・時間の削減を表す．
+
+\begin{equation}\label{eq:reductions}
+R_B=100\left(1-\frac{B_{\mathrm{CSR}}}{B_{\mathrm{Dense}}}\right),\qquad
+R_T=100\left(1-\frac{T_{\mathrm{CSR}}}{T_{\mathrm{Dense}}}\right)\quad[\%]
+\end{equation}
+
+\section{実験方法}\label{ux5b9fux9a13ux65b9ux6cd5}
+
+独立変数はHと方式，従属変数はMSE・モデル配列の必要RAM・静的RAM・搭載可否・推論時間とした．同じHでは元モデル・入力・RGB丸め・対象ボードをそろえた．H間では追加学習前の重みも異なる．
+
+\subsection{装置と実行環境}\label{ux88c5ux7f6eux3068ux5b9fux884cux74b0ux5883}
+
+対象ボードのRAMはStatic Random Access
+Memory（SRAM）である．保存済み実測入力を採取した装置では，発光ダイオード（Light
+Emitting
+Diode：LED）を順番に点灯させ，光センサで紙の反射を読み取った．装置条件を示す．
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+項目 & 条件 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ボード & Arduino UNO R4 WiFi \\
+主マイコン・クロック & Renesas RA4M1，48 MHz \\
+公称SRAM & 32,768 byte \\
+センサ & A0に接続した光センサ，型番未確認 \\
+LED & R:D8，G:D6，B:D7，analogWrite 255／0 \\
+読取 & 各チャンネル10サンプル平均，サンプル間2 ms，点灯後10 ms待機 \\
+操作 & シリアル9600 bps \\
+最終学習 & Python 3.12，PyTorch 2.8.0，NumPy 2.3.5 \\
+RAM版の数値検査 & PCのg++，FP32の積和順をそろえて照合 \\
+\end{longtable}
+
+紙は手で支え，照明を同じ状態に保つ手順で採取した．距離・角度・照度の数値記録はない．図5に回路図を示す．グラウンド（Ground：GND）は共通とした．
+
+\Needspace{22\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics[width=1\textwidth,height=\textheight]{figures/circuit.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図5　回路図
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+\subsection{学習データと正解画像}\label{ux5b66ux7fd2ux30c7ux30fcux30bfux3068ux6b63ux89e3ux753bux50cf}
+
+学習には実測135行を使用した．3×3分111行の教師値と評価にはresult.ppmを使用し，6×4分24行は配布Notebookの教師値を使用した．
+
+各Hは同じHのV9重みから40,000回追加更新した．乱数シード（seed）42，Adam，コサインアニーリング（Cosine
+Annealing）による学習率0.0005→0.000005とした．色・校正グループの行数や，過去入力の整合度に基づく正の行重要度を使用した．
+
+入力変動への対処として，3×3入力の50\%にRGB別の利得（gain）0.75〜1.30と加算補正値（offset）を加えた．灰・白には30\%の確率で共通gain
+0.5〜1.15を適用した．offset幅は学習入力間の距離から定めた．この拡張は学習中の変換であり，物理測定回数には含めない．RAM版への変更では，重みの再学習・教師値の変更・閾値の再選択は行っていない．
+
+\subsection{RAM配置と実装アルゴリズム}\label{ramux914dux7f6eux3068ux5b9fux88c5ux30a2ux30ebux30b4ux30eaux30baux30e0}
+
+\texttt{ram\_probe\_v11.ino}と\texttt{ram\_model\_v11.h}を使用した．Hと方式の指定により，1モデルだけを含むスケッチをコンパイルする．Denseの重み・バイアス，CSRの非ゼロ値・列番号・行位置・バイアスは，\texttt{const}を付けない通常配列とした．両方式ともFP32である．
+
+GNUコンパイラの属性でモデル配列を書き込み可能なデータ領域へ置き，\texttt{prepareRAM()}でSRAM範囲内のアドレスと配列容量合計を確認する．初期化値は起動時にRAMへ展開される．準備段階で同じバイトを書き戻し，値を保ったまま変更可能な配列を保持する．この処理は計時に含めない．
+
+\texttt{modelPredict()}が3層を計算し，CSRでは\texttt{sparseLayer()}が残った接続だけを積和計算する．隠れ層だけにReLUを適用し，中間値は各方式共通の\texttt{float{[}100{]}}2本へ保持する．\texttt{rgb8()}は出力を0〜1へクリップして255倍し，四捨五入した整数RGBを求める．
+
+\texttt{replaySavedInput()}は保存入力9色の出力を固定参照値と比較し，Portable
+Pixmap（PPM）画像とMSEを表示する．\texttt{timeGroup()}は100推論分を計時し，\texttt{runBenchmark()}は準備運転と5組の集計を行う．関数内の処理は付録の説明付きコードに示す．
+
+\subsection{枝刈り閾値の選択}\label{ux679dux5208ux308aux95beux5024ux306eux9078ux629e}
+
+学習済み重みの絶対値を並べ，隣接する異なる値の中間を候補とした．検証128入力でMSE増加5\%以下，Denseより小容量，学習内V8の9入力でMSE300以下を満たす候補から最小容量を選び，評価入力の10回採取前に固定した．
+
+以下は選択に使った入力の結果である．検証2回目には異なる6色が同じ(0,0,0)入力になる問題があり，選択は暫定として扱った．
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+H & 検証Dense MSE & 検証CSR MSE & 変化率 & 学習内9入力CSR MSE \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & 5012.20 & 4715.84 & -5.91\% & 277.51 \\
+60 & 5226.80 & 5292.58 & +1.26\% & 260.18 \\
+80 & 5135.43 & 4553.44 & -11.33\% & 259.25 \\
+100 & 5237.21 & 4632.38 & -11.55\% & 290.37 \\
+\end{longtable}
+
+\subsection{保存済み実測入力による精度評価}\label{ux4fddux5b58ux6e08ux307fux5b9fux6e2cux5165ux529bux306bux3088ux308bux7cbeux5ea6ux8a55ux4fa1}
+
+3×3チャートを新しく読み取った10回分の生の読取値（RAW）・黒白校正値・正規化入力を使用した．各回で黒b・白wを登録し，赤・緑・青・黄・水色・紫・黒・灰・白を順に読んだ．反復単位は9色を読み終える1回であり，内部10サンプル平均と区別した．第2回は高誤差だったが操作ミスの申告はなく，全10回を集計した．
+
+この採取済み90入力を，固定V10の数値をもつRAM版推論コードへPC上で与え，8条件の計80MSEを再計算した．同じ入力を全条件で共有し，元の受領PPMとも照合した．本稿の精度表はこのPC再評価であり，RAM配置版で紙を新しく10回読んだ結果ではない．
+
+\subsection{静的RAM・搭載可否・速度の確認方法}\label{ux9759ux7684ramux642dux8f09ux53efux5426ux901fux5ea6ux306eux78baux8a8dux65b9ux6cd5}
+
+単独スケッチを8条件でコンパイルし，IDEの静的RAM表示と成否を条件別に記録する．上限超過は削減対象の搭載限界として扱い，コードの不具合による失敗と区別する．自動処理の\texttt{run\_ram\_builds.py}は，成功した実行形式（Executable
+and Linkable
+Format：ELF）を保存し，モデル配列のアドレス・サイズ・書込属性も確認する．コンパイルの成功と実機での動作確認は別に記録する．
+
+動作できる条件の速度は，10推論のウォームアップ後，保存入力で100推論×5組を計時する．\texttt{micros()}で終了と開始の差を求め，100で割った時間の平均と標本SDを算出する．計時には入力選択・推論・チェックサム加算を含み，センサ・シリアル表示・MSE・RAM準備処理を除く．モデルごとに別のスケッチを用いる．
+
+RAM版の実機ビルドログ・RAM表示・実行時間は本稿作成時点では未取得である．結果では配列の手計算と実機の取得状況を分け，既存の異なる保存配置の速度は参考値として区別する．
+
+\subsection{計画から変更した実装とその理由}\label{ux8a08ux753bux304bux3089ux5909ux66f4ux3057ux305fux5b9fux88c5ux3068ux305dux306eux7406ux7531}
+
+入力変動へ対応するため，学習データを33組から135行へ増やし，gain・offsetのデータ拡張と重み付きSmooth
+L1を使用した．全行を正の重要度で残し，評価には整数RGBのMSEを用いた．3×3の教師値と評価にはresult.ppmを使用した．
+
+Hの増加による変化を調べるため，40・60に80・100を追加した．H50は未実施である．実行メモリの制約を評価するため，固定モデルの配列を変更可能なRAM配列として出力した．
+
+最終測定日に別チャートを用意できなかったため，独立した最終チャート評価から，同じチャートの新規10回読取へ変更した．RAM版ではこの実測入力を再利用し，保存方法の変更による数値の一致をPCで確認した．未知色への汎化性能は検証していない．
+
+\section{結果}\label{ux7d50ux679c}
+
+\subsection{実測入力10回分のPC再評価MSE}\label{ux5b9fux6e2cux5165ux529b10ux56deux5206ux306epcux518dux8a55ux4fa1mse}
+
+RAM版コードで再計算した80MSEと2,160
+RGB成分は，元の実測入力に対する受領結果と一致した．表1は各回9色のMSEを全10回で集計した値である．
+
+\Needspace{15\baselineskip}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+表1　保存済み実測入力10回分のPC再評価
+
+\par\endgroup
+
+\begin{longtable}[]{@{}llrrrrr@{}}
+\toprule\noalign{}
+H & 方式 & 平均MSE & 標本SD & 最小 & 最大 & 300以下の回数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & DENSE & 319.56 & 903.46 & 5.29 & 2889.14 & 9/10 \\
+40 & CSR & 452.04 & 923.64 & 112.70 & 3078.33 & 9/10 \\
+60 & DENSE & 238.33 & 738.23 & 1.22 & 2339.37 & 9/10 \\
+60 & CSR & 493.51 & 814.80 & 177.18 & 2811.55 & 9/10 \\
+80 & DENSE & 231.68 & 646.48 & 1.25 & 2069.25 & 9/10 \\
+80 & CSR & 465.72 & 683.36 & 202.44 & 2407.85 & 8/10 \\
+100 & DENSE & 260.42 & 643.68 & 2.44 & 2063.62 & 8/10 \\
+100 & CSR & 651.92 & 694.07 & 318.85 & 2576.07 & 0/10 \\
+\end{longtable}
+
+平均MSE300以下はDenseのH60・80・100だった．CSRは全Hで平均300を超え，H100は全回で300を超えた．H100
+Denseの精度値はPCでの再評価であり，32
+KBの実機RAMへ搭載して実行できたことを意味しない．
+
+\Needspace{10\baselineskip}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+表2　同じ入力回におけるCSR−Denseの差
+
+\par\endgroup
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+H & 平均差 & 差の標本SD & 平均MSEの相対増加 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & 132.47 & 25.44 & +41.46\% \\
+60 & 255.17 & 79.33 & +107.06\% \\
+80 & 234.04 & 45.73 & +101.02\% \\
+100 & 391.50 & 68.45 & +150.33\% \\
+\end{longtable}
+
+全H・全10回でCSRのMSEがDenseを上回り，平均MSE増加率は41.46〜150.33\%となった．精度維持の条件である増加5\%以下は達成しなかった．
+
+\Needspace{28\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics{figures/pc_replay_mse.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図6　保存済み実測入力のPC再評価（縦軸は対数目盛　破線は目標300）
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+\subsection{モデル配列の必要RAM}\label{ux30e2ux30c7ux30ebux914dux5217ux306eux5fc5ux8981ram}
+
+非ゼロ要素数（Number of
+Nonzeros：NNZ）は，ここでは残した重み数を示す．表3の容量は，モデルの数値配列をRAMに置くための論理容量である．構造体・共通変数・配置調整・実行時スタックを含む総使用量と区別する．
+
+\Needspace{10\baselineskip}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+表3　枝刈り閾値とモデル配列の論理RAM容量
+
+\par\endgroup
+
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+H & 閾値 & NNZ & 疎性 & Dense byte & CSR byte & 削減率 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & 0.06084981 & 470 & 74.46\% & 7,692 & 2,854 & 62.90\% \\
+60 & 0.05434179 & 1141 & 71.19\% & 16,332 & 6,449 & 60.51\% \\
+80 & 0.04554720 & 1649 & 76.03\% & 28,172 & 9,229 & 67.24\% \\
+100 & 0.05893202 & 2374 & 77.60\% & 43,212 & 13,094 & 69.70\% \\
+\end{longtable}
+
+モデル配列は60.51〜69.70\%減った．H60は16,332→6,449
+byteで60.51\%削減した．最小容量はH40 CSRの2,854
+byte，最大削減率はH100の69.70\%だった．
+
+\Needspace{20\baselineskip}
+
+\noindent\begin{minipage}{\linewidth}
+
+\includegraphics{figures/model_ram_capacity.png}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+図7　モデル配列の論理RAM容量（破線はボードのRAM総容量）
+
+\par\endgroup\vspace*{12pt}
+
+\end{minipage}
+
+\subsection{実機RAMと搭載可否}\label{ux5b9fux6a5framux3068ux642dux8f09ux53efux5426}
+
+\Needspace{14\baselineskip}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+表4　RAM版の実機ビルド結果の取得状況
+
+\par\endgroup
+
+\begin{longtable}[]{@{}llrrl@{}}
+\toprule\noalign{}
+H & 方式 & モデル配列 byte & IDE静的RAM byte & ビルド結果 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & DENSE & 7,692 & 未取得 & 未取得 \\
+40 & CSR & 2,854 & 未取得 & 未取得 \\
+60 & DENSE & 16,332 & 未取得 & 未取得 \\
+60 & CSR & 6,449 & 未取得 & 未取得 \\
+80 & DENSE & 28,172 & 未取得 & 未取得 \\
+80 & CSR & 9,229 & 未取得 & 未取得 \\
+100 & DENSE & 43,212 & 未取得 & 未取得 \\
+100 & CSR & 13,094 & 未取得 & 未取得 \\
+\end{longtable}
+
+H100 Denseは，モデル配列43,212 byteだけでRAM総容量32,768 byteを10,444
+byte超える．したがって，この全配列を同時に保持する構成では搭載できない．これは容量計算による判定であり，実際のコンパイルエラーログとは区別する．
+
+H80 Denseの配列は28,172 byteで，配列だけを引いた残りは4,596
+byteとなる．ここへ共通変数・メタデータ・中間配列等が加わるため，搭載可否は実際のビルドと実行で判定する．CSRの配列はいずれも32,768
+byte未満だが，同様に実機確認が必要である．
+
+中間配列は\texttt{float{[}100{]}}2本で宣言上800
+byteである．関数内の配列はIDEの静的RAM表示に含まれず，残りRAMは実際に使ったスタック量ではない．最大スタック使用量は未測定である．
+
+\subsection{推論時間と数値検査}\label{ux63a8ux8ad6ux6642ux9593ux3068ux6570ux5024ux691cux67fb}
+
+RAM版の実機推論時間は未取得である．比較対象として，保存場所を変更する前の固定V10について実機で取得済みの時間を参考値として示す．表5の短縮率をRAM版の実測効果として扱わない．
+
+\Needspace{10\baselineskip}
+
+\begingroup\centering\setlength{\parindent}{0pt}
+
+表5　旧保存配置で取得した実機推論時間の参考値（µs/推論）
+
+\par\endgroup
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+H & Dense 平均±SD & CSR 平均±SD & 時間短縮率 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & 465.262 ± 0.0179 & 305.834 ± 0.0913 & 34.27\% \\
+60 & 945.648 ± 0.0217 & 671.674 ± 0.0799 & 28.97\% \\
+80 & 1593.368 ± 0.0192 & 956.212 ± 0.2984 & 39.99\% \\
+100 & 2408.160 ± 0.0158 & 1348.392 ± 0.2527 & 44.01\% \\
+\end{longtable}
+
+上表は保存9入力，10推論の準備後に100推論×5組を計時したものだが，RAM版とは保存配置と単独スケッチ構成が異なる．RAM版の速度は，その配置で実行可能な条件について取得する．
+
+PCでは8条件それぞれ626入力についてFP32出力と整数RGBを検査した．検査入力は学習135，保存9，検証128，実測10回分90，乱数256，0・1の端点8である．整数RGBは全ケースで一致した．最適化後もモデル配列が書込可能なデータ領域に保持され，書き換えたバイアスが推論に反映され，復元後に元へ戻ることを確認した．これらはPCでの検査であり，ArduinoでのRAM使用量や動作確認とは別である．
+
+\section{おわりに}\label{ux304aux308fux308aux306b}
+
+\subsection{考察}\label{ux8003ux5bdf}
+
+\subsubsection{RAM容量と搭載限界}\label{ramux5bb9ux91cfux3068ux642dux8f09ux9650ux754c}
+
+通常配列とCSRをともにRAMへ置くと，モデル配列の必要容量は式\hyperref[eq:dense-bytes]{(9)}・式\hyperref[eq:csr-bytes]{(10)}で比較できる．H60では16,332→6,449
+byte，H100では43,212→13,094 byteとなった．H100 Denseは配列だけで32
+KBを超えるため，RAMへのモデル搭載という目的に対して圧縮が必要になる．
+
+一方，モデル配列の削減率は，プログラム全体の静的RAM削減率とは同じではない．配列以外の構造体や共通変数が加わり，関数内の中間配列は静的RAM表示とは別に使われる．総使用量と搭載限界の確定には，ビルド結果と実行確認が必要である．
+
+\subsubsection{演算量と速度}\label{ux6f14ux7b97ux91cfux3068ux901fux5ea6}
+
+重みと入力の掛け算はDenseで \(H^2+6H\)
+回，CSRでK回となる．H60では3,960→1,141回で71.19\%減った．ただし，CSRには列・行の位置情報を読む処理も加わるため，演算数の削減率だけで実行時間を決められない．旧配置の速度改善は確認済みだが，RAM版の速度へその数値を転用できない．
+
+\subsubsection{精度と読取のばらつき}\label{ux7cbeux5ea6ux3068ux8aadux53d6ux306eux3070ux3089ux3064ux304d}
+
+同じ固定モデルと入力であれば，RAM版コードのPC再評価も元の出力と一致した．保存方法の変更によって，枝刈りで削った情報が回復するわけではない．H60の平均MSEは238.33→493.51となり，CSRでは255.17増加した．全Hで増加5\%以下を満たさなかったため，今回の閾値では容量削減と精度維持を両立できていない．
+
+第2回は全条件で誤差が大きく，平均とSDに強く影響した．H60
+Denseの最小は1.22，最大は2,339.37，標本SDは738.23だった．青・水色などの読取入力も他の回と異なった．校正・照射・紙の位置・センサ応答が原因候補だが，定量記録がなく支配的な原因は特定できない．操作ミスの申告がなく，全10回を保持した．
+
+\subsubsection{評価範囲}\label{ux8a55ux4fa1ux7bc4ux56f2}
+
+精度評価は同じ学習チャートの読取入力を使ったもので，未知色への性能は検証していない．Hごとに追加学習前の重みも異なるため，H単独の効果とは断定できない．H50，実機の最大スタック量，各方式の最終的な搭載限界は未測定である．
+
+\subsection{結論}\label{ux7d50ux8ad6}
+
+重み・バイアス・CSR索引を変更可能なRAM配列として実装した．モデル配列の必要RAMは60.51〜69.70\%削減でき，H100
+Denseは容量計算から32 KB
+RAMに収まらないことが分かった．保存済み実測入力のPC再評価では元の80MSEと一致したが，CSRの平均MSE300以下と，Denseに対する増加5\%以下は達成しなかった．
+
+RAM版の実機静的RAM・コンパイル結果・推論時間は未取得であり，総RAMの削減効果と実機搭載範囲の確定は残っている．配列の理論容量，PCでの数値一致，実機の結果を分けて評価する必要がある．
+
+\subsection{今後の改善}\label{ux4ecaux5f8cux306eux6539ux5584}
+
+まずRAM版の8条件をコンパイルし，上限超過は元ログ付きで記録する．実行可能な条件はRAMアドレスと出力一致を確認し，保存入力で時間を再測定する．最大スタック量とリンカマップも記録する．中間配列を各Hへ合わせれば宣言上800
+byteから \(8H\) byteへ減らせるが，これは未実装である．
+
+精度については，閾値の引下げ，層別の選択，削った接続を0に固定した再学習を検討する．設定は検証入力で選び，固定後に別の最終チャートでMSE300以下と増加5\%以下を判定する．検証入力が同じ0へ潰れる問題も調べ，照度・距離・角度と校正変動を記録する．
+
+\section{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+{[}1{]} R. Tibshirani， ``Regression Shrinkage and Selection via the
+Lasso，'' Journal of the Royal Statistical Society: Series B， 58(1)，
+pp.~267--288， 1996．
+
+{[}2{]} S. Han， J. Pool， J. Tran， and W. J. Dally， ``Learning Both
+Weights and Connections for Efficient Neural Networks，'' Advances in
+Neural Information Processing Systems 28， pp.~1135--1143， 2015．
+
+{[}3{]} N. Bell and M. Garland， ``Implementing Sparse Matrix-Vector
+Multiplication on Throughput-Oriented Processors，'' Proceedings of SC
+'09， Article 18， pp.~1--11， 2009．
+
+{[}4{]} Arduino， ``micros()，'' Arduino Documentation，
+\url{https://docs.arduino.cc/language-reference/en/functions/time/micros/}．
+
+{[}5{]} PyTorch Contributors， ``SmoothL1Loss，'' PyTorch
+Documentation，
+\url{https://docs.pytorch.org/docs/stable/generated/torch.nn.SmoothL1Loss.html}．
+
+\section{付録：保存済み実測入力の再評価と使用コード}\label{ux4ed8ux9332ux4fddux5b58ux6e08ux307fux5b9fux6e2cux5165ux529bux306eux518dux8a55ux4fa1ux3068ux4f7fux7528ux30b3ux30fcux30c9}
+
+\Needspace{16\baselineskip}
+
+\subsection{保存実測10回分のPC再評価Dense
+MSE}\label{ux4fddux5b58ux5b9fux6e2c10ux56deux5206ux306epcux518dux8a55ux4fa1dense-mse}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+回 & H40 & H60 & H80 & H100 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 96.03 & 2.66 & 12.77 & 367.18 \\
+2 & 2889.14 & 2339.37 & 2069.25 & 2063.62 \\
+3 & 79.85 & 10.48 & 89.18 & 113.51 \\
+4 & 17.37 & 1.55 & 22.88 & 2.51 \\
+5 & 10.29 & 11.18 & 84.03 & 7.22 \\
+6 & 60.55 & 8.03 & 24.44 & 25.22 \\
+7 & 12.88 & 3.40 & 5.29 & 5.14 \\
+8 & 5.29 & 1.22 & 1.25 & 13.62 \\
+9 & 7.25 & 3.11 & 5.11 & 3.74 \\
+10 & 16.92 & 2.33 & 2.55 & 2.44 \\
+\end{longtable}
+
+\Needspace{16\baselineskip}
+
+\subsection{保存実測10回分のPC再評価CSR
+MSE}\label{ux4fddux5b58ux5b9fux6e2c10ux56deux5206ux306epcux518dux8a55ux4fa1csr-mse}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+回 & H40 & H60 & H80 & H100 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 228.85 & 177.18 & 233.81 & 846.00 \\
+2 & 3078.33 & 2811.55 & 2407.85 & 2576.07 \\
+3 & 217.77 & 262.88 & 272.62 & 513.88 \\
+4 & 112.70 & 228.59 & 257.70 & 331.37 \\
+5 & 118.37 & 251.22 & 328.44 & 386.29 \\
+6 & 182.55 & 230.07 & 202.44 & 474.85 \\
+7 & 152.55 & 250.62 & 271.07 & 352.70 \\
+8 & 138.37 & 241.03 & 206.03 & 318.85 \\
+9 & 125.74 & 246.51 & 235.03 & 377.07 \\
+10 & 165.14 & 235.40 & 242.25 & 342.18 \\
+\end{longtable}
+
+\subsection{学習135行の重みなしMSE}\label{ux5b66ux7fd2135ux884cux306eux91cdux307fux306aux3057mse}
+
+全行の重要度を等しくしたMSEを示す．学習損失や新規10回のMSEとは異なる．
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+H & 学習135行のMSE & うち3×3の111行のMSE \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+40 & 1794.73 & 1049.09 \\
+60 & 1346.71 & 867.25 \\
+80 & 1151.08 & 764.49 \\
+100 & 922.76 & 495.81 \\
+\end{longtable}
+
+RAM版コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit
+Secure Hash
+Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは旧版の記録として保持した．
+
+\subsection{コメント付きコード}\label{ux30b3ux30e1ux30f3ux30c8ux4ed8ux304dux30b3ux30fcux30c9}
+
+\subsubsection{CSR層の推論}\label{csrux5c64ux306eux63a8ux8ad6}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ sparseLayer}\OperatorTok{(}\NormalTok{ram\_model}\OperatorTok{::}\NormalTok{SparseLayer }\OperatorTok{\&}\NormalTok{layer}\OperatorTok{,}\DataTypeTok{float} \OperatorTok{*}\NormalTok{input}\OperatorTok{,}\DataTypeTok{float} \OperatorTok{*}\NormalTok{output}\OperatorTok{,}\DataTypeTok{bool}\NormalTok{ relu}\OperatorTok{)} \OperatorTok{\{} \CommentTok{// CSR形式の1層を計算する}
+  \ControlFlowTok{for}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ r}\OperatorTok{=}\DecValTok{0}\OperatorTok{;}\NormalTok{r}\OperatorTok{\textless{}}\NormalTok{layer}\OperatorTok{.}\NormalTok{rows}\OperatorTok{;}\NormalTok{r}\OperatorTok{++)} \OperatorTok{\{} \CommentTok{// 出力の各行を順に処理する}
+    \DataTypeTok{float}\NormalTok{ value}\OperatorTok{=}\NormalTok{layer}\OperatorTok{.}\NormalTok{bias}\OperatorTok{[}\NormalTok{r}\OperatorTok{];} \CommentTok{// バイアスから積和計算を始める}
+    \ControlFlowTok{for}\OperatorTok{(}\DataTypeTok{uint16\_t}\NormalTok{ k}\OperatorTok{=}\NormalTok{layer}\OperatorTok{.}\NormalTok{row}\OperatorTok{[}\NormalTok{r}\OperatorTok{];}\NormalTok{k}\OperatorTok{\textless{}}\NormalTok{layer}\OperatorTok{.}\NormalTok{row}\OperatorTok{[}\NormalTok{r}\OperatorTok{+}\DecValTok{1}\OperatorTok{];}\NormalTok{k}\OperatorTok{++)} \CommentTok{// この行に残った重みだけを読む}
+\NormalTok{      value}\OperatorTok{+=}\NormalTok{layer}\OperatorTok{.}\NormalTok{values}\OperatorTok{[}\NormalTok{k}\OperatorTok{]*}\NormalTok{input}\OperatorTok{[}\NormalTok{layer}\OperatorTok{.}\NormalTok{col}\OperatorTok{[}\NormalTok{k}\OperatorTok{]];} \CommentTok{// 列番号に対応する入力と重みの積を加える}
+\NormalTok{    output}\OperatorTok{[}\NormalTok{r}\OperatorTok{]=(}\NormalTok{relu}\OperatorTok{\&\&}\NormalTok{value}\OperatorTok{\textless{}}\DecValTok{0}\OperatorTok{)?}\DecValTok{0}\OperatorTok{:}\NormalTok{value}\OperatorTok{;} \CommentTok{// 隠れ層だけReLUを適用する}
+  \OperatorTok{\}} \CommentTok{// 処理ブロックの終わり}
+\OperatorTok{\}} \CommentTok{// 処理ブロックの終わり}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{100推論の時間計測}\label{ux63a8ux8ad6ux306eux6642ux9593ux8a08ux6e2c}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{RAM\_NOINLINE }\DataTypeTok{uint32\_t}\NormalTok{ timeGroup}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ group}\OperatorTok{,}\DataTypeTok{double} \OperatorTok{\&}\NormalTok{checksum}\OperatorTok{)} \OperatorTok{\{} \CommentTok{// 100推論分の経過時間を返す}
+  \DataTypeTok{float}\NormalTok{ output}\OperatorTok{[}\DecValTok{3}\OperatorTok{];}\NormalTok{checksum}\OperatorTok{=}\DecValTok{0}\OperatorTok{;} \CommentTok{// 出力用の作業配列を用意して合計を初期化する}
+  \DataTypeTok{uint32\_t}\NormalTok{ begin}\OperatorTok{=}\KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{uint32\_t}\OperatorTok{\textgreater{}(}\NormalTok{micros}\OperatorTok{());} \CommentTok{// 開始時刻を取得する}
+  \ControlFlowTok{for}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ call}\OperatorTok{=}\DecValTok{0}\OperatorTok{;}\NormalTok{call}\OperatorTok{\textless{}}\DecValTok{100}\OperatorTok{;}\NormalTok{call}\OperatorTok{++)} \OperatorTok{\{} \CommentTok{// 100回繰り返す}
+    \DataTypeTok{int}\NormalTok{ point}\OperatorTok{=(}\NormalTok{group}\OperatorTok{*}\DecValTok{100}\OperatorTok{+}\NormalTok{call}\OperatorTok{)\%}\DecValTok{9}\OperatorTok{;} \CommentTok{// 保存済み9入力を巡回する}
+\NormalTok{    modelPredict}\OperatorTok{(}\NormalTok{ram\_fixture}\OperatorTok{::}\NormalTok{inputs}\OperatorTok{[}\NormalTok{point}\OperatorTok{],}\NormalTok{output}\OperatorTok{);} \CommentTok{// 選択したRAMモデルを計算する}
+\NormalTok{    checksum}\OperatorTok{+=}\NormalTok{output}\OperatorTok{[}\DecValTok{0}\OperatorTok{]+}\NormalTok{output}\OperatorTok{[}\DecValTok{1}\OperatorTok{]+}\NormalTok{output}\OperatorTok{[}\DecValTok{2}\OperatorTok{];} \CommentTok{// 結果を合計し計算出力を使用する}
+  \OperatorTok{\}} \CommentTok{// 処理ブロックの終わり}
+  \ControlFlowTok{return} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{uint32\_t}\OperatorTok{\textgreater{}(}\NormalTok{micros}\OperatorTok{()){-}}\NormalTok{begin}\OperatorTok{;} \CommentTok{// 終了と開始の時刻差を返す}
+\OperatorTok{\}} \CommentTok{// 処理ブロックの終わり}
+\end{Highlighting}
+\end{Shaded}
+
+
+\end{document}

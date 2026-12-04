@@ -1,0 +1,28 @@
+"""Refresh the portable Arduino ZIP and hashes; never synthesize measurement results."""
+
+import hashlib
+import json
+from pathlib import Path
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def build():
+    folder=ROOT/'ram_probe_v11'
+    (ROOT/'downloads').mkdir(exist_ok=True)
+    with zipfile.ZipFile(ROOT/'downloads/ram_probe_v11.zip','w',zipfile.ZIP_DEFLATED) as archive:
+        for name in ['ram_probe_v11.ino','ram_model_v11.h','conditions.json','run_ram_builds.py','elf_ram.py','README.md']:
+            item=zipfile.ZipInfo('ram_probe_v11/'+name,date_time=(2026,12,4,0,0,0))
+            item.compress_type=zipfile.ZIP_DEFLATED;item.external_attr=0o644<<16
+            archive.writestr(item,(folder/name).read_bytes())
+    paths=sorted(p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts
+        and 'compile_results' not in p.parts and p.name!='manifest.json')
+    record={'date_japan':'2026-12-04','scope':'RAM implementation,PC replay and report;actual Arduino results pending',
+        'files':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,
+                  'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}
+    (ROOT/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')
+    print(f'Packaged Arduino ZIP and {len(paths)} file hashes;device results remain pending.')
+
+
+if __name__=='__main__':build()

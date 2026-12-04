@@ -1,0 +1,201 @@
+"""Build a RAM-focused report with verified PC replay and explicit pending device results."""
+
+import csv
+from decimal import Decimal,ROUND_DOWN
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+
+HERE=Path(__file__).resolve().parents[1]
+ROOT=HERE.parent
+OLD=ROOT/'experiment_report_v10'
+OUT=HERE/'report'
+LAYOUT=ROOT/'archive/teacher_result_v10'
+sys.path.insert(0,str(LAYOUT))
+from report_layout import finish_docx,write_equation_record
+
+
+def read(path):
+    with path.open() as f:return list(csv.DictReader(f))
+
+
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def mse(value):return format(Decimal(str(value)).quantize(Decimal('.01'),rounding=ROUND_DOWN),'.2f')
+
+
+def function(source,signature):
+    start=source.index(signature);brace=source.index('{',start);end=brace+1;depth=1
+    while depth:
+        if source[end]=='{':depth+=1
+        elif source[end]=='}':depth-=1
+        end+=1
+    return source[start:end]
+
+
+def annotate(code):
+    lines=[]
+    for line in code.splitlines():
+        if not line.strip():continue
+        text=line.strip()
+        if text.startswith('void sparseLayer'):comment='CSR形式の1層を計算する'
+        elif text.startswith('RAM_NOINLINE'):comment='100推論分の経過時間を返す'
+        elif text.startswith('for(int r='):comment='出力の各行を順に処理する'
+        elif text.startswith('float value='):comment='バイアスから積和計算を始める'
+        elif text.startswith('for(uint16_t'):comment='この行に残った重みだけを読む'
+        elif 'layer.values[k]' in text:comment='列番号に対応する入力と重みの積を加える'
+        elif text.startswith('output[r]='):comment='隠れ層だけReLUを適用する'
+        elif text.startswith('float output'):comment='出力用の作業配列を用意して合計を初期化する'
+        elif text.startswith('uint32_t begin'):comment='開始時刻を取得する'
+        elif text.startswith('for(int call='):comment='100回繰り返す'
+        elif text.startswith('int point='):comment='保存済み9入力を巡回する'
+        elif text.startswith('modelPredict('):comment='選択したRAMモデルを計算する'
+        elif text.startswith('checksum+='):comment='結果を合計し計算出力を使用する'
+        elif text.startswith('return static_cast'):comment='終了と開始の時刻差を返す'
+        else:comment='処理ブロックの終わり'
+        lines.append(line+' // '+comment)
+    annotated='\n'.join(lines)
+    tokens=lambda s:re.sub(r'\s+','',re.sub(r'//[^\n]*','',s))
+    assert tokens(annotated)==tokens(code)
+    return annotated
+
+
+def plots(rows,device):
+    plt.rcParams.update({'font.family':'Noto Sans CJK JP','font.size':12,
+        'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+    figure,axes=plt.subplots(2,2,figsize=(11.2,7),sharex=True,sharey=True)
+    for ax,h in zip(axes.flat,[40,60,80,100]):
+        for fmt,color in [('DENSE','#3569a5'),('CSR','#d58439')]:
+            selected=sorted((r for r in rows if int(r['H'])==h and r['format']==fmt),key=lambda r:int(r['capture']))
+            ax.plot([int(r['capture']) for r in selected],[float(r['mse_pc_ram_code']) for r in selected],
+                marker='o',ms=4,label='Dense' if fmt=='DENSE' else '枝刈り＋CSR',color=color)
+        ax.axhline(300,color='#ac3345',linestyle='--',label='目標300')
+        ax.set_title(f'H = {h}');ax.set_yscale('log');ax.set_ylim(.8,4500)
+        ax.set_xticks(range(1,11));ax.grid(alpha=.2,which='both')
+        ax.set_xlabel('保存された実測入力の読取回');ax.set_ylabel('PC再評価MSE')
+    axes[0,0].legend(fontsize=10)
+    figure.suptitle('RAM版コードによる保存済み実測入力のPC再評価')
+    figure.tight_layout(rect=(0,0,1,.96))
+    for extension in ['png','pdf']:figure.savefig(OUT/f'figures/pc_replay_mse.{extension}',dpi=180)
+    plt.close(figure)
+    figure,ax=plt.subplots(figsize=(9,4));x=np.arange(4);width=.35
+    for fmt,offset,color in [('dense',-width/2,'#3569a5'),('csr',width/2,'#d58439')]:
+        ax.bar(x+offset,[int(device[h][fmt+'_model_bytes'])/1024 for h in [40,60,80,100]],
+            width,label='Dense' if fmt=='dense' else '枝刈り＋CSR',color=color)
+    ax.axhline(32,color='#ac3345',linestyle='--',label='ボードのRAM総容量32 KiB')
+    ax.set_xticks(x,['40','60','80','100']);ax.set_xlabel('隠れ層の大きさ H')
+    ax.set_ylabel('モデル数値配列の論理容量（KiB）');ax.set_title('共通変数・メタデータ・スタックを除く手計算')
+    ax.legend(fontsize=10);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True);figure.tight_layout()
+    for extension in ['png','pdf']:figure.savefig(OUT/f'figures/model_ram_capacity.{extension}',dpi=180)
+    plt.close(figure)
+
+
+def build():
+    OUT.mkdir(exist_ok=True);(OUT/'figures').mkdir(exist_ok=True)
+    original_report={name:sha(OLD/name) for name in ['report.pdf','report.md','report.docx','report.tex']}
+    host=json.loads((HERE/'host_verification.json').read_text())
+    assert host['all80_MSE_match_original_received_PPM']
+    assert host['files_sha256']['ram_probe_v11.ino']==sha(HERE/'ram_probe_v11/ram_probe_v11.ino')
+    rows=read(HERE/'pc_replay_mse_all80.csv');stats=read(HERE/'pc_replay_mse_summary.csv')
+    assert len(rows)==80 and len(stats)==8
+    device={int(r['H']):r for r in read(OLD/'data/fixed_input_device_timing_capacity.csv')}
+    baseline={(int(r['H']),r['format']):r for r in read(OLD/'data/physical10_mse_summary.csv')}
+    for row in stats:
+        previous=baseline[int(row['H']),row['format']]
+        assert abs(float(previous['mean_mse'])-float(row['mean_mse']))<1e-10
+        assert abs(float(previous['sample_stddev_mse'])-float(row['sample_stddev_mse']))<1e-10
+    selections={h:json.loads((OLD/f'source_snapshot/teacher_result_v10/selection/h{h}/summary.json').read_text()) for h in device}
+    for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
+        shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
+    plots(rows,device)
+    source=(OLD/'report.md').read_text()
+    metadata=source.split('# はじめに',1)[0].replace('色補正モデルの圧縮','色補正モデルのRAM容量削減')
+    metadata=metadata.replace('アジャイルワーク2　実験報告書','アジャイルワーク2　実験報告書（RAM配置版）')
+    metadata=metadata.replace('2026年11月27日','2026年12月4日')
+    theory='# 仕組みと計算方法'+source.split('# 仕組みと計算方法',1)[1].split('# 実験方法',1)[0]
+    theory=theory.replace('パーソナルコンピュータ（Personal Computer：PC）','PC')
+    theory=theory.replace('この計算は数値配列のみを対象とし，構造体・アラインメント・Arduinoコア等を含むFlash全体は，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に評価した．',
+        'この計算はRAMに置く数値配列のみを対象とする．構造体・アラインメント・Arduinoの共通変数を含む静的RAMは，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に取得する．')
+    selected=lambda name:(HERE/f'report_sources/{name}.md').read_text()
+    report=metadata+selected('introduction')+'\n'+theory+selected('methods')+'\n'+selected('results')+'\n'+selected('ending')+'\n'
+    bibliography='# 参考文献'+source.split('# 参考文献',1)[1].split('# 付録：',1)[0]
+    appendix='# 付録：保存済み実測入力の再評価と使用コード\n\n'+source.split('# 付録：各回の実測値と再現資料',1)[1].split('## コメント付きコード',1)[0]
+    appendix=appendix.replace('## 全10回のDense MSE','## 保存実測10回分のPC再評価Dense MSE')
+    appendix=appendix.replace('## 全10回の枝刈り＋CSR MSE','## 保存実測10回分のPC再評価CSR MSE')
+    appendix=appendix.replace('使用コード・集計CSV・元ログと再計算手順は同梱READMEに，各ファイルのSHA-256（256-bit Secure Hash Algorithm）は `manifest.json` に示す．',
+        'RAM版コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit Secure Hash Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは旧版の記録として保持した．')
+    implementation=(HERE/'ram_probe_v11/ram_probe_v11.ino').read_text()
+    csr=annotate(function(implementation,'void sparseLayer('))
+    timer=annotate(function(implementation,'RAM_NOINLINE uint32_t timeGroup('))
+    appendix+='\n## コメント付きコード\n\n### CSR層の推論\n\n```cpp\n'+csr+'\n```\n\n### 100推論の時間計測\n\n```cpp\n'+timer+'\n```\n'
+    report+=bibliography+appendix
+    paired=[]
+    for h in device:
+        differences=[]
+        for capture in range(1,11):
+            values={r['format']:float(r['mse_pc_ram_code']) for r in rows if int(r['H'])==h and int(r['capture'])==capture}
+            differences.append(values['CSR']-values['DENSE'])
+        means={r['format']:float(r['mean_mse']) for r in stats if int(r['H'])==h}
+        paired.append(f"| {h} | {mse(np.mean(differences))} | {mse(np.std(differences,ddof=1))} | {100*(means['CSR']/means['DENSE']-1):+.2f}% |")
+    payload=[];validation=[];statuses=[]
+    for h,s in selections.items():
+        c=s['selected'];d=device[h]
+        payload.append(f"| {h} | {c['threshold']:.8f} | {c['nonzero']} | {c['sparsity_pct']:.2f}% | {int(d['dense_model_bytes']):,} | {int(d['csr_model_bytes']):,} | {float(d['model_payload_reduction_percent']):.2f}% |")
+        validation.append(f"| {h} | {mse(s['dense_validation_mse'])} | {mse(c['validation_mse'])} | {c['mse_increase_pct']:+.2f}% | {mse(c['training9_mse'])} |")
+        for fmt in ['DENSE','CSR']:
+            statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | 未取得 | 未取得 |")
+    replacements={
+        'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
+        'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
+        'RAM_STATUS':'\n'.join(statuses),
+        'OLD_TIMING':'\n'.join(f"| {h} | {float(d['dense_mean_us']):.3f} ± {float(d['dense_group_sample_stddev_us']):.4f} | {float(d['csr_mean_us']):.3f} ± {float(d['csr_group_sample_stddev_us']):.4f} | {-float(d['csr_time_change_percent']):.2f}% |" for h,d in device.items()),
+    }
+    for key,value in replacements.items():report=report.replace('@@'+key+'@@',value)
+    assert '@@' not in report and '。' not in report and '、' not in report
+    (OUT/'report.md').write_text(report)
+    equation_count=write_equation_record(OUT/'equations.json',report);assert equation_count==17
+    shutil.copyfile(OLD/'header.tex',OUT/'header.tex')
+    common=['pandoc','report.md','--from=markdown-implicit_figures','--standalone','--number-sections','--resource-path=.',
+        '--lua-filter='+str(LAYOUT/'caption_layout.lua'),'--lua-filter='+str(LAYOUT/'report_layout.lua'),
+        '-V','mainfont=Noto Serif CJK JP','-V','sansfont=Noto Sans CJK JP','-V','monofont=Noto Sans Mono CJK JP',
+        '-V','fontsize=10pt','-V','papersize=a4','-V','geometry:margin=22mm','--include-in-header=header.tex']
+    word=['--reference-doc='+str(OLD/'word_reference.docx')] if (OLD/'word_reference.docx').exists() else []
+    for options in [['--output=report.tex'],['--pdf-engine=xelatex','--output=report.pdf'],word+['--output=report.docx']]:
+        result=subprocess.run(common+options,cwd=OUT,capture_output=True,text=True)
+        if result.returncode:raise RuntimeError(result.stderr)
+        (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
+    finish_docx(OUT/'report.docx',equation_count)
+    record={'date_japan':'2026-12-04','role':'RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS',
+        'RAM_device_compile_results_received':False,'RAM_static_bytes_measured':False,'RAM_device_timing_measured':False,
+        'h100_dense_capacity_result':'MODEL_ARRAY_ONLY_EXCEEDS_32768_BYTES; THEORETICAL_NOT_A_COMPILE_LOG',
+        'old_device_times':'REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES',
+        'all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM':True,
+        'old_report_files_unchanged':original_report,
+        'source_files':{str(p.relative_to(ROOT)):sha(p) for p in [HERE/'pc_replay_mse_all80.csv',HERE/'pc_replay_mse_summary.csv',HERE/'host_verification.json',HERE/'ram_probe_v11/ram_probe_v11.ino',HERE/'ram_probe_v11/ram_model_v11.h']}}
+    assert original_report=={name:sha(OLD/name) for name in original_report}
+    (OUT/'verification.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+    (OUT/'README.md').write_text('''# RAM配置版のレポート
+
+[PDF](report.pdf) ／ [Word](report.docx) ／ [本文](report.md)
+
+モデル配列をRAMへ置く実装と容量手計算，保存済み実測入力90組のPC再評価を反映しています．RAM版の実機ビルド・RAM表示・実行時間は未取得として記載しました．100次元Denseの32 KB超過は配列容量からの理論判定であり，受領していないコンパイルエラーを実測結果にはしていません．
+
+旧保存配置の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [RAM版の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
+
+実際のコンパイル結果を受領後，該当条件の成否・RAM使用量・実行結果を反映します．
+''')
+    print('Built RAM-focused PDF/Word with17 equations,verified80 PC-replay MSEs,and explicit pending device measurements.')
+
+
+if __name__=='__main__':build()

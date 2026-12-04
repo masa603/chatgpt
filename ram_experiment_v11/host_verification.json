@@ -16,6 +16,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -30,6 +31,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -44,6 +46,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -58,6 +61,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -72,6 +76,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -86,6 +91,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -100,6 +106,7 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     },
@@ -114,13 +121,16 @@
       "startup_preserves_every_model_byte": "PASS",
       "prediction_observes_RAM_write_and_restore": "PASS",
       "saved9_replay": "PASS",
+      "archived_physical90_RGB8_exact": true,
       "device_ram_bytes": null,
       "device_timing_us": null
     }
   ],
   "files_sha256": {
-    "ram_probe_v11.ino": "72fc486188b60d1ff9a99c94b3697eef07003acc216d899de1d0aa343c393785",
+    "ram_probe_v11.ino": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
     "ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
     "conditions.json": "040863b867fd6c9cd11cddb4df43a81e29fda67ac14aa8f6bbd49e87eabd5b24"
-  }
+  },
+  "archived_physical90_replayed_in_all8_conditions": true,
+  "all80_MSE_match_original_received_PPM": true
 }

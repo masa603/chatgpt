@@ -1,0 +1,23 @@
+{
+  "date_japan": "2026-12-04",
+  "role": "RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS",
+  "RAM_device_compile_results_received": false,
+  "RAM_static_bytes_measured": false,
+  "RAM_device_timing_measured": false,
+  "h100_dense_capacity_result": "MODEL_ARRAY_ONLY_EXCEEDS_32768_BYTES; THEORETICAL_NOT_A_COMPILE_LOG",
+  "old_device_times": "REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES",
+  "all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM": true,
+  "old_report_files_unchanged": {
+    "report.pdf": "3257b6751939e2dc4fd6f94f17da15f2f0a40ae56b0f1c353efd67dc327a8fdf",
+    "report.md": "3551c103521cb53da1e6b6a93cb0941e6c6dbfa6cc8c272c68187300bb46973f",
+    "report.docx": "df6ec98c9b2d3c245dbd604b9aa5687a80cbf1f33885fa6672ea6fe6d1ebbdd0",
+    "report.tex": "b0cdfc4c7c218aa624b2b85f596887a729dec026587a8b655bd78be80e0ac47a"
+  },
+  "source_files": {
+    "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
+    "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
+    "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
+    "ram_experiment_v11/ram_probe_v11/ram_probe_v11.ino": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
+    "ram_experiment_v11/ram_probe_v11/ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126"
+  }
+}
