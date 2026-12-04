@@ -1,0 +1,37 @@
+{
+  "H": 50,
+  "format": "DENSE",
+  "network": "3-50-50-3",
+  "arrays": [
+    {
+      "name": "weight_1",
+      "bytes": 600
+    },
+    {
+      "name": "bias_1",
+      "bytes": 200
+    },
+    {
+      "name": "weight_2",
+      "bytes": 10000
+    },
+    {
+      "name": "bias_2",
+      "bytes": 200
+    },
+    {
+      "name": "weight_3",
+      "bytes": 600
+    },
+    {
+      "name": "bias_3",
+      "bytes": 12
+    }
+  ],
+  "model_array_bytes": 11612,
+  "fixture_bytes": 162,
+  "declared_work_array_bytes": 800,
+  "model_arrays_sha256": "a1d7092b3e179ab6df16a4c06c6f37d44d9876fda18cf401160129bdf37c65e2",
+  "firmware_sha256": "6104ba1b445701bee5117c81e2f3c0c3e1d8c544472cbcfbc93c5078a891187d",
+  "header_sha256": "33871e5c32b9dbbc21e759b261fa102f8a2b3421638b210239480a51e8fdf442"
+}

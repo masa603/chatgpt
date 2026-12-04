@@ -1,6 +1,8 @@
 # 色補正実験：最新版の案内
 
-**2026年12月4日：[使用プログラムと比較手順](ram_experiment_v11/README.md)を更新しました．ArduinoでのRAM値は取得待ちです．**
+**2026年12月4日：50次元Denseを新しく学習し，UNO R4 WiFi向けのコンパイルに成功しました．[追加確認のPDF](ram_experiment_v11/h50/summary.pdf) ／ [データとコード](ram_experiment_v11/h50/README.md)**
+
+50次元の静的RAMは18,672 byteです．保存10回分のPC再計算の平均MSEは245.90です．実機実行・新規測定は未実施です．従来の40・60・80・100次元の変更可能な配列を使う条件は，引き続き実機ログの取得待ちです．
 
 [レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) は，配列容量の計算とPCでの精度再評価を反映しています．「未取得」は，対象プログラムの実機ログがまだ確認できていない欄です．
 
@@ -13,6 +15,7 @@
 
 | やりたいこと | 開く場所 |
 | --- | --- |
+| 50次元Denseの追加結果を見る | [PDF](ram_experiment_v11/h50/summary.pdf) ／ [CSV](ram_experiment_v11/h50/results.csv) ／ [Arduino用ZIP](ram_experiment_v11/h50/downloads/h50_dense.zip) ／ [確認記録一式](ram_experiment_v11/h50/downloads/h50_data_and_code.zip) |
 | constを使わずRAMで比較する | [使用コードと手順](ram_experiment_v11/README.md) ／ [Arduino用ZIP](ram_experiment_v11/downloads/ram_probe_v11.zip) |
 | 報告書を見る | [PDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) |
 | 採取時の報告書・測定記録を見る | [採取時のPDF](experiment_report_v10/report.pdf) |

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "scope": "ELF_LINKED_LAYOUT; NOT_A_DEVICE_EXECUTION_OR_STACK_MEASUREMENT",
+  "model_array_bytes": 11612,
+  "arrays": [
+    {
+      "name": "weight_1",
+      "address_hex": "0x20002c34",
+      "bytes": 600,
+      "writable_sram": true
+    },
+    {
+      "name": "bias_1",
+      "address_hex": "0x20002b6c",
+      "bytes": 200,
+      "writable_sram": true
+    },
+    {
+      "name": "weight_2",
+      "address_hex": "0x2000045c",
+      "bytes": 10000,
+      "writable_sram": true
+    },
+    {
+      "name": "bias_2",
+      "address_hex": "0x20000394",
+      "bytes": 200,
+      "writable_sram": true
+    },
+    {
+      "name": "weight_3",
+      "address_hex": "0x2000013c",
+      "bytes": 600,
+      "writable_sram": true
+    },
+    {
+      "name": "bias_3",
+      "address_hex": "0x20000130",
+      "bytes": 12,
+      "writable_sram": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_japan": "2026-12-04",
+  "command": [
+    "/tmp/h50-arduino-tools/arduino-cli",
+    "--config-file",
+    "/tmp/h50-arduino-tools/arduino-cli.yaml",
+    "compile",
+    "--fqbn",
+    "arduino:renesas_uno:unor4wifi",
+    "--build-path",
+    "/tmp/h50-arduino-tools/build",
+    "--jobs",
+    "4",
+    "--json",
+    "--build-property",
+    "build.compiler_path=/tmp/h50-arduino-tools/gcc7/arm-none-eabi-gcc/7.3.1-1.2/bin/",
+    "--build-property",
+    "runtime.tools.ctags.path=/tmp/h50-arduino-tools/ctags",
+    "/workspace/chatgpt/ram_experiment_v11/h50/h50_dense"
+  ],
+  "returncode": 0,
+  "cli": {
+    "Application": "arduino-cli",
+    "VersionString": "1.6.0",
+    "Commit": "50a0e80da",
+    "Status": "",
+    "Date": "2026-11-10T15:30:50Z"
+  },
+  "fqbn": "arduino:renesas_uno:unor4wifi",
+  "scope": "CLOUD_CROSS_COMPILE_FOR_UNO_R4_WIFI;NO_PHYSICAL_BOARD_EXECUTION",
+  "compiler_path_override": "/tmp/h50-arduino-tools/gcc7/arm-none-eabi-gcc/7.3.1-1.2/bin",
+  "warnings": [
+    "Error initializing instance: Error loading hardware platform: discovery builtin:serial-discovery not found",
+    "Error initializing instance: Error loading hardware platform: discovery builtin:mdns-discovery not found",
+    "Error initializing instance: Error loading hardware platform: discovery builtin:dfu-discovery not found",
+    "Error initializing instance: Error loading hardware platform: discovery builtin:serial-discovery not found",
+    "Error initializing instance: Error loading hardware platform: discovery builtin:mdns-discovery not found"
+  ],
+  "compiler_version": "arm-none-eabi-g++ (xPack GNU ARM Embedded GCC, 64-bit) 7.3.1 20180622 (release) [ARM/embedded-7-branch revision 261907]"
+}

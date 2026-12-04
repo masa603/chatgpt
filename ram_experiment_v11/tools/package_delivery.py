@@ -18,11 +18,16 @@ def build():
             archive.writestr(item,(folder/name).read_bytes())
     paths=sorted(p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts
         and 'compile_results' not in p.parts and p.name!='manifest.json')
-    record={'date_japan':'2026-12-04','scope':'RAM implementation,PC replay and report;actual Arduino results pending',
+    additional_path=ROOT/'h50/target_build_summary.json'
+    additional=json.loads(additional_path.read_text()) if additional_path.exists() else None
+    record={'date_japan':'2026-12-04',
+        'scope':'Existing8 conditions:Arduino results pending;additional H50:see separate target-build evidence',
+        'additional_H50_target_compile':additional['Arduino_target_compile'] if additional else None,
+        'additional_H50_physical_execution':additional['Arduino_execution_status'] if additional else None,
         'files':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,
                   'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}
     (ROOT/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')
-    print(f'Packaged Arduino ZIP and {len(paths)} file hashes;device results remain pending.')
+    print(f'Packaged Arduino ZIP and {len(paths)} file hashes;existing8 physical results remain pending.')
 
 
 if __name__=='__main__':build()

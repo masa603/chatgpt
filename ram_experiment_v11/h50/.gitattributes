@@ -1,0 +1,4 @@
+# Preserve compiler output and the teacher reference byte-for-byte.
+build_evidence/*.hex -text -diff
+build_evidence/*.map -text -diff
+result.ppm -text -diff

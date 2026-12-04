@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "HOST_CPP_VERIFICATION;NOT_ARDUINO_EXECUTION",
+  "cases": 626,
+  "RGB8_exact": true,
+  "max_abs_FP32_error": 4.98138419402494e-09,
+  "asan_ubsan": "PASS",
+  "writable_model_symbols_LTO": "PASS",
+  "model_write_and_restore": "PASS",
+  "startup_model_bytes_preserved": "PASS",
+  "model_array_bytes": 11612,
+  "firmware_sha256": "6104ba1b445701bee5117c81e2f3c0c3e1d8c544472cbcfbc93c5078a891187d",
+  "header_sha256": "33871e5c32b9dbbc21e759b261fa102f8a2b3421638b210239480a51e8fdf442"
+}
