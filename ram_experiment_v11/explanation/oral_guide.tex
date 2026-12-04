@@ -499,9 +499,9 @@ Values：CSV）で保存した．
 
 となる．
 
-各3×3入力に50\%の確率でRGB別gain
-0.75〜1.30とoffsetを適用した．拡張対象の灰・白では，その前に30\%の確率で共通gain
-0.5〜1.15を掛ける．共通gainの適用確率は，灰・白全体では\textbf{50\%×30\%＝15\%}である．offset幅は学習入力間の距離から決めた．
+灰・白には30\%の確率で共通gain
+0.5〜1.15を掛け，続いて，各3×3入力に独立な50\%の確率でRGB別gain
+0.75〜1.30とoffsetを適用した．共通gainはRGB別の拡張をしない場合にも残るため，適用確率は\textbf{灰・白全体の30\%}である．各処理後に0〜1へクリップした．offset幅は学習入力間の距離から決めた．
 
 gainは掛け算，offsetは足し算の調整である．\textbf{学習中の変換なので，物理測定の回数は増えない．}
 新規10回の入力は拡張や重要度の計算にも使用していない．
@@ -1049,7 +1049,7 @@ L1である．実際の条件は本文と使用コードに記録している．
 
 \textbf{学習}：PCの\texttt{train.py}が\texttt{training135.csv}を読み，予測と正解の損失から重み・バイアスを更新し，数値ヘッダを作る．
 
-\textbf{枝刈り}：\texttt{select\_compression.py}が固定モデルへ閾値候補を適用し，検証入力でMSEと容量を比較する．学習・閾値選択のソースは，元資料の\texttt{source\_snapshot/teacher\_result\_v10}にある．
+\textbf{閾値選択}：\texttt{select\_compression.py}で検証MSEと容量を求め，\texttt{finalize\_compression.py}で学習内9入力のMSE300以下も確認して閾値を確定した．
 
 \textbf{紙の読取}：Arduinoの\texttt{teacher\_fresh\_v10.ino}を使用した．\texttt{teacher\_parameters\_v10.h}が固定8条件の数値を持ち，.inoが読取・校正・推論・表示を行う．
 

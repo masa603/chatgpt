@@ -58,6 +58,7 @@ def build():
         'trainer':OLD/'source_snapshot/teacher_result_v10/train.py',
         'row_weights':OLD/'source_snapshot/teacher_result_v10/data_weights.py',
         'threshold_selector':OLD/'source_snapshot/teacher_result_v10/select_compression.py',
+        'threshold_finalizer':OLD/'source_snapshot/teacher_result_v10/finalize_compression.py',
         'capture_recorder':OLD/'source_snapshot/teacher_result_v10/record_fresh_capture.py',
         'comparison_scanner':OLD/'code/teacher_compare_v10/teacher_compare_v10.ino',
         'original_memory_probe':OLD/'code/memory_probe_v10/memory_probe_v10.ino',

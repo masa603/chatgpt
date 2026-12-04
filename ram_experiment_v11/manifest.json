@@ -95,18 +95,18 @@
     },
     {
       "path": "explanation/oral_guide.md",
-      "bytes": 42500,
-      "sha256": "724231f62fa934c4fc631fb5897362f05190fce46bce9f41721988ee8903803b"
+      "bytes": 42511,
+      "sha256": "ab63e8838a6c8001041c19beea3d92efb8e11d24adf05fe7455b05129a7cd291"
     },
     {
       "path": "explanation/oral_guide.pdf",
-      "bytes": 502338,
-      "sha256": "355682995a13bf624eab8e5709b13f9b530403e6bf1763ccf676c6e988dbc3ec"
+      "bytes": 502554,
+      "sha256": "5e22aaa543f5b09127c50b5289ae035bd18a8efd075bc6d4e2b9d8f3c016c293"
     },
     {
       "path": "explanation/oral_guide.tex",
-      "bytes": 58842,
-      "sha256": "acff61c3afb99f31c26a9478d1aac0058b80369883ce319f14926470d550e3b7"
+      "bytes": 58849,
+      "sha256": "478f447bd0f43e62694497548d5b214d8e224bec40cc69e7dbabbfd7e8eb9a6e"
     },
     {
       "path": "explanation/oral_header.tex",
@@ -115,8 +115,8 @@
     },
     {
       "path": "explanation/oral_verification.json",
-      "bytes": 14393,
-      "sha256": "9b60eae019b65a43aa0fadf2831dd68ee9205409874b904942919127a18fe38e"
+      "bytes": 14549,
+      "sha256": "ca2b125441f81a40296f7755332feb3149ca8cd431ec8cfae87241c2aeca3efb"
     },
     {
       "path": "h50/.gitattributes",
@@ -595,23 +595,23 @@
     },
     {
       "path": "report/report.docx",
-      "bytes": 1257085,
-      "sha256": "548b15e5a31497266fdd40e437428fe7d94337be5158de96732cf0aaac6de56c"
+      "bytes": 1257134,
+      "sha256": "9c9f1d4a3e6874a169b08f3645f72b0f6bb71f959e2b82a80d71bdda7faa567f"
     },
     {
       "path": "report/report.md",
-      "bytes": 50994,
-      "sha256": "7b31bf3043ce4f41884b0016db48c2d1b71d56cd99cf94c9a60fd2cf9b9c8ff5"
+      "bytes": 51227,
+      "sha256": "4b6eb8bbb40bc1060416f86b8e5156add9f4f56017a4d8b4f880aa61600d65f1"
     },
     {
       "path": "report/report.pdf",
-      "bytes": 1443780,
-      "sha256": "9bf454a06721fd6f6a229b04da09dabb35b1665d1562430e95ba031d2f9c6877"
+      "bytes": 1443366,
+      "sha256": "1a055dea753fd1dbbfa99f9c93ca1c3d2b0a227e1a61b186d247f760ec39eca8"
     },
     {
       "path": "report/report.tex",
-      "bytes": 65033,
-      "sha256": "5156cfa5b0393cc2b8b4bd19cb9d116c1c750bf6b7fd3006841d310bb7924594"
+      "bytes": 65277,
+      "sha256": "c75f360ae19a325f0341398685426344d8e57fdb9308e6bd5337c0324e6b6fc2"
     },
     {
       "path": "report/verification.json",
@@ -635,18 +635,18 @@
     },
     {
       "path": "report_sources/methods.md",
-      "bytes": 14160,
-      "sha256": "9952ba005830645f89fcd86652bb9f775ebdf7fa2cf91ec34f6958b3ef7c3e73"
+      "bytes": 14399,
+      "sha256": "59e3c32a427e2da10df8e286cdce4fd73fd3649900941f241e99053befac7c4b"
     },
     {
       "path": "report_sources/oral_guide.md",
-      "bytes": 40885,
-      "sha256": "c86ae2c85dd1f6df9577c35f862f8f9a530d5b971887588fc32af9cc22886052"
+      "bytes": 40896,
+      "sha256": "aee5d0d4f800a3484d8826dc5b8e2c73aefa4183cbda2ec76efb3d681568400c"
     },
     {
       "path": "report_sources/results.md",
-      "bytes": 10331,
-      "sha256": "6783abd1d6cd9067c9f6edd2f883636116fda1dce5f7c52493f01863e6189035"
+      "bytes": 10325,
+      "sha256": "0e579096af8ca3d7e8c7b39fb314d2ab7bf697b821c43ae2916f564ef26433f5"
     },
     {
       "path": "results_template.csv",
@@ -1010,8 +1010,8 @@
     },
     {
       "path": "tools/build_oral_guide.py",
-      "bytes": 13751,
-      "sha256": "0917836173d4d03ce84598fd46019cbcf7d3d95fdaf3afa32e43ff8325d651c6"
+      "bytes": 13847,
+      "sha256": "ff47b31ab4e98b3154dc4c3e55e147e3f324d454c08c5889a11026ee14f22ed1"
     },
     {
       "path": "tools/build_report.py",
