@@ -1,0 +1,17 @@
+{
+  "H": 80,
+  "format": "DENSE",
+  "model_array_bytes": 28172,
+  "flash_bytes": null,
+  "static_ram_bytes": null,
+  "compile_returncode": 1,
+  "physical_execution": "NOT_RUN",
+  "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED",
+  "evidence_directory": "h80_dense",
+  "status": "LINK_ERROR_RAM_CAPACITY",
+  "error_message": "/tmp/h50-arduino-tools/gcc7/arm-none-eabi-gcc/7.3.1-1.2/bin/../lib/gcc/arm-none-eabi/7.3.1/../../../../arm-none-eabi/bin/ld: /tmp/full8-target-builds/h80_dense/ram_probe_v11.ino.elf section `.bss' will not fit in region `RAM'\n/tmp/h50-arduino-tools/gcc7/arm-none-eabi-gcc/7.3.1-1.2/bin/../lib/gcc/arm-none-eabi/7.3.1/../../../../arm-none-eabi/bin/ld: section .stack_dummy VMA [0000000020007b00,0000000020007eff] overlaps section .bss VMA [0000000020007188,00000000200089b7]\n/tmp/h50-arduino-tools/gcc7/arm-none-eabi-gcc/7.3.1-1.2/bin/../lib/gcc/arm-none-eabi/7.3.1/../../../../arm-none-eabi/bin/ld: region `RAM' overflowed by 0 bytes\ncollect2: error: ld returned 1 exit status\n",
+  "linker_reported_RAM_overflow_bytes": 0,
+  "artifacts_sha256": {
+    "ram_probe_v11.ino.map": "5fcd7fb93d9be674083ff4f5f45b0d784ce5e3d85bcad9285e4df00497d45f6a"
+  }
+}

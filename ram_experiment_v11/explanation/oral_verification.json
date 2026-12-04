@@ -4,8 +4,8 @@
   "pages": 39,
   "topics": 38,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "fe8936db536365ccaf45435c81ef10eff8c26ece9d30455af9c692407f07445b",
-  "source_report_md_sha256": "67470bc35359c7d277718b87baa937b399e63234c4c69f06926cfecc597973ea",
+  "source_report_pdf_sha256": "20c7735465b23ce11ed79027325224b413bf55f3894d29c25c1ad4882dd5dc11",
+  "source_report_md_sha256": "0afccee80190bbc6d90fcfea31cdca59b1c85fc1de1021347bc5b7f9a6b63c87",
   "equations_covered": [
     1,
     2,
@@ -60,6 +60,7 @@
       "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
     }
   },
+  "all8_target_builds_verified": true,
   "instructor_reference_is_separate_from_own_measurements": {
     "runs_at_H": 40,
     "compile_fails_at_H": 60
@@ -72,12 +73,12 @@
   "additional_H50_target_compile": "PASS",
   "additional_H50_physical_execution": "NOT_RUN",
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "fe8936db536365ccaf45435c81ef10eff8c26ece9d30455af9c692407f07445b",
-    "ram_experiment_v11/report/report.md": "67470bc35359c7d277718b87baa937b399e63234c4c69f06926cfecc597973ea",
-    "ram_experiment_v11/report/report.docx": "68071aad89406e6142c700d7811e2fd93965c7f0d8dfe07280026e571cec07d5",
-    "ram_experiment_v11/report/report.tex": "0c2d830bd9014b8e462d2642024239c0f0fec36932946382f77f482d23c07e40",
+    "ram_experiment_v11/report/report.pdf": "20c7735465b23ce11ed79027325224b413bf55f3894d29c25c1ad4882dd5dc11",
+    "ram_experiment_v11/report/report.md": "0afccee80190bbc6d90fcfea31cdca59b1c85fc1de1021347bc5b7f9a6b63c87",
+    "ram_experiment_v11/report/report.docx": "3b876db7ba61c7917bb9f021f4d807f41531bc94400ffb42c34bc54c60107f08",
+    "ram_experiment_v11/report/report.tex": "0cb3dc4cc2fc9511a078021e62a27ea7e53f26bbc8f80caf7d5ab51834ca30d4",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
-    "ram_experiment_v11/report/verification.json": "dcea193627e229468c5a502623ca998ffbe17327469f423716e4b767eeaf97f4",
+    "ram_experiment_v11/report/verification.json": "c832668b3759f220bbecb39849a6b7e2335651d44d04ba2cb9dbfe5ba7dcd525",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
@@ -171,6 +172,7 @@
     "ram_experiment_v11/tools/verify_host.py": "49b1926990ddb3cfeacd5baa7260e5c717476e3675e21ad5392da19a10779b9b",
     "ram_experiment_v11/h50/target_build_summary.json": "4b9b685788a56ff95f39de4639e29cd1bf4a07c2c674dd053716bba956fbfe4b",
     "ram_experiment_v11/h50/pc_replay_summary.csv": "2ccdd559be9f121ee46f8a99c145724bacd7db17addb5356a9cffa1be699fc4e",
-    "ram_experiment_v11/target_builds/h60/summary.json": "b45ad31d76fc086e78f036d68ac61adda7838a3bf874d1f1de27bc40b7c793b8"
+    "ram_experiment_v11/target_builds/h60/summary.json": "b45ad31d76fc086e78f036d68ac61adda7838a3bf874d1f1de27bc40b7c793b8",
+    "ram_experiment_v11/target_builds/full8/summary.json": "0b5ac09324602321e78bc80332ec387afb92d754ded6359d400ed89900637a05"
   }
 }

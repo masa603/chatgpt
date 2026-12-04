@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "ELF_LINKED_LAYOUT; NOT_A_DEVICE_EXECUTION_OR_STACK_MEASUREMENT",
+  "model_array_bytes": 13094,
+  "arrays": [
+    {
+      "name": "values_1",
+      "address_hex": "0x2000320c",
+      "bytes": 684,
+      "writable_sram": true
+    },
+    {
+      "name": "columns_1",
+      "address_hex": "0x2000315e",
+      "bytes": 171,
+      "writable_sram": true
+    },
+    {
+      "name": "rows_1",
+      "address_hex": "0x20003094",
+      "bytes": 202,
+      "writable_sram": true
+    },
+    {
+      "name": "bias_1",
+      "address_hex": "0x20002f04",
+      "bytes": 400,
+      "writable_sram": true
+    },
+    {
+      "name": "values_2",
+      "address_hex": "0x20000ec0",
+      "bytes": 8260,
+      "writable_sram": true
+    },
+    {
+      "name": "columns_2",
+      "address_hex": "0x200006ae",
+      "bytes": 2065,
+      "writable_sram": true
+    },
+    {
+      "name": "rows_2",
+      "address_hex": "0x200005e4",
+      "bytes": 202,
+      "writable_sram": true
+    },
+    {
+      "name": "bias_2",
+      "address_hex": "0x20000454",
+      "bytes": 400,
+      "writable_sram": true
+    },
+    {
+      "name": "values_3",
+      "address_hex": "0x2000022c",
+      "bytes": 552,
+      "writable_sram": true
+    },
+    {
+      "name": "columns_3",
+      "address_hex": "0x200001a0",
+      "bytes": 138,
+      "writable_sram": true
+    },
+    {
+      "name": "rows_3",
+      "address_hex": "0x20000198",
+      "bytes": 8,
+      "writable_sram": true
+    },
+    {
+      "name": "bias_3",
+      "address_hex": "0x2000018c",
+      "bytes": 12,
+      "writable_sram": true
+    }
+  ]
+}

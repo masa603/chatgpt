@@ -129,7 +129,12 @@ def build():
     h60=json.loads(h60_path.read_text())
     assert h60['source_sketch_sha256']==sha(HERE/'ram_probe_v11/ram_probe_v11.ino')
     assert h60['source_header_sha256']==sha(HERE/'ram_probe_v11/ram_model_v11.h')
-    builds={(c['H'],c['format']):c for c in h60['conditions']}
+    all_builds_path=HERE/'target_builds/full8/summary.json'
+    all_builds=json.loads(all_builds_path.read_text())
+    assert all_builds['source_sketch_sha256']==h60['source_sketch_sha256']
+    assert all_builds['source_header_sha256']==h60['source_header_sha256']
+    builds={(c['H'],c['format']):c for c in all_builds['conditions']}
+    assert len(builds)==8
     assert builds[60,'DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
     assert builds[60,'CSR']['status']=='PASS'
     for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
@@ -178,7 +183,9 @@ def build():
         for fmt in ['DENSE','CSR']:
             if (h,fmt) in builds:
                 actual=builds[h,fmt]
-                status='成功（SRAM配置確認済み）' if actual['status']=='PASS' else 'リンク失敗（RAM領域重複）'
+                status={'PASS':'成功（SRAM配置確認済み）',
+                    'LINK_ERROR_RAM_LAYOUT_OVERLAP':'リンク失敗（RAM領域重複）',
+                    'LINK_ERROR_RAM_CAPACITY':'リンク失敗（RAM容量不足）'}.get(actual['status'],'失敗（元ログ参照）')
                 ram=f"{actual['static_ram_bytes']:,}" if actual['static_ram_bytes'] is not None else '使用量表示なし'
             else:ram,status='未取得','未取得'
             statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | {ram} | {status} |")
@@ -209,12 +216,13 @@ def build():
     record={'date_japan':'2026-12-04','role':'RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS',
         'RAM_target_compile_results_available':True,'RAM_target_static_bytes_available':True,
         'RAM_device_execution_measured':False,'verified_H60_target_builds':h60,
+        'verified_all8_target_builds':all_builds,'all8_target_builds_checked':True,
         'primary_comparison_hidden_sizes':[40,60,80,100],
         'additional_H50_target_build':h50,
         'all17_equations_explained_in_prose':explained,
         'program_and_recording_workflow_explained':True,
-        'RAM_device_compile_results_received':False,'RAM_static_bytes_measured':False,'RAM_device_timing_measured':False,
-        'h100_dense_capacity_result':'MODEL_ARRAY_ONLY_EXCEEDS_32768_BYTES; THEORETICAL_NOT_A_COMPILE_LOG',
+        'compiler_static_RAM_totals_available':True,'runtime_RAM_peak_measured':False,'RAM_device_timing_measured':False,
+        'h100_dense_capacity_result':'ACTUAL_LINK_ERROR_RAM_CAPACITY;MODEL_ARRAY_ONLY_ALSO_EXCEEDS_32768_BYTES',
         'old_device_times':'REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES',
         'all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM':True,
         'instructor_reference_correction':correction,
@@ -228,13 +236,13 @@ def build():
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
-モデル配列の容量手計算，保存済み実測入力90組のPC再評価に加え，60次元の実際のボード向けビルド結果を反映しました．DenseはRAM領域の重複でリンクに失敗し，CSRは成功，静的RAMは13,604 byteでした．40・80・100次元の同構成ビルドと，全条件の実機での動作・速度は未確認です．
+モデル配列の容量手計算，保存済み実測入力90組のPC再評価に加え，全8条件のボード向けビルド結果を反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．ボード上の動作・速度は未確認です．
 
 教授から指定された60次元を実際に試し，DenseのRAM領域重複エラーをクリーンビルドでも再現しました．[元ログと結果](../target_builds/h60/README.md)を保持しています．CSRはコンパイル成功です．結果は今回のクラウド上の環境に対する確認であり，全ての環境で同じ搭載限界になるとは断定しません．
 
 読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
-残る条件のコンパイルと，ボードへ書き込んだ後の実行結果は，取得後に反映します．
+8条件のコンパイル確認は完了しました．ボードへ書き込んだ後の実行結果と速度は，取得後に反映します．
 追加の50次元Denseは別途コンパイルを確認し，本文に追記しています．実機実行は未確認です．[確認記録](../h50/README.md)
 ''')
     print('Built RAM-focused PDF/Word with17 equations,verified80 PC-replay MSEs,and explicit pending device measurements.')

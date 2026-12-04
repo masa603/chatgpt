@@ -1,0 +1,60 @@
+{
+  "scope": "SOURCE_CORE_ASSEMBLED_FROM_OFFICIAL_GITHUB_TAGS;CROSS_COMPILE_ONLY",
+  "original_physical_logs_compiler": "7.2.1 20170904;different from this new build",
+  "core_assembly": [
+    "Extracted ArduinoCore-renesas1.6.0 source tag into local user hardware arduino/renesas_uno",
+    "Copied ArduinoCore-API1.5.2 api directory into cores/arduino/api",
+    "Resolved TinyUSB links using pinned submodule commit source",
+    "platform.txt version9.9.9 replaced by1.6.0 as official extras/package.sh does;board and compiler flags unchanged",
+    "Compiler path override to xPack GCC7.3.1;ctags path override to downloaded official ctags",
+    "Empty local package/library indexes for offline local-core discovery;no board discovery or upload tools installed"
+  ],
+  "archives": [
+    {
+      "name": "Arduino CLI 1.6.0",
+      "file": "arduino-cli.tar.gz",
+      "url": "https://github.com/arduino/arduino-cli/releases/download/v1.6.0/arduino-cli_1.6.0_Linux_64bit.tar.gz",
+      "bytes": 20111675,
+      "sha256": "321ee249f44c78053234fec0f36101092bc6021bf24939e15e0cc2449c5ed250"
+    },
+    {
+      "name": "ArduinoCore-renesas source tag 1.6.0",
+      "file": "core-renesas-1.6.0.tar.gz",
+      "url": "https://github.com/arduino/ArduinoCore-renesas/archive/refs/tags/1.6.0.tar.gz",
+      "bytes": 47564768,
+      "sha256": "087b05975c41e4eb2f6717d53e36f14eecd973a52745a354c5d0a013f3f729f6"
+    },
+    {
+      "name": "ArduinoCore-API 1.5.2",
+      "file": "core-api.tar.gz",
+      "url": "https://github.com/arduino/ArduinoCore-API/archive/refs/tags/1.5.2.tar.gz",
+      "bytes": 68441,
+      "sha256": "2c76d4dcea29d1d093d821804dcc1ccd83d172ef0d359d7c651cdbba6e6bfa57"
+    },
+    {
+      "name": "Pinned TinyUSB submodule ecfa7a0418878e3df2340792a4d826ae438bf47e",
+      "file": "tinyusb.tar.gz",
+      "url": "https://github.com/arduino/tinyusb/archive/ecfa7a0418878e3df2340792a4d826ae438bf47e.tar.gz",
+      "bytes": 2694120,
+      "sha256": "b36c0956ab5c0c0faa13d33da084df6a101a94293bc4aee753bc0e8cad22326e"
+    },
+    {
+      "name": "xPack GNU ARM Embedded GCC 7.3.1-1.2",
+      "file": "gcc7.tgz",
+      "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v7.3.1-1.2/xpack-arm-none-eabi-gcc-7.3.1-1.2-linux-x64.tgz",
+      "bytes": 113706069,
+      "sha256": "c5c76a218f9b847c51d354c0f994de0cac5e7568a3b58e0ca04ce3d36f4eab0e"
+    },
+    {
+      "name": "Arduino ctags 5.8-arduino12",
+      "file": "ctags.tar.gz",
+      "url": "https://github.com/arduino/ctags/releases/download/v5.8-arduino12/ctags-5.8-arduino12-linux_amd64.tar.gz",
+      "bytes": 568761,
+      "sha256": "550f018ba5ee70664913f1b24b059d0bf87e189bf9ddaf4f937235a3a2208a6e"
+    }
+  ],
+  "effective_core_file_sha256": {
+    "boards.txt": "a15ebb625547c583a48fa615336582194c5c6694c674d71d318d0c87452902c8",
+    "platform.txt": "c8b9cb88acada25a06aa93064de000e936add3e7749647efc339762c0ab0d781"
+  }
+}

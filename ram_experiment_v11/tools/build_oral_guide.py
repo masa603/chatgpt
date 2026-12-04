@@ -41,6 +41,9 @@ def build():
     h50_stats=read_rows(HERE/'h50/pc_replay_summary.csv')[0]
     h60=json.loads((HERE/'target_builds/h60/summary.json').read_text())
     h60_conditions={c['format']:c for c in h60['conditions']}
+    all_builds=json.loads((HERE/'target_builds/full8/summary.json').read_text())
+    target_conditions={(c['H'],c['format']):c for c in all_builds['conditions']}
+    assert len(target_conditions)==8 and record['all8_target_builds_checked']
     assert h60_conditions['DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
     assert h60_conditions['CSR']['status']=='PASS'
     assert h50['Arduino_target_compile']=='PASS' and h50['Arduino_execution_status']=='NOT_RUN'
@@ -63,6 +66,7 @@ def build():
         'H50_build_summary':HERE/'h50/target_build_summary.json',
         'H50_replay_summary':HERE/'h50/pc_replay_summary.csv',
         'H60_target_build_summary':HERE/'target_builds/h60/summary.json',
+        'all8_target_build_summary':HERE/'target_builds/full8/summary.json',
     }
     inference,scanner,trainer=[paths[n].read_text() for n in ['inference','scanner','trainer']]
     start=inference.index('    float value=m.b1[r];')
@@ -107,6 +111,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         if line.strip():assert tokens(line+';') in tokens(inference)
     changes=100*(float(stats[60,'CSR']['mean_mse'])/float(stats[60,'DENSE']['mean_mse'])-1)
     substitutions={
+        'H40_RAM':f"{target_conditions[40,'DENSE']['static_ram_bytes']:,}",
+        'CSR_RAM_LIST':'・'.join(f"{target_conditions[h,'CSR']['static_ram_bytes']:,}" for h in [40,60,80,100]),
         'H60_RAM':f"{h60_conditions['CSR']['static_ram_bytes']:,}",
         'H50_FLASH':f"{h50['flash_bytes']:,}",'H50_RAM':f"{h50['static_RAM_bytes']:,}",
         'H50_MODEL_BYTES':f"{h50['model_array_bytes']:,}",
@@ -180,6 +186,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'equations_covered':list(range(1,18)),
         'all8_mean_MSEs_from_verified_PC_replay':True,'Arduino_physical_execution_and_time_remain_pending':True,
         'H60_target_builds_verified':h60_conditions,
+        'all8_target_builds_verified':True,
         'instructor_reference_is_separate_from_own_measurements':correction['corrected_reference'],
         'version_labels_omitted_from_prose':True,'MSE_display':'TRUNCATE_THIRD_AND_LATER_DECIMALS',
         'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,
@@ -197,7 +204,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
 
 最新の[実験レポート](../report/report.pdf)の内容を，38項目・39ページで説明するA5の資料です．式17個・使用コード・容量計算・精度に加え，どのプログラムで何を入力・出力し，どうログを保存したかを説明しています．
 
-**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較8条件と追加H50，採取時の実測・PC再評価・実機確認を区別しています．
+**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．実際のビルド結果は25・29・30も参照してください．ボード上の動作・速度は未確認です．
 
 原稿は[oral_guide.md](oral_guide.md)，照合記録は[oral_verification.json](oral_verification.json)です．元のレポート・学習済みモデル・測定データは変更していません．保存後は図も含めてオフラインで読めます．
 

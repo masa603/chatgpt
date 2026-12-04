@@ -1,6 +1,56 @@
 {
   "date_japan": "2026-12-04",
-  "scope": "H60 target builds and additional H50 verified;physical execution and remaining target builds pending",
+  "scope": "All8 target builds and additional H50 verified;physical execution and timing pending",
+  "verified_all8_target_builds": [
+    {
+      "H": 40,
+      "format": "DENSE",
+      "status": "PASS",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 40,
+      "format": "CSR",
+      "status": "PASS",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 60,
+      "format": "DENSE",
+      "status": "LINK_ERROR_RAM_LAYOUT_OVERLAP",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 60,
+      "format": "CSR",
+      "status": "PASS",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 80,
+      "format": "DENSE",
+      "status": "LINK_ERROR_RAM_CAPACITY",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 80,
+      "format": "CSR",
+      "status": "PASS",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 100,
+      "format": "DENSE",
+      "status": "LINK_ERROR_RAM_CAPACITY",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "H": 100,
+      "format": "CSR",
+      "status": "PASS",
+      "physical_execution": "NOT_RUN"
+    }
+  ],
   "verified_H60_target_builds": [
     {
       "H": 60,
@@ -25,8 +75,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9633,
-      "sha256": "4690a8808d492eb13a5abd320b88e24d3cb6aba886e4912a9f5c1b3dfbdc2e01"
+      "bytes": 9717,
+      "sha256": "91f331e737e2df39c52e15ee2272767cc4186562b7db02f550018fdbf5c9c0e9"
     },
     {
       "path": "downloads/ram_probe_v11.zip",
@@ -35,8 +85,8 @@
     },
     {
       "path": "explanation/README.md",
-      "bytes": 1063,
-      "sha256": "6519b2336746eabf7e83abd0f1419561d28f91961bca7d6e0a5e568245b5d025"
+      "bytes": 1136,
+      "sha256": "c66530b38d8c08cdf124c02d1e4f56975ce6401f4dec31be559a8b65edf0d924"
     },
     {
       "path": "explanation/oral_build.log",
@@ -45,18 +95,18 @@
     },
     {
       "path": "explanation/oral_guide.md",
-      "bytes": 42363,
-      "sha256": "48e879870a8597c0e92933c8cf481b84bb8f73f8d3582743b105e9cd720a4d63"
+      "bytes": 42298,
+      "sha256": "0f40d3292a438c350f81039691f7c258f44d750adebf1bbe7f8566a2180d6b7e"
     },
     {
       "path": "explanation/oral_guide.pdf",
-      "bytes": 501337,
-      "sha256": "9896844a6c8a0a99eb7d832104ee19be821c6049994e7c154460e5ddb335d4e4"
+      "bytes": 501369,
+      "sha256": "f0598683a908499c9de1f37cfe0183ec5f45e18125837f82a08cece48f6fdc07"
     },
     {
       "path": "explanation/oral_guide.tex",
-      "bytes": 58705,
-      "sha256": "3d92c86da31480709ef7b6235227c1d482dfcb5f010bbf92d00b47608ed1fbc0"
+      "bytes": 58640,
+      "sha256": "61c331df48a164c5aeccbccd5f13d104c26634f93a485e7075559361afc924b3"
     },
     {
       "path": "explanation/oral_header.tex",
@@ -65,8 +115,8 @@
     },
     {
       "path": "explanation/oral_verification.json",
-      "bytes": 14227,
-      "sha256": "1e00bc56ce85e684694d4d32dd80f048021c8f15882e046633e656a4d4acc4cd"
+      "bytes": 14393,
+      "sha256": "556d6f2cbe04133554bb5bf1a2bbcaa7e603a87c59fbca97b790049f6ff175ac"
     },
     {
       "path": "h50/.gitattributes",
@@ -445,8 +495,8 @@
     },
     {
       "path": "report/README.md",
-      "bytes": 1864,
-      "sha256": "a3c590924aa5b8c29652bb5cf53c88e3779a270a614214c8db82e6b61221b9e0"
+      "bytes": 1967,
+      "sha256": "1fb939c5c0534bb6e02c28929763d78d72550e0d83a4629336157506ef31ea8d"
     },
     {
       "path": "report/build_docx.log",
@@ -520,33 +570,33 @@
     },
     {
       "path": "report/report.docx",
-      "bytes": 893470,
-      "sha256": "68071aad89406e6142c700d7811e2fd93965c7f0d8dfe07280026e571cec07d5"
+      "bytes": 893836,
+      "sha256": "3b876db7ba61c7917bb9f021f4d807f41531bc94400ffb42c34bc54c60107f08"
     },
     {
       "path": "report/report.md",
-      "bytes": 47300,
-      "sha256": "67470bc35359c7d277718b87baa937b399e63234c4c69f06926cfecc597973ea"
+      "bytes": 48582,
+      "sha256": "0afccee80190bbc6d90fcfea31cdca59b1c85fc1de1021347bc5b7f9a6b63c87"
     },
     {
       "path": "report/report.pdf",
-      "bytes": 1073672,
-      "sha256": "fe8936db536365ccaf45435c81ef10eff8c26ece9d30455af9c692407f07445b"
+      "bytes": 1075146,
+      "sha256": "20c7735465b23ce11ed79027325224b413bf55f3894d29c25c1ad4882dd5dc11"
     },
     {
       "path": "report/report.tex",
-      "bytes": 61639,
-      "sha256": "0c2d830bd9014b8e462d2642024239c0f0fec36932946382f77f482d23c07e40"
+      "bytes": 62952,
+      "sha256": "0cb3dc4cc2fc9511a078021e62a27ea7e53f26bbc8f80caf7d5ab51834ca30d4"
     },
     {
       "path": "report/verification.json",
-      "bytes": 10572,
-      "sha256": "dcea193627e229468c5a502623ca998ffbe17327469f423716e4b767eeaf97f4"
+      "bytes": 25533,
+      "sha256": "c832668b3759f220bbecb39849a6b7e2335651d44d04ba2cb9dbfe5ba7dcd525"
     },
     {
       "path": "report_sources/ending.md",
-      "bytes": 4398,
-      "sha256": "a40329398221eec3d5bccf6c9c5fee91325a6a2e26865983d29c85e8f121e8ba"
+      "bytes": 4863,
+      "sha256": "eb915de20effd08f35c8c930990d7d2217fc1a7d43c76eedad43d1fe73882d7a"
     },
     {
       "path": "report_sources/equation_explanations.json",
@@ -560,18 +610,18 @@
     },
     {
       "path": "report_sources/methods.md",
-      "bytes": 11494,
-      "sha256": "abd9baa21bcd9885a95a219b8c2e3b66ea3735a9d0a335d7cd62b80d2fd95091"
+      "bytes": 11595,
+      "sha256": "315d3be734e22af6bba0dec495fdbfac8fe7e941f12e64ec7f91733ad0e1e8e6"
     },
     {
       "path": "report_sources/oral_guide.md",
-      "bytes": 40770,
-      "sha256": "533f4d243f383e92152fe2f7d5f6af0e58a1826c55446c337a5e2c2c813c1b49"
+      "bytes": 40683,
+      "sha256": "2569a742b2f766532a7820315f8842bbcf9488b2acebc8cca5aad93fad2c8b0b"
     },
     {
       "path": "report_sources/results.md",
-      "bytes": 6235,
-      "sha256": "70b76d63cdd81c0781bc10aafac64a1b9184e5da41814e3e2bb13b6d3ba65bf8"
+      "bytes": 6785,
+      "sha256": "fc9f4b491d10fcb18652a3288e9e4fa4b6f46d76faa19053fc6a17b02fbe77cb"
     },
     {
       "path": "results_template.csv",
@@ -582,6 +632,226 @@
       "path": "target_builds/.gitattributes",
       "bytes": 41,
       "sha256": "373903eb57a3434c521c6c242e2ceb3289b08c2209ac8edfe50883776f9afde8"
+    },
+    {
+      "path": "target_builds/full8/README.md",
+      "bytes": 2945,
+      "sha256": "128b77258be54725be395c476ad9795347012430532723b0984694213afe1ee1"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/artifacts.zip",
+      "bytes": 1843741,
+      "sha256": "eda19fccc1bb518225520775215671e4aa41a1b6a31405e6919d1b37ef1c5776"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/command.json",
+      "bytes": 583,
+      "sha256": "2fe3d02719e2e8a58019ae2f57108e15abaf2c7af177309279ad1fd551f387e7"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/compile.json",
+      "bytes": 15261,
+      "sha256": "27023f4804bad43cb99aba0909edc30cff58707d2575e071eb1499a08e7616f4"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/compiler_output.txt",
+      "bytes": 204,
+      "sha256": "ea26cc39e5c20f3a95c28945cb84236d44035981ea813d3d4009f16eff9cf94a"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/elf_ram_layout.json",
+      "bytes": 1602,
+      "sha256": "784a896ee0d13ac9440a1b57b8d9c1827b82d036f96fff198b2e04658cb4f7dd"
+    },
+    {
+      "path": "target_builds/full8/h100_csr/result.json",
+      "bytes": 710,
+      "sha256": "96e8a60c692006fd6b44b56ac6da70d543a00ce14493e643b427b768fd139f8f"
+    },
+    {
+      "path": "target_builds/full8/h100_dense/artifacts.zip",
+      "bytes": 78770,
+      "sha256": "c89e765657ca6043446e4db3122eb12a9ab5ef8b6faff27fda7df43c29820f9a"
+    },
+    {
+      "path": "target_builds/full8/h100_dense/command.json",
+      "bytes": 585,
+      "sha256": "3814d9de3cd03a848b25986e2fb8f9231d02a847957d7cac2751437ef9c58666"
+    },
+    {
+      "path": "target_builds/full8/h100_dense/compile.json",
+      "bytes": 15597,
+      "sha256": "5c0a2147db4d6ec7a9cf5ddfd6066f47101da710755dceb1888a1cd2136602fc"
+    },
+    {
+      "path": "target_builds/full8/h100_dense/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target_builds/full8/h100_dense/compiler_output.txt",
+      "bytes": 680,
+      "sha256": "385619b4bf728c1f98def50cad8e20dd04bafd227f99749909d741553a007362"
+    },
+    {
+      "path": "target_builds/full8/h100_dense/result.json",
+      "bytes": 1213,
+      "sha256": "2f4e9744f5e44707c29af8944dcf37b2404a67dd47557cec6f0fc915be005cdd"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/artifacts.zip",
+      "bytes": 1826050,
+      "sha256": "1a4c46ef325a8259ecba8cb287ff5d55ef05d274384d934a95f192d93bee54c2"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/command.json",
+      "bytes": 581,
+      "sha256": "9b347d5c1e1c2a4bf294cac9b76b1382df2c82412a93b61389f06baa23ad0dc1"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/compile.json",
+      "bytes": 15241,
+      "sha256": "eae259f77de9937d87960b4e2080f8f2998121692554cf0a15160c11ed426e0c"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/compiler_output.txt",
+      "bytes": 204,
+      "sha256": "838df6659e42f61b00cfa63bcae81e1ac62e0b1f2279d9d88a4b8d52a91d3de5"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/elf_ram_layout.json",
+      "bytes": 1596,
+      "sha256": "58706b4ed482425d192c857d7f6e4e191aff4684f312e19977b6e23f6444e325"
+    },
+    {
+      "path": "target_builds/full8/h40_csr/result.json",
+      "bytes": 707,
+      "sha256": "6719a364329a1b3348d4a5518506ca349dc2505c3a09fd1105c0de2b108c741a"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/artifacts.zip",
+      "bytes": 1833290,
+      "sha256": "7915085dfc8044e886d570de3ec111250ef77ee4cc83a7415d2a65f4d5fb335b"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/command.json",
+      "bytes": 583,
+      "sha256": "ca6735ec3cc1748ddeec54809215142721847074850e3457bd8519d9c2f0a603"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/compile.json",
+      "bytes": 15271,
+      "sha256": "bbed4e4f7adc3e4c456c47f7a99d502643519e5e2290ca8cd2b8ab83536c782a"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/compiler_output.txt",
+      "bytes": 204,
+      "sha256": "28d698621bf38a41360b9a229c6eb18b994adc5854260d547db244fd9216eb00"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/elf_ram_layout.json",
+      "bytes": 873,
+      "sha256": "f69c93722f0a3df5109d64b9dcfbd1c480becafcbd324b5d6d94784d6de7203c"
+    },
+    {
+      "path": "target_builds/full8/h40_dense/result.json",
+      "bytes": 711,
+      "sha256": "30b3675a0522ce4944984b7230eab02c75aaab86edcf13d5087f72b06ec7ac8e"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/artifacts.zip",
+      "bytes": 1836144,
+      "sha256": "89520e1e8d1da6facba23c0ca1e3c250290b661d6e39435a3a3764b3d8e75df7"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/command.json",
+      "bytes": 581,
+      "sha256": "ad98b2ede991d819dfe39d0b051a79634a5423bc3cbb401202725f48314f5416"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/compile.json",
+      "bytes": 15241,
+      "sha256": "ad0827203e7c65960633a114e5281d532e7e2aca8bdf2418162398b2f60e26ac"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/compiler_output.txt",
+      "bytes": 204,
+      "sha256": "4ed37f969b3d2b0669c037cdc944ea6f0af60da78a3c4364e03b2c7a783bac98"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/elf_ram_layout.json",
+      "bytes": 1601,
+      "sha256": "24e528cd99b818231cd731375c7839f66777c161c1ec330323d9fe05c5e6c230"
+    },
+    {
+      "path": "target_builds/full8/h80_csr/result.json",
+      "bytes": 707,
+      "sha256": "ee61c1f99b1ba04571870b59d6f2171d3344b3ce63278828150c2ca3337c35a0"
+    },
+    {
+      "path": "target_builds/full8/h80_dense/artifacts.zip",
+      "bytes": 78671,
+      "sha256": "8926bb8f1d84221fda1e008a7de65474427bfebfd09779bab7ecc10cf712f7f1"
+    },
+    {
+      "path": "target_builds/full8/h80_dense/command.json",
+      "bytes": 583,
+      "sha256": "855f43307c7e1d0365959d3f05d769281371ccacfe690555071731df8c4a16ba"
+    },
+    {
+      "path": "target_builds/full8/h80_dense/compile.json",
+      "bytes": 15574,
+      "sha256": "b189c171d382f3d9de7a569cdc74fc67a5cb16b7379176c942ca2f0bdf4a6401"
+    },
+    {
+      "path": "target_builds/full8/h80_dense/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target_builds/full8/h80_dense/compiler_output.txt",
+      "bytes": 677,
+      "sha256": "3353fc751b239883d4b53598f20f5bfbf49efbb406d92576ded95d3aa028b589"
+    },
+    {
+      "path": "target_builds/full8/h80_dense/result.json",
+      "bytes": 1208,
+      "sha256": "a8e632542c31d839af7e38dcaf55cc6a9bab0cb7bbf00335f5fd89b9b583e76b"
+    },
+    {
+      "path": "target_builds/full8/results.csv",
+      "bytes": 524,
+      "sha256": "216f6553282b4bacfbca539a969aa23a3fd1c7f5800bba65237b429a6f5f3bfb"
+    },
+    {
+      "path": "target_builds/full8/summary.json",
+      "bytes": 14152,
+      "sha256": "0b5ac09324602321e78bc80332ec387afb92d754ded6359d400ed89900637a05"
+    },
+    {
+      "path": "target_builds/full8/toolchain_provenance.json",
+      "bytes": 2913,
+      "sha256": "70004b599b0e0cff50e3d59af21b53b37b8b6469e1f1855bb5970cfd8d15cb18"
     },
     {
       "path": "target_builds/h60/README.md",
@@ -715,13 +985,18 @@
     },
     {
       "path": "tools/build_oral_guide.py",
-      "bytes": 13127,
-      "sha256": "f818ee747284ad115e0bae6ef28b63f7b2d37893a7a677b4e4dda866367ab4bb"
+      "bytes": 13751,
+      "sha256": "0917836173d4d03ce84598fd46019cbcf7d3d95fdaf3afa32e43ff8325d651c6"
     },
     {
       "path": "tools/build_report.py",
-      "bytes": 18443,
-      "sha256": "dded5ef92028f6fb246f28701ed3f0c6739e7dac27bb7ff026be4534ccb20018"
+      "bytes": 19100,
+      "sha256": "777db399a91328e48d461c8cd9cb3c159ca20c8f92b801cfbaa325e0374e2299"
+    },
+    {
+      "path": "tools/complete_target_builds.py",
+      "bytes": 7016,
+      "sha256": "69ae08a690707f856ace87327bd655eb15d0081462b0f8a340a4bf07d806f66b"
     },
     {
       "path": "tools/generate.py",
@@ -730,8 +1005,8 @@
     },
     {
       "path": "tools/package_delivery.py",
-      "bytes": 2072,
-      "sha256": "61bb2084bfb96db3ac7e175f233ecbac1350fbb4e71d759b42d7692f6dcbf62d"
+      "bytes": 2369,
+      "sha256": "0671ab9614988741ae6bcb5765cf1ca86112272a84bd47fe70426d42a3e5be78"
     },
     {
       "path": "tools/verify_host.py",

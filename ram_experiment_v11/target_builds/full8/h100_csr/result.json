@@ -1,0 +1,19 @@
+{
+  "H": 100,
+  "format": "CSR",
+  "model_array_bytes": 13094,
+  "flash_bytes": 70120,
+  "static_ram_bytes": 20252,
+  "compile_returncode": 0,
+  "physical_execution": "NOT_RUN",
+  "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED",
+  "evidence_directory": "h100_csr",
+  "status": "PASS",
+  "remaining_after_static_bytes": 12516,
+  "writable_sram_check": "PASS",
+  "artifacts_sha256": {
+    "ram_probe_v11.ino.elf": "101262277850049d380d7bb38a0f7c52e0524f3810b521da7e8072c18148570b",
+    "ram_probe_v11.ino.map": "1768cc7ae09e2d10b46cde38740f687564952b58eb953bbcf9740e38ffc3ab02",
+    "ram_probe_v11.ino.bin": "8825d7ba4afa398dfda547886420318d40e4195c7e9f891711c0a714cbc9beda"
+  }
+}

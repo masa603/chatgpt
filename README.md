@@ -1,10 +1,10 @@
 # 色補正実験：最新版の案内
 
-**2026年12月4日：50次元Denseを新しく学習し，UNO R4 WiFi向けのコンパイルに成功しました．[追加確認のPDF](ram_experiment_v11/h50/summary.pdf) ／ [データとコード](ram_experiment_v11/h50/README.md)**
+**2026年12月4日：40・60・80・100次元のDense／CSR，全8条件のボード向けコンパイルを確認しました．[全結果と元ログ](ram_experiment_v11/target_builds/full8/README.md) ／ [結果CSV](ram_experiment_v11/target_builds/full8/results.csv)**
 
-50次元の静的RAMは18,672 byteです．保存10回分のPC再計算の平均MSEは245.90です．追加で60次元を実際にビルドし，DenseのRAM配置によるリンク失敗と，CSRの成功（静的RAM13,604 byte）を確認しました．[60次元の元ログ](ram_experiment_v11/target_builds/h60/README.md)を保存しています．これらのボード上での実行・速度・新規測定は未実施です．
+DenseはH40が成功，H60・80・100がRAM容量・配置の問題で失敗し，CSRは全4条件で成功しました．追加のH50 Denseも成功し，静的RAMは18,672 byte，保存入力のPC再計算の平均MSEは245.90です．[H50の確認記録](ram_experiment_v11/h50/README.md)は別に保存しています．ボード上での実行・速度・新規測定は未実施です．
 
-[レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) は，配列容量の計算とPCでの精度再評価を反映しています．「未取得」は，対象プログラムの実機ログがまだ確認できていない欄です．
+[レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) に，全8条件のビルド結果を反映しています．表の「使用量表示なし」は，リンク失敗で最終使用量が表示されなかった欄です．
 
 採取時の[報告書PDF](experiment_report_v10/report.pdf)は，その配列配置で確認したFlash・静的RAM・速度・精度の記録です．現在の実装の実機結果は別に取得して反映します．
 2026年11月27日更新．提出用レポートは用語表と重複説明を削り，句読点を「．」「，」に統一しました．内容を理解するための解説PDFも用意しています．

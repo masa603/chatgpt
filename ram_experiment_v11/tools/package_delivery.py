@@ -22,8 +22,11 @@ def build():
     additional=json.loads(additional_path.read_text()) if additional_path.exists() else None
     h60_path=ROOT/'target_builds/h60/summary.json'
     h60=json.loads(h60_path.read_text()) if h60_path.exists() else None
+    all_builds_path=ROOT/'target_builds/full8/summary.json'
+    all_builds=json.loads(all_builds_path.read_text()) if all_builds_path.exists() else None
     record={'date_japan':'2026-12-04',
-        'scope':'H60 target builds and additional H50 verified;physical execution and remaining target builds pending',
+        'scope':'All8 target builds and additional H50 verified;physical execution and timing pending',
+        'verified_all8_target_builds':[{k:c[k] for k in ['H','format','status','physical_execution']} for c in all_builds['conditions']] if all_builds else [],
         'verified_H60_target_builds':[{k:c[k] for k in ['H','format','status','physical_execution']} for c in h60['conditions']] if h60 else [],
         'additional_H50_target_compile':additional['Arduino_target_compile'] if additional else None,
         'additional_H50_physical_execution':additional['Arduino_execution_status'] if additional else None,
