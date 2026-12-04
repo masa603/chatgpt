@@ -146,7 +146,7 @@ def build():
     theory='# 仕組みと計算方法'+source.split('# 仕組みと計算方法',1)[1].split('# 実験方法',1)[0]
     theory=theory.replace('パーソナルコンピュータ（Personal Computer：PC）','PC')
     theory=theory.replace('この計算は数値配列のみを対象とし，構造体・アラインメント・Arduinoコア等を含むFlash全体は，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に評価した．',
-        'この計算はRAMに置く数値配列のみを対象とする．構造体・アラインメント・Arduinoの共通変数を含む静的RAMは，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に取得する．')
+        'この計算はRAMに置く数値配列のみを対象とする．構造体・アラインメント・Arduinoの共通変数を含む静的RAMは，Arduinoのコマンドラインインターフェース（Command Line Interface：CLI）のビルド結果から取得した．')
     explanations=json.loads((HERE/'report_sources/equation_explanations.json').read_text())
     explained=[]
     def expand_equation(match):
