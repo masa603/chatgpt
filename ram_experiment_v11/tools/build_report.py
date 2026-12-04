@@ -16,6 +16,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
+from report_figures import create_method_figures
+
 HERE=Path(__file__).resolve().parents[1]
 ROOT=HERE.parent
 OLD=ROOT/'experiment_report_v10'
@@ -140,11 +142,12 @@ def build():
     for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
         shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
     plots(rows,device)
+    method_figures=create_method_figures(OLD/'data/training135.csv',OUT/'figures',ROOT)
     source=(OLD/'report.md').read_text()
     metadata=source.split('# はじめに',1)[0]
     metadata=metadata.replace('2026年11月27日','2026年12月4日')
     theory='# 仕組みと計算方法'+source.split('# 仕組みと計算方法',1)[1].split('# 実験方法',1)[0]
-    theory=theory.replace('パーソナルコンピュータ（Personal Computer：PC）','PC')
+    theory=re.sub(r'図([234])',lambda match:'図'+str(int(match[1])-1),theory)
     theory=theory.replace('この計算は数値配列のみを対象とし，構造体・アラインメント・Arduinoコア等を含むFlash全体は，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に評価した．',
         'この計算はRAMに置く数値配列のみを対象とする．構造体・アラインメント・Arduinoの共通変数を含む静的RAMは，Arduinoのコマンドラインインターフェース（Command Line Interface：CLI）のビルド結果から取得した．')
     explanations=json.loads((HERE/'report_sources/equation_explanations.json').read_text())
@@ -155,6 +158,8 @@ def build():
     theory=re.sub(r'(?ms)^::: \{#(eq:[\w-]+) \.numbered-equation\}\n.*?^:::[ \t]*$',expand_equation,theory)
     assert set(explained)==set(explanations) and len(explained)==17
     selected=lambda name:(HERE/f'report_sources/{name}.md').read_text()
+    for name in ['introduction','ending']:
+        assert not re.search(r'^#{2,} ',selected(name),re.M)
     report=metadata+selected('introduction')+'\n'+theory+selected('methods')+'\n'+selected('results')+'\n'+selected('ending')+'\n'
     bibliography='# 参考文献'+source.split('# 参考文献',1)[1].split('# 付録：',1)[0]
     appendix='# 付録：保存済み実測入力の再評価と使用コード\n\n'+source.split('# 付録：各回の実測値と再現資料',1)[1].split('## コメント付きコード',1)[0]
@@ -220,6 +225,9 @@ def build():
         'primary_comparison_hidden_sizes':[40,60,80,100],
         'additional_H50_target_build':h50,
         'all17_equations_explained_in_prose':explained,
+        'introduction_and_ending_have_no_subsections':True,
+        'experiment_workflow_and_training_data_figures':method_figures,
+        'discussion_located_with_results':True,
         'program_and_recording_workflow_explained':True,
         'compiler_static_RAM_totals_available':True,'runtime_RAM_peak_measured':False,'RAM_device_timing_measured':False,
         'h100_dense_capacity_result':'ACTUAL_LINK_ERROR_RAM_CAPACITY;MODEL_ARRAY_ONLY_ALSO_EXCEEDS_32768_BYTES',
@@ -233,6 +241,8 @@ def build():
     (OUT/'README.md').write_text('''# 実験報告書
 
 [PDF](report.pdf) ／ [Word](report.docx) ／ [本文](report.md)
+
+「はじめに」「おわりに」は節分けせず，背景・目的・結果を文章でつないでいます．比較条件は実験方法へ移し，考察は各結果と同じ章に配置しました．[実験のフローチャート](figures/experiment_flow.pdf)と，[実際の学習CSVから描いた学習データの図](figures/training_data.pdf)を本文に追加しています．
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
