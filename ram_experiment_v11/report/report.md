@@ -1,5 +1,5 @@
 ---
-title: "枝刈り・CSRによる色補正モデルのRAM容量削減"
+title: "枝刈り・CSRによる色補正モデルの圧縮"
 subtitle: "アジャイルワーク2　実験報告書"
 author: "25G1017　岩澤大心"
 student-id: "25G1017"

@@ -4,8 +4,8 @@
   "pages": 33,
   "topics": 32,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "201272c8c6ef155b51e86fb28e6654af72dd4205c60156e21287fae3200665b0",
-  "source_report_md_sha256": "a3c4335a5d901d7091bb91f4225db1aff94336ce85d7e7b98c476a40393d306d",
+  "source_report_pdf_sha256": "bb01af9f6924ff69137776bc86b0cc8869afb61b6b3b2b2aa256558fea24da95",
+  "source_report_md_sha256": "ebae3f9cf616eec269e2c8dffe3854742de7af748bf32f51e0486529b9d83420",
   "equations_covered": [
     1,
     2,
@@ -36,10 +36,10 @@
   "code_excerpts_match_used_sources": true,
   "illustrative_values_labelled": true,
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "201272c8c6ef155b51e86fb28e6654af72dd4205c60156e21287fae3200665b0",
-    "ram_experiment_v11/report/report.md": "a3c4335a5d901d7091bb91f4225db1aff94336ce85d7e7b98c476a40393d306d",
-    "ram_experiment_v11/report/report.docx": "a32b57f72995c3bebc198e15eac362bf9595bf30383f12c0be47584092f30f2d",
-    "ram_experiment_v11/report/report.tex": "b6c5cd2b6bf7e46b0ae69910ec39427d1af0cb58d1742cf22a413b84dcfe4fef",
+    "ram_experiment_v11/report/report.pdf": "bb01af9f6924ff69137776bc86b0cc8869afb61b6b3b2b2aa256558fea24da95",
+    "ram_experiment_v11/report/report.md": "ebae3f9cf616eec269e2c8dffe3854742de7af748bf32f51e0486529b9d83420",
+    "ram_experiment_v11/report/report.docx": "63ab3626d39dc588299d50dd700f856b7f4476c5143dc55a6fbb119e764efbb8",
+    "ram_experiment_v11/report/report.tex": "d9a423790fcdba61eccef0a8b7de7c8e40c50e526a5ad3d74d30e03a8e18485e",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
     "ram_experiment_v11/report/verification.json": "8dab4e6e06c386b1725a5261b0161caead2215a96f8cbd62cfdaf8a3ff63d964",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
@@ -50,8 +50,8 @@
     "ram_experiment_v11/ram_probe_v11/elf_ram.py": "d3d8e712e3997aac15015b1aab856527bc97224e42ac0ca19cd67d56737ebefa",
     "ram_experiment_v11/ram_probe_v11/ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
     "ram_experiment_v11/ram_probe_v11/conditions.json": "040863b867fd6c9cd11cddb4df43a81e29fda67ac14aa8f6bbd49e87eabd5b24",
-    "ram_experiment_v11/ram_probe_v11/run_ram_builds.py": "4d1909f400ac46a21d564a52dbf7ee68a0d6b411581a5f73046d5057ba1f6f86",
-    "ram_experiment_v11/ram_probe_v11/README.md": "51c8fd7bf1956baf1f0978b30b5a59a3a6baf2ab80ce98e2a92da2f2814e755e"
+    "ram_experiment_v11/ram_probe_v11/run_ram_builds.py": "16ce06a6b0f3c1a4e22bf8023f0d9daa5a915925d595bafd2dac4754596d0297",
+    "ram_experiment_v11/ram_probe_v11/README.md": "a85923241d7f19fe7b89cfc256f155eda74564c05488dfaa273d3d4c85c8c316"
   },
   "new_sensor_capture": false,
   "retraining": false,

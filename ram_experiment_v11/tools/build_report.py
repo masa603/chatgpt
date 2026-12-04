@@ -125,7 +125,7 @@ def build():
         shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
     plots(rows,device)
     source=(OLD/'report.md').read_text()
-    metadata=source.split('# はじめに',1)[0].replace('色補正モデルの圧縮','色補正モデルのRAM容量削減')
+    metadata=source.split('# はじめに',1)[0]
     metadata=metadata.replace('2026年11月27日','2026年12月4日')
     theory='# 仕組みと計算方法'+source.split('# 仕組みと計算方法',1)[1].split('# 実験方法',1)[0]
     theory=theory.replace('パーソナルコンピュータ（Personal Computer：PC）','PC')

@@ -136,7 +136,7 @@ def main(argv=None):
         if not header.is_file() or not sketch.is_file():
             raise ValueError('run_ram_builds.pyと同じフォルダにram_probe_v11.inoとram_model_v11.hを置いてください。')
         if sha(header) != EXPECTED_HEADER_SHA256:
-            raise ValueError('数値ヘッダが配布RAM版と一致しません。配布ファイルをそのまま置いてください。')
+            raise ValueError('数値ヘッダが配布ファイルと一致しません．配布ファイルをそのまま置いてください．')
         base = [find_cli(args.cli)]
         config = Path(args.config).expanduser() if args.config else Path.home() / '.arduinoIDE/arduino-cli.yaml'
         if args.config and not config.is_file():
