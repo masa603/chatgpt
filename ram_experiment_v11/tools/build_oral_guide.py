@@ -1,0 +1,181 @@
+"""Create an A5 oral guide matching the current report without changing measurements."""
+
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import textwrap
+
+import fitz
+
+HERE=Path(__file__).resolve().parents[1]
+ROOT=HERE.parent
+OLD=ROOT/'experiment_report_v10'
+REPORT=HERE/'report'
+sys.path.insert(0,str(ROOT/'archive/teacher_result_v10'))
+from build_explanation_guide import function,mse_text,read_rows,sha
+
+
+def tokens(code):return re.sub(r'\s+','',re.sub(r'//[^\n]*','',code))
+
+
+def build():
+    protected=[REPORT/name for name in ['report.pdf','report.md','report.docx','report.tex','equations.json','verification.json']]
+    protected += [HERE/name for name in ['pc_replay_mse_all80.csv','pc_replay_mse_summary.csv','host_verification.json','reference/instructor_correction.json']]
+    protected += [p for p in (HERE/'ram_probe_v11').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    before={str(p.relative_to(ROOT)):sha(p) for p in protected}
+    record=json.loads((REPORT/'verification.json').read_text())
+    assert not record['RAM_device_compile_results_received']
+    assert not record['RAM_static_bytes_measured'] and not record['RAM_device_timing_measured']
+    stats={(int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_summary.csv')}
+    reads={(int(r['capture']),int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_all80.csv')}
+    assert len(stats)==8 and len(reads)==80
+    metadata=json.loads((HERE/'ram_probe_v11/conditions.json').read_text())
+    capacities={(c['H'],c['format']):c['model_array_bytes'] for c in metadata['conditions']}
+    selections={h:json.loads((OLD/f'source_snapshot/teacher_result_v10/selection/h{h}/summary.json').read_text()) for h in [40,60,80,100]}
+    reference_times={int(r['H']):r for r in read_rows(OLD/'data/fixed_input_device_timing_capacity.csv')}
+    correction=json.loads((HERE/'reference/instructor_correction.json').read_text())
+    assert correction['scope']=='TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS'
+    for field in ['runs_at_H','compile_fails_at_H']:
+        assert record['instructor_reference_correction']['corrected_reference'][field]==correction['corrected_reference'][field]
+    paths={
+        'inference':HERE/'ram_probe_v11/ram_probe_v11.ino',
+        'header':HERE/'ram_probe_v11/ram_model_v11.h',
+        'scanner':OLD/'code/teacher_fresh_v10/teacher_fresh_v10.ino',
+        'trainer':OLD/'source_snapshot/teacher_result_v10/train.py',
+        'row_weights':OLD/'source_snapshot/teacher_result_v10/data_weights.py',
+    }
+    inference,scanner,trainer=[paths[n].read_text() for n in ['inference','scanner','trainer']]
+    start=inference.index('    float value=m.b1[r];')
+    dense=textwrap.dedent(inference[start:inference.index('\n  }',start)])
+    normalize='''float range = whiteValue - blackValue;
+float result =
+  (value - blackValue) / range;'''
+    for line in normalize.split(';'):
+        if line.strip():assert tokens(line+';') in tokens(function(scanner,'float normalizeInput('))
+    train_flow='''optimizer.zero_grad(); prediction=model(ax)
+# この間に次ページの損失を計算する
+assert torch.isfinite(loss)
+loss.backward(); optimizer.step(); schedule.step()'''
+    assert tokens(train_flow.splitlines()[0]) in tokens(trainer)
+    assert tokens('assert torch.isfinite(loss);loss.backward();optimizer.step();schedule.step()') in tokens(trainer)
+    loss_rows='''loss_rows = F.smooth_l1_loss(
+    prediction, ty,
+    beta=.05, reduction='none'
+).mean(1)'''
+    assert tokens(loss_rows) in tokens(trainer)
+    full_loss=next(line.strip() for line in trainer.splitlines() if line.strip().startswith('loss='))
+    csr='''// 出力の各行を順番に計算する
+for (int r=0; r<layer.rows; r++) {
+  // バイアスから始める
+  float value=layer.bias[r];
+  // この行の非ゼロ重みだけを使う
+  for (uint16_t k=layer.row[r];
+       k<layer.row[r+1]; k++)
+    value += layer.values[k]
+           * input[layer.col[k]];
+  // 隠れ層だけReLUを使う
+  output[r]=(relu && value<0)
+          ? 0 : value;
+}'''
+    actual_csr=function(inference,'void sparseLayer(').split('{',1)[1].rsplit('}',1)[0]
+    assert tokens(csr)==tokens(actual_csr)
+    timer=textwrap.dedent(function(inference,'RAM_NOINLINE uint32_t timeGroup(').split('{',1)[1].rsplit('}',1)[0]).strip()
+    mse_code='''int error=static_cast<int>(pixels[point][c])
+  -ram_fixture::target[point][c];
+mse+=static_cast<double>(error)*error/27.0;'''
+    for line in mse_code.split(';'):
+        if line.strip():assert tokens(line+';') in tokens(inference)
+    changes=100*(float(stats[60,'CSR']['mean_mse'])/float(stats[60,'DENSE']['mean_mse'])-1)
+    substitutions={
+        'DENSE_CODE':dense,'NORMALIZE_CODE':normalize,'TRAIN_FLOW_CODE':train_flow,
+        'LOSS_ROWS_CODE':loss_rows,'FULL_LOSS_CODE':full_loss,'CSR_BODY':csr,'TIMER_BODY':timer,'MSE_CODE':mse_code,
+        'TAU60':f"{selections[60]['selected']['threshold']:.8f}",
+        'H60_MEAN':mse_text(stats[60,'DENSE']['mean_mse']),
+        'H60_MEAN_C':mse_text(stats[60,'CSR']['mean_mse']),
+        'H60_SD':mse_text(stats[60,'DENSE']['sample_stddev_mse']),
+        'H60_FIRST':mse_text(reads[1,60,'DENSE']['mse_pc_ram_code']),
+        'H60_SECOND':mse_text(reads[2,60,'DENSE']['mse_pc_ram_code']),
+        'H60_MSE_CHANGE':f'{changes:.2f}',
+        'TEACHER_RUNS':str(correction['corrected_reference']['runs_at_H']),
+        'TEACHER_FAILS':str(correction['corrected_reference']['compile_fails_at_H']),
+        'MEAN_TABLE':'\n'.join(f"| {h} | {mse_text(stats[h,'DENSE']['mean_mse'])} | {mse_text(stats[h,'CSR']['mean_mse'])} |" for h in selections),
+        'PASS_COUNT_TABLE':'\n'.join(f"| {h} | {stats[h,'DENSE']['reads_with_mse_le300']}/10 | {stats[h,'CSR']['reads_with_mse_le300']}/10 |" for h in selections),
+        'VALIDATION_TABLE':'\n'.join(f"| {h} | {mse_text(s['dense_validation_mse'])} | {mse_text(s['selected']['validation_mse'])} |" for h,s in selections.items()),
+        'CAPACITY_TABLE':'\n'.join(f"| {h} | {capacities[h,'DENSE']:,} | {capacities[h,'CSR']:,} |" for h in selections),
+        'TIME_TABLE':'\n'.join(f"| {h} | {float(d['dense_mean_us']):.3f} | {float(d['csr_mean_us']):.3f} | {-float(d['csr_time_change_percent']):.2f}% |" for h,d in reference_times.items()),
+    }
+    body=(HERE/'report_sources/oral_guide.md').read_text()
+    for key,value in substitutions.items():body=body.replace('@@'+key+'@@',value)
+    assert '@@' not in body
+    assert len(re.findall(r'^# \d+　',body,re.M))==32
+    assert set(range(1,18)).issubset({int(n) for n in re.findall(r'\((\d+)\)',body)})
+    assert not re.search(r'RAM(?:配置)?版',body,re.I)
+    assert '。' not in body and '、' not in body
+    output=HERE/'explanation';output.mkdir(exist_ok=True)
+    (output/'oral_guide.md').write_text(body)
+    header=r'''\usepackage{setspace,needspace,etoolbox}
+\setstretch{1.08}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\setlength{\footskip}{18pt}
+\renewcommand{\arraystretch}{1.08}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\usepackage{fvextra}
+\newcommand{\oralcodefont}{\fontsize{10}{12}\selectfont}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,fontsize=\oralcodefont,commandchars=\\\{\}}
+\renewcommand{\CommentTok}[1]{\textcolor[rgb]{0.25,0.25,0.25}{#1}}
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}\vspace*{-4mm}{\LARGE\bfseries\@title\par}\vspace{3mm}{\normalsize\@date\par}\end{center}}
+\makeatother
+'''
+    (output/'oral_header.tex').write_text(header)
+    command=['pandoc','oral_guide.md','--from=markdown-implicit_figures','--standalone','--resource-path=.',
+        '-V','documentclass=extarticle','-V','fontsize=14pt','-V','papersize=a5','-V','geometry:margin=12mm',
+        '-V','mainfont=Noto Sans CJK JP','-V','sansfont=Noto Sans CJK JP','-V','monofont=Noto Sans Mono CJK JP',
+        '--include-in-header=oral_header.tex']
+    environment=dict(os.environ,XDG_CACHE_HOME=os.environ.get('XDG_CACHE_HOME','/tmp/current-oral-cache'))
+    for options in [['--output=oral_guide.tex'],['--pdf-engine=xelatex','--output=oral_guide.pdf']]:
+        result=subprocess.run(command+options,cwd=output,env=environment,capture_output=True,text=True)
+        if result.returncode:raise RuntimeError(result.stderr)
+        if options[-1].endswith('.pdf'):(output/'oral_build.log').write_text(result.stderr)
+    assert before=={str(p.relative_to(ROOT)):sha(p) for p in protected}
+    with fitz.open(output/'oral_guide.pdf') as pdf:
+        pages=len(pdf)
+        assert len(pdf.get_toc())==32
+        assert pages==33,'Expected one cover and one page per topic;check overflow.'
+        assert [entry[2] for entry in pdf.get_toc()]==list(range(2,34))
+        assert all(len(page.get_text())>100 for page in pdf)
+    verification={
+        'date_japan':'2026-12-04','role':'ORAL_EXPLANATION_OF_CURRENT_REPORT',
+        'pages':pages,'topics':32,'format':'A5,14pt body,10pt code,one topic per page',
+        'source_report_pdf_sha256':sha(REPORT/'report.pdf'),
+        'source_report_md_sha256':sha(REPORT/'report.md'),
+        'equations_covered':list(range(1,18)),
+        'all8_mean_MSEs_from_verified_PC_replay':True,'Arduino_RAM_and_time_results_remain_pending':True,
+        'instructor_reference_is_separate_from_own_measurements':correction['corrected_reference'],
+        'version_labels_omitted_from_prose':True,'MSE_display':'TRUNCATE_THIRD_AND_LATER_DECIMALS',
+        'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,
+        'protected_report_code_and_measurements_unchanged':before,
+        'new_sensor_capture':False,'retraining':False,
+        'source_files_sha256':{str(p.relative_to(ROOT)):sha(p) for p in paths.values()},
+    }
+    (output/'oral_verification.json').write_text(json.dumps(verification,ensure_ascii=False,indent=2)+'\n')
+    (output/'README.md').write_text('''# 口頭説明用の資料
+
+[口頭説明PDF](oral_guide.pdf)
+
+最新の[実験レポート](../report/report.pdf)の内容を，32項目で説明するA5の資料です．式17個・使用コード・容量計算・精度・授業の参考条件と実施範囲を，口頭説明と具体例で確認できます．「未取得」の意味と，計算値・PC再評価・実機確認の区別も説明しています．
+
+原稿は[oral_guide.md](oral_guide.md)，照合記録は[oral_verification.json](oral_verification.json)です．元のレポート・学習済みモデル・測定データは変更していません．保存後は図も含めてオフラインで読めます．
+
+リポジトリのルートで`python3 ram_experiment_v11/tools/build_oral_guide.py`を実行すると再作成できます．Pandoc，XeLaTeX，Noto CJKフォント，PyMuPDFが必要です．
+''')
+    print('Built oral guide:33 A5 pages,32 topics,17 equations;current report and measured data unchanged.')
+
+
+if __name__=='__main__':build()

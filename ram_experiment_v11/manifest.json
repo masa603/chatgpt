@@ -9,13 +9,48 @@
     },
     {
       "path": "README.md",
-      "bytes": 8681,
-      "sha256": "00a702ee2692fa61bfd92ee8b8e3faae150cb4d0312d8b478c266d60dd1af5ce"
+      "bytes": 8760,
+      "sha256": "0e370e6811379c1d6d55c3728d4023cf92c3f258a25068ca041d7b016961f098"
     },
     {
       "path": "downloads/ram_probe_v11.zip",
       "bytes": 180832,
       "sha256": "4e372ab4f9f35cf17bfca41fcf1a4afb2acdb6dbab0f583e4cd0aa219e9575ba"
+    },
+    {
+      "path": "explanation/README.md",
+      "bytes": 881,
+      "sha256": "6ddd393411352b64f157c6edc526e4e619c50156f1d83c3016b39561bf296b11"
+    },
+    {
+      "path": "explanation/oral_build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "explanation/oral_guide.md",
+      "bytes": 35261,
+      "sha256": "c1b7cc873c7132f86365a7c541d9375c5edddc4dfbc62c2047e3fa4f1039ea5a"
+    },
+    {
+      "path": "explanation/oral_guide.pdf",
+      "bytes": 487469,
+      "sha256": "75d55f6ef4d86b6b75c3a906c83abf45a28de1535e60ba0ba7f32326407dbfa2"
+    },
+    {
+      "path": "explanation/oral_guide.tex",
+      "bytes": 50763,
+      "sha256": "f27044a167dc2b0ff910455f4817ae84db11d791f5c58e588a7a3d6b5009124b"
+    },
+    {
+      "path": "explanation/oral_header.tex",
+      "bytes": 700,
+      "sha256": "22bb9c9fc2cfa18025ea11f9ae376e97b286454a1f285fe7bc90fb3191dffd0f"
+    },
+    {
+      "path": "explanation/oral_verification.json",
+      "bytes": 3657,
+      "sha256": "084ef78b3f416a5f2e890bd86089135405a8340aba6c6cfb22b76a7fab5b8e3e"
     },
     {
       "path": "host_verification.json",
@@ -69,8 +104,8 @@
     },
     {
       "path": "report/README.md",
-      "bytes": 1294,
-      "sha256": "35a38c59ff1f4cacc429b6950885dcb710ec5ab4b73f39a0045f650194e4dcdb"
+      "bytes": 1483,
+      "sha256": "6163a398bd8a59f8528ceaabde68e910d057f72825f2494f0fb1dd2a50d685f2"
     },
     {
       "path": "report/build_docx.log",
@@ -105,7 +140,7 @@
     {
       "path": "report/figures/model_ram_capacity.pdf",
       "bytes": 24720,
-      "sha256": "1fd63b28c9e671f258ef8691dcfd6655d687a88214d84f16244c4e6a60c8cb2d"
+      "sha256": "da486e9f7accc91a6c5c15acfd1c8d36b437074b474dcad25d23fbbc85c9d4ca"
     },
     {
       "path": "report/figures/model_ram_capacity.png",
@@ -114,13 +149,13 @@
     },
     {
       "path": "report/figures/pc_replay_mse.pdf",
-      "bytes": 27047,
-      "sha256": "e392eca619bc94014d837bc97906b484cdf431d5d15b19da647a99e416cdcde1"
+      "bytes": 24211,
+      "sha256": "581233be4028cfd14f937efba63fbb347cda9aa5ff0591f8c33702c1b08884b7"
     },
     {
       "path": "report/figures/pc_replay_mse.png",
-      "bytes": 231576,
-      "sha256": "c4b643e37532f632435920c15840a72d6fcc0c158334d80b10236e30eeb5724f"
+      "bytes": 224637,
+      "sha256": "1be499f54739b172bfb4f2147ae566d9563781ea723e2a88e3254beea95be217"
     },
     {
       "path": "report/figures/theory_learning.png",
@@ -144,23 +179,23 @@
     },
     {
       "path": "report/report.docx",
-      "bytes": 894236,
-      "sha256": "f42d4f6aa85e766d04903373356600a424ffbe4cd97e0b43048b602339af8929"
+      "bytes": 888170,
+      "sha256": "a32b57f72995c3bebc198e15eac362bf9595bf30383f12c0be47584092f30f2d"
     },
     {
       "path": "report/report.md",
-      "bytes": 34886,
-      "sha256": "c3d8ac0cc00427243fa6806d459ae9463f1eac432ef73a3bcf807f88ed5cd60b"
+      "bytes": 35228,
+      "sha256": "a3c4335a5d901d7091bb91f4225db1aff94336ce85d7e7b98c476a40393d306d"
     },
     {
       "path": "report/report.pdf",
-      "bytes": 1055358,
-      "sha256": "e3851a83d021bb35ebb819414589f44f4931ff2df6e647b3bd48a9a8a762d854"
+      "bytes": 1050222,
+      "sha256": "201272c8c6ef155b51e86fb28e6654af72dd4205c60156e21287fae3200665b0"
     },
     {
       "path": "report/report.tex",
-      "bytes": 48791,
-      "sha256": "17d0939ef6c585c510ac149a7cb612e640cedd407c0359f6005dff96de15fab2"
+      "bytes": 49133,
+      "sha256": "b6c5cd2b6bf7e46b0ae69910ec39427d1af0cb58d1742cf22a413b84dcfe4fef"
     },
     {
       "path": "report/verification.json",
@@ -169,23 +204,28 @@
     },
     {
       "path": "report_sources/ending.md",
-      "bytes": 3799,
-      "sha256": "0ca153f4ca769a07f3bdbbb085e8c93437f9e4020b00042d5cb372da2a9c03a2"
+      "bytes": 3856,
+      "sha256": "18bb3b41a287c1f3bd9994dd55f8f52f79f098f45855f518e4177b7cd7c77634"
     },
     {
       "path": "report_sources/introduction.md",
-      "bytes": 2683,
-      "sha256": "d5016cfa07b1f08f1b2848e9bcfdcc91e9a980e1bdefef5c340fac5a4e1357c3"
+      "bytes": 2707,
+      "sha256": "3dd4828ef8266d053562a0f451e54866aaa2d1cce1d6d831bc6a44c9e939892f"
     },
     {
       "path": "report_sources/methods.md",
-      "bytes": 7453,
-      "sha256": "a96fb8f9894f56cae0bb57702e1005c9dc0357c18d69cfd402eed7fd9aaf5f46"
+      "bytes": 7501,
+      "sha256": "bef255ea355d20a42493004758fc3ab972e877cc56c65059fa77453b3f048d21"
+    },
+    {
+      "path": "report_sources/oral_guide.md",
+      "bytes": 33640,
+      "sha256": "97b6fde8d0542cbdeb2591e62e46f164c0b4eee383ba20e999de82594a555086"
     },
     {
       "path": "report_sources/results.md",
-      "bytes": 4689,
-      "sha256": "fd5d9e9f39bd882b10069de822d563b43192ac46028212c706bc28cae3f06929"
+      "bytes": 4917,
+      "sha256": "e3eec572f30de8849ce65eadf7efd6f084b4108b125b19a5d1d66261e6acc93b"
     },
     {
       "path": "results_template.csv",
@@ -198,9 +238,14 @@
       "sha256": "5101cc155685c3e009a02c03bd0ede7e71dd9db36a188d82e30a1f94e6ddaf49"
     },
     {
+      "path": "tools/build_oral_guide.py",
+      "bytes": 11005,
+      "sha256": "60f3b6c6e65281a336291987f3ae86c3efb7c67809c824492c63471aedf57786"
+    },
+    {
       "path": "tools/build_report.py",
-      "bytes": 15298,
-      "sha256": "84052ca2a0db47ed0f9c890dc96d345c718219c241d9736e40b4c39db032dddd"
+      "bytes": 15392,
+      "sha256": "572940bd76e02d4e8a3c0bceaa2b7d2f7509fc8b9eb5eb39728cbc4b1446b69c"
     },
     {
       "path": "tools/generate.py",

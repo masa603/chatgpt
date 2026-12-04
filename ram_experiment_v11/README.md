@@ -1,10 +1,10 @@
 # RAM配置での追加比較
 
-2026年12月4日．先生の指示に合わせ，モデルの重み・バイアス・CSR索引を，読み書き可能なRAM配列にした版です．**ArduinoでのRAM値・実行結果・速度は，これから取得します．**
+2026年12月4日．モデルの重み・バイアス・CSR索引を，読み書き可能なRAM配列として実装しています．**ArduinoでのRAM値・実行結果・速度は，これから取得します．**
 
 **[Arduino用ZIPをダウンロード](downloads/ram_probe_v11.zip)**
 
-[RAM配置版のレポートPDF](report/report.pdf) ／ [Word](report/report.docx) を追加しました．モデル配列の論理RAM容量，保存済み90入力のPC再評価，未取得の実機測定を区別しています．[PC再評価80個のMSE](pc_replay_mse_all80.csv)と[10回分の集計](pc_replay_mse_summary.csv)も保存しました．
+[レポートPDF](report/report.pdf) ／ [Word](report/report.docx) ／ [口頭説明用PDF（33ページ）](explanation/oral_guide.pdf) を用意しています．モデル配列の論理RAM容量，保存済み90入力のPC再評価，未取得の実機測定を区別しています．[PC再評価80個のMSE](pc_replay_mse_all80.csv)と[10回分の集計](pc_replay_mse_summary.csv)も保存しました．
 
 授業の参考条件は，教授からの訂正に従い「40次元で動作・50次元でコンパイル不可」と記載しています．訂正は授業例に適用し，実際の測定値や元の配布PDFは保持しています．[訂正記録](reference/instructor_correction.json)
 
@@ -111,4 +111,4 @@ python3 ram_experiment_v11/tools/verify_host.py
 python3 ram_experiment_v11/tools/verify_tools.py
 ```
 
-再生成と数値検査にはNumPyとg++が必要です．Arduino IDEでの手動検証と，自動コンパイル用スクリプトは再学習を行いません．旧レポートの本文・測定値は変更せず，RAM版レポートを別に作成しています．実機結果は受領後に反映します．レポートは`python3 ram_experiment_v11/tools/build_report.py`で再作成できます．
+再生成と数値検査にはNumPyとg++が必要です．Arduino IDEでの手動検証と，自動コンパイル用スクリプトは再学習を行いません．採取時のレポート・測定値は保持しています．実機結果は受領後に反映します．レポートは`python3 ram_experiment_v11/tools/build_report.py`で，口頭説明用PDFは`python3 ram_experiment_v11/tools/build_oral_guide.py`で再作成できます．

@@ -1,10 +1,10 @@
 # 色補正実験：最新版の案内
 
-**2026年12月4日：先生の指示に合わせた[RAM配置版の追加比較](ram_experiment_v11/README.md)を用意しました．Arduinoでの新しいRAM値は取得待ちです．**
+**2026年12月4日：[使用プログラムと比較手順](ram_experiment_v11/README.md)を更新しました．ArduinoでのRAM値は取得待ちです．**
 
-[RAM配置版のレポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word版](ram_experiment_v11/report/report.docx) は，論理RAM容量とRAM版コードでのPC再評価を反映しています．実機RAM・コンパイル結果・時間は未取得と記載しています．
+[レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) は，配列容量の計算とPCでの精度再評価を反映しています．「未取得」は，対象プログラムの実機ログがまだ確認できていない欄です．
 
-これまでの[報告書PDF](experiment_report_v10/report.pdf)は，旧配置で確認したFlash・静的RAM・速度・精度の記録です．RAM版の結果は分けて取得し，反映します．
+採取時の[報告書PDF](experiment_report_v10/report.pdf)は，その配列配置で確認したFlash・静的RAM・速度・精度の記録です．現在の実装の実機結果は別に取得して反映します．
 2026年11月27日更新．提出用レポートは用語表と重複説明を削り，句読点を「．」「，」に統一しました．内容を理解するための解説PDFも用意しています．
 図表キャプションは中央揃え・句読点なしです．MSEは小数第2位まで表示し，第3位以降を切り捨てています．元の測定データは保持しています．
 使用関数の役割は本文で説明し，行ごとの説明は付録のコメント付きコードにまとめています．
@@ -13,16 +13,16 @@
 
 | やりたいこと | 開く場所 |
 | --- | --- |
-| constを使わずRAMで比較する | [RAM版コードと手順](ram_experiment_v11/README.md) ／ [Arduino用ZIP](ram_experiment_v11/downloads/ram_probe_v11.zip) |
-| RAM配置版の報告書を見る | [RAM版PDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) |
-| 旧配置の報告書・測定記録を見る | [旧版PDF](experiment_report_v10/report.pdf) |
-| 完成版を口頭で説明する練習をする | [口頭説明用PDF](experiment_report_v10/explanation/oral_guide.pdf) |
+| constを使わずRAMで比較する | [使用コードと手順](ram_experiment_v11/README.md) ／ [Arduino用ZIP](ram_experiment_v11/downloads/ram_probe_v11.zip) |
+| 報告書を見る | [PDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) |
+| 採取時の報告書・測定記録を見る | [採取時のPDF](experiment_report_v10/report.pdf) |
+| 口頭で説明する練習をする | [口頭説明用PDF（33ページ）](ram_experiment_v11/explanation/oral_guide.pdf) |
 | 目的・方法・MSE集計まで確認する | [途中稿PDF（完成版からの抜粋）](experiment_report_v10/draft/report_draft.pdf) |
-| レポートの内容を理解する | [本人用の解説PDF（8ページ）](experiment_report_v10/explanation/guide.pdf) |
-| 電車で実験・式・コードを読む | [A5解説PDF（23ページ）](experiment_report_v10/explanation/commute_guide.pdf) |
+| 採取時の実装を理解する | [解説PDF（8ページ）](experiment_report_v10/explanation/guide.pdf) |
+| 採取時の式・コードを読む | [A5解説PDF（23ページ）](experiment_report_v10/explanation/commute_guide.pdf) |
 | 回路図を見る | [回路図PDF](experiment_report_v10/figures/circuit.pdf) ／ [元画像PNG](experiment_report_v10/figures/circuit.png) |
-| LaTeXで編集する | [report.tex](experiment_report_v10/report.tex) |
-| Wordで編集する | [report.docx](experiment_report_v10/report.docx) |
+| LaTeXで編集する | [report.tex](ram_experiment_v11/report/report.tex) |
+| Wordで編集する | [report.docx](ram_experiment_v11/report/report.docx) |
 | 各次元の色画像とMSEを見る | [色画像の一覧](experiment_report_v10/color_images/README.md) |
 | 使ったArduinoプログラムを見る | [code](experiment_report_v10/code) |
 | 学習データを見る | [training135.csv](experiment_report_v10/data/training135.csv) |
@@ -34,11 +34,12 @@
 
 ```text
 README.md                 ← この案内
-experiment_report_v10/    ← 最新版の報告書・コード・データ一式
+ram_experiment_v11/       ← 使用コード・報告書・口頭説明・PC再評価
+experiment_report_v10/    ← 採取時のプログラム・入力・元の実測記録
 archive/                  ← 開発履歴・再計算用ソース・別の課題
 ```
 
-最新版の内容と再計算方法は [報告書一式の説明](experiment_report_v10/README.md) にまとめています。
+現在の実装と説明資料は [使用コード・報告書の案内](ram_experiment_v11/README.md) に，採取時の記録は [実測データ一式](experiment_report_v10/README.md) にまとめています．
 過去のV3〜V9や旧MSE、以前の計画書を調べるときは [archiveの案内](archive/README.md) を開いてください。
 
 ## Arduinoのコードを選ぶ

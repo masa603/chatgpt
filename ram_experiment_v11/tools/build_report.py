@@ -85,7 +85,7 @@ def plots(rows,device):
         ax.set_xticks(range(1,11));ax.grid(alpha=.2,which='both')
         ax.set_xlabel('保存された実測入力の読取回');ax.set_ylabel('PC再評価MSE')
     axes[0,0].legend(fontsize=10)
-    figure.suptitle('RAM版コードによる保存済み実測入力のPC再評価')
+    figure.suptitle('保存済み実測入力のPC再評価')
     figure.tight_layout(rect=(0,0,1,.96))
     for extension in ['png','pdf']:figure.savefig(OUT/f'figures/pc_replay_mse.{extension}',dpi=180)
     plt.close(figure)
@@ -126,7 +126,6 @@ def build():
     plots(rows,device)
     source=(OLD/'report.md').read_text()
     metadata=source.split('# はじめに',1)[0].replace('色補正モデルの圧縮','色補正モデルのRAM容量削減')
-    metadata=metadata.replace('アジャイルワーク2　実験報告書','アジャイルワーク2　実験報告書（RAM配置版）')
     metadata=metadata.replace('2026年11月27日','2026年12月4日')
     theory='# 仕組みと計算方法'+source.split('# 仕組みと計算方法',1)[1].split('# 実験方法',1)[0]
     theory=theory.replace('パーソナルコンピュータ（Personal Computer：PC）','PC')
@@ -139,7 +138,7 @@ def build():
     appendix=appendix.replace('## 全10回のDense MSE','## 保存実測10回分のPC再評価Dense MSE')
     appendix=appendix.replace('## 全10回の枝刈り＋CSR MSE','## 保存実測10回分のPC再評価CSR MSE')
     appendix=appendix.replace('使用コード・集計CSV・元ログと再計算手順は同梱READMEに，各ファイルのSHA-256（256-bit Secure Hash Algorithm）は `manifest.json` に示す．',
-        'RAM版コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit Secure Hash Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは旧版の記録として保持した．')
+        '使用コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit Secure Hash Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは採取時の記録として保持した．')
     implementation=(HERE/'ram_probe_v11/ram_probe_v11.ino').read_text()
     csr=annotate(function(implementation,'void sparseLayer('))
     timer=annotate(function(implementation,'RAM_NOINLINE uint32_t timeGroup('))
@@ -169,6 +168,7 @@ def build():
     }
     for key,value in replacements.items():report=report.replace('@@'+key+'@@',value)
     assert '@@' not in report and '。' not in report and '、' not in report
+    assert 'RAM版' not in report and 'RAM配置版' not in report
     (OUT/'report.md').write_text(report)
     equation_count=write_equation_record(OUT/'equations.json',report);assert equation_count==17
     shutil.copyfile(OLD/'header.tex',OUT/'header.tex')
@@ -192,15 +192,17 @@ def build():
         'source_files':{str(p.relative_to(ROOT)):sha(p) for p in [HERE/'pc_replay_mse_all80.csv',HERE/'pc_replay_mse_summary.csv',HERE/'host_verification.json',HERE/'ram_probe_v11/ram_probe_v11.ino',HERE/'ram_probe_v11/ram_model_v11.h',correction_path]}}
     assert original_report=={name:sha(OLD/name) for name in original_report}
     (OUT/'verification.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
-    (OUT/'README.md').write_text('''# RAM配置版のレポート
+    (OUT/'README.md').write_text('''# 実験報告書
 
 [PDF](report.pdf) ／ [Word](report.docx) ／ [本文](report.md)
 
-モデル配列をRAMへ置く実装と容量手計算，保存済み実測入力90組のPC再評価を反映しています．RAM版の実機ビルド・RAM表示・実行時間は未取得として記載しました．100次元Denseの32 KB超過は配列容量からの理論判定であり，受領していないコンパイルエラーを実測結果にはしていません．
+[口頭説明用PDF](../explanation/oral_guide.pdf)は，式・コード・結果を32項目で説明する33ページの資料です．
+
+モデル配列をRAMへ置く実装と容量手計算，保存済み実測入力90組のPC再評価を反映しています．実機ビルド・RAM表示・実行時間は未取得として記載しました．「未取得」は，対象プログラムの実機用ビルドログや計測結果をまだ確認できていないことを示します．100次元Denseの32 KB超過は配列容量からの理論判定です．
 
 授業の参考条件は，教授からの訂正として「40次元で動作・50次元でコンパイル不可」へ変更しています．[訂正内容の記録](../reference/instructor_correction.json)に出典と対象範囲を保存し，元の配布PDFは保持しています．
 
-旧保存配置の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [RAM版の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
+読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
 実際のコンパイル結果を受領後，該当条件の成否・RAM使用量・実行結果を反映します．
 ''')
