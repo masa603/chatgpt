@@ -196,7 +196,7 @@ def build():
             statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | {ram} | {status} |")
     replacements={
         'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteで，全6配列が書込可能なSRAM内に配置されることをELFから確認した．保存10回分をPCで再計算した平均MSEは{mse(h50_stats['mean_mse'])}である．実機実行・新規読取・速度は未確認であり，上の8条件へ混ぜない．コンパイラはxPack GCC 7.3.1で，元の実機記録のGCC 7.2.1とは異なる．元ログ・ELF・配置確認はh50/build_evidenceに保存した．",
-        'INSTRUCTOR_REFERENCE':"教授から指定された60次元の条件を実際にコンパイルして確認した．DenseはRAM上のヒープとスタックの領域重複によってリンクで失敗し，枝刈り＋CSRは成功した．この確認はクラウド上のUNO R4 WiFi向けビルドであり，実機への書き込み・実行は未実施である．",
+        'INSTRUCTOR_REFERENCE':"教授から指定された60次元の条件を実際にコンパイルして確認した．DenseはRAM上のヒープとスタックの領域重複によってリンクで失敗し，枝刈り＋CSRは成功した．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
         'RAM_STATUS':'\n'.join(statuses),

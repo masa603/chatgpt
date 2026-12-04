@@ -100,8 +100,8 @@
     },
     {
       "path": "explanation/oral_guide.pdf",
-      "bytes": 502315,
-      "sha256": "745c60890540f47dfb9d00ea65d2ea6185d26cbe42082725eb0e552fc32692f3"
+      "bytes": 502329,
+      "sha256": "b9adf034a6fa199897f33cd7a78beb31581e907ff914db7ff32d1e777adcdab5"
     },
     {
       "path": "explanation/oral_guide.tex",
@@ -116,7 +116,7 @@
     {
       "path": "explanation/oral_verification.json",
       "bytes": 14393,
-      "sha256": "3250ff1e0bda372f7007eceb6c248d4958ddeb6ff6ce00931346109979c8aeb9"
+      "sha256": "4449492229002a8840e48c0cf4ec3a5f407601db10bd16bd2777f19ae3432b6c"
     },
     {
       "path": "h50/.gitattributes",
@@ -595,23 +595,23 @@
     },
     {
       "path": "report/report.docx",
-      "bytes": 1257124,
-      "sha256": "3e1ac85414840f36b0771e346e597a21d3cad04a554a988377cdbdbc7763bbdd"
+      "bytes": 1257101,
+      "sha256": "3758ad05b088b526380ece60366427da5fecb1bd3ab20168469bae38b0d00d6f"
     },
     {
       "path": "report/report.md",
-      "bytes": 51191,
-      "sha256": "e92f2edb5be0a8b1c566fec1fe633afd870406b199232aa001b85eb14b3992eb"
+      "bytes": 51063,
+      "sha256": "1f95eb547665fa4d9fe45e1776394f65193d07e94d1236e7f47e673d4c2c5666"
     },
     {
       "path": "report/report.pdf",
-      "bytes": 1443928,
-      "sha256": "a356e47fb33a14db238b1470fc0a1172e800228cbd2ef1e4b442629e71a50ca9"
+      "bytes": 1443814,
+      "sha256": "1fccd5c6eaf8884f8a1c48dc53a0927ea638fb7437415f3521fac9dbd34197c6"
     },
     {
       "path": "report/report.tex",
-      "bytes": 65230,
-      "sha256": "96994d0d6ced37404c959457167c708355e8f65c4ba8b00bc0d803d2d9146191"
+      "bytes": 65102,
+      "sha256": "3638d341293e4d6fba81987921dd91caccedf8bfe7672b8ca1935aa0ee9c40db"
     },
     {
       "path": "report/verification.json",
@@ -1015,8 +1015,8 @@
     },
     {
       "path": "tools/build_report.py",
-      "bytes": 19925,
-      "sha256": "d7de865e1df105213fe1412eebae7268f22ebfc24f02668a7b095f88468e1ef6"
+      "bytes": 19797,
+      "sha256": "b9a351b17201191076b607beda7537ec8879921953403fa1a02f5dc8e7da7915"
     },
     {
       "path": "tools/complete_target_builds.py",
