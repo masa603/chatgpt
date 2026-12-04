@@ -1,0 +1,19 @@
+{
+  "H": 60,
+  "format": "DENSE",
+  "status": "LINK_ERROR_RAM_LAYOUT_OVERLAP",
+  "model_array_bytes": 16332,
+  "flash_bytes": null,
+  "static_ram_bytes": null,
+  "actual_failed_builds": 2,
+  "heap_start": "0x20005b78",
+  "heap_end_inclusive": "0x20007b77",
+  "heap_reserved_bytes": 8192,
+  "stack_start": "0x20007b00",
+  "stack_end_inclusive": "0x20007eff",
+  "stack_reserved_bytes": 1024,
+  "vector_table_reserved_bytes": 256,
+  "overlap_bytes": 120,
+  "physical_execution": "NOT_RUN",
+  "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
+}

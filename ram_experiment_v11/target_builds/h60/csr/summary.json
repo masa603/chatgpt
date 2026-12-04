@@ -1,0 +1,12 @@
+{
+  "H": 60,
+  "format": "CSR",
+  "compile_returncode": 0,
+  "compile_success": true,
+  "scope": "CLOUD_ARM_CROSS_COMPILE;NOT_PHYSICAL_EXECUTION",
+  "physical_execution": "NOT_RUN",
+  "flash_bytes": 63472,
+  "static_ram_bytes": 13604,
+  "writable_SRAM_check": "PASS",
+  "model_array_bytes": 6449
+}

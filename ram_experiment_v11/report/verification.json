@@ -1,6 +1,166 @@
 {
   "date_japan": "2026-12-04",
   "role": "RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS",
+  "RAM_target_compile_results_available": true,
+  "RAM_target_static_bytes_available": true,
+  "RAM_device_execution_measured": false,
+  "verified_H60_target_builds": {
+    "date_japan": "2026-12-04",
+    "conditions": [
+      {
+        "H": 60,
+        "format": "DENSE",
+        "status": "LINK_ERROR_RAM_LAYOUT_OVERLAP",
+        "model_array_bytes": 16332,
+        "flash_bytes": null,
+        "static_ram_bytes": null,
+        "actual_failed_builds": 2,
+        "heap_start": "0x20005b78",
+        "heap_end_inclusive": "0x20007b77",
+        "heap_reserved_bytes": 8192,
+        "stack_start": "0x20007b00",
+        "stack_end_inclusive": "0x20007eff",
+        "stack_reserved_bytes": 1024,
+        "vector_table_reserved_bytes": 256,
+        "overlap_bytes": 120,
+        "physical_execution": "NOT_RUN",
+        "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
+      },
+      {
+        "H": 60,
+        "format": "CSR",
+        "status": "PASS",
+        "model_array_bytes": 6449,
+        "flash_bytes": 63472,
+        "static_ram_bytes": 13604,
+        "remaining_after_static_bytes": 19164,
+        "writable_sram_check": "PASS",
+        "physical_execution": "NOT_RUN",
+        "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
+      }
+    ],
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "environment": "ArduinoCLI1.6.0;ArduinoCore-renesas source1.6.0;API1.5.2;xPackGCC7.3.1",
+    "scope": "ACTUAL_CLOUD_ARM_CROSS_COMPILATION;NO_PHYSICAL_BOARD_EXECUTION",
+    "source_sketch_sha256": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
+    "source_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+    "linker_script_sha256": "f8ad11b0a477a889471fbd922be2d535f6df1e0162cb74d39b44adc16fcc9fd7",
+    "source_or_heap_or_stack_modified_to_force_failure": false,
+    "new_sensor_captures": 0,
+    "retraining": false,
+    "files": [
+      {
+        "path": "csr/command.json",
+        "sha256": "6e7acb5d692c16463f984293e4b7b9bb03f6468f50949f59d8187e43dc28ad82",
+        "bytes": 574
+      },
+      {
+        "path": "csr/compile.json",
+        "sha256": "1178251693356f5a76c0f91d511a7462c2d0a9e4fdcd2a48eea4b1a912703c6a",
+        "bytes": 15331
+      },
+      {
+        "path": "csr/compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "csr/compiler_output.txt",
+        "sha256": "06afc518d823f20276f58f64be74d317792f276330db01852adf2cd010ccfdf8",
+        "bytes": 204
+      },
+      {
+        "path": "csr/elf_ram_layout.json",
+        "sha256": "3084e2542aee652eed2d64c7a406d44a5b3aca4025b68f402d22adcb9754f331",
+        "bytes": 1599
+      },
+      {
+        "path": "csr/ram_probe_v11.ino.elf",
+        "sha256": "6294636150c1dcfe4ac9d0cf319c4c0ca7f22739492122f531188bf0f71ace2b",
+        "bytes": 3995868
+      },
+      {
+        "path": "csr/ram_probe_v11.ino.map",
+        "sha256": "c8f016f4cfaed9af91dae44f89797f8665503e74cd04fca89f19eb606ee49688",
+        "bytes": 1957536
+      },
+      {
+        "path": "csr/result.json",
+        "sha256": "00e70447139a6d5f9809b8acc3eb50363828def43341fa8c9bf7e9d3c893f50a",
+        "bytes": 326
+      },
+      {
+        "path": "csr/summary.json",
+        "sha256": "2e3aeeceae0fc237dcb7327c3e42dcbf0bb6343cf81e625b88aecaab1f82d0f0",
+        "bytes": 298
+      },
+      {
+        "path": "dense/command.json",
+        "sha256": "654c58dcc7f93adbba8f2ad7fe3bcd012a38d5bd1a6ee748cc2ed76f2f48bdfe",
+        "bytes": 576
+      },
+      {
+        "path": "dense/compile.json",
+        "sha256": "b6dd5d23a253408394e2672e75cb1077ee47fa5d49207df3abb4774edacec0ff",
+        "bytes": 15277
+      },
+      {
+        "path": "dense/compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "dense/compiler_output.txt",
+        "sha256": "882a416903cc4349e5bd52ea60206de51b2c0cd0b1de3bb7a16ba2636fa95b19",
+        "bytes": 292
+      },
+      {
+        "path": "dense/ram_probe_v11.ino.map",
+        "sha256": "5fe74fde36a0fa4422ea79e9174c8af50164c1f1954bad5b5433fe7b5775550d",
+        "bytes": 1979243
+      },
+      {
+        "path": "dense/recheck.ino.map",
+        "sha256": "ec9ce55bce33233cc4dd056d40facb8e00763096bd0d33b5b52fc38b01039750",
+        "bytes": 2068459
+      },
+      {
+        "path": "dense/recheck_command.json",
+        "sha256": "5a6c88a7b7d725a5c72123298dd0ad8f02faf6e817546b055affc6146962774e",
+        "bytes": 597
+      },
+      {
+        "path": "dense/recheck_compile.json",
+        "sha256": "20bca117647a66d9ae9e2a4c88adbc478129d2e7debbcc006382fc27d8660cff",
+        "bytes": 15397
+      },
+      {
+        "path": "dense/recheck_compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "dense/result.json",
+        "sha256": "c8d5946c8a75c3fccd3cd73fbeae8261cdaf61b328ec8e054470b7fa02056908",
+        "bytes": 570
+      },
+      {
+        "path": "dense/summary.json",
+        "sha256": "f4b64ff4b9d0ab03fe7ad6ce8a07c54d097327f07edf694aa5148d7094a5e9da",
+        "bytes": 186
+      },
+      {
+        "path": "fsp.ld",
+        "sha256": "f8ad11b0a477a889471fbd922be2d535f6df1e0162cb74d39b44adc16fcc9fd7",
+        "bytes": 10463
+      },
+      {
+        "path": "toolchain_provenance.json",
+        "sha256": "70004b599b0e0cff50e3d59af21b53b37b8b6469e1f1855bb5970cfd8d15cb18",
+        "bytes": 2913
+      }
+    ]
+  },
   "primary_comparison_hidden_sizes": [
     40,
     60,
@@ -63,7 +223,7 @@
   "all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM": true,
   "instructor_reference_correction": {
     "recorded_date_japan": "2026-12-04",
-    "provenance": "USER_CONFIRMED_INSTRUCTOR_CORRECTION_IN_CONVERSATION",
+    "provenance": "USER_REPORTED_INSTRUCTOR_SPECIFICATION_IN_CONVERSATION",
     "scope": "TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS",
     "original_document": "experiment_report_v10/requirements/week6.pdf",
     "original_document_sha256": "c464f467443b4d4592fbd457d78b074c6692f570fccfb8f29e92bbd27d3a0af3",
@@ -74,10 +234,26 @@
     },
     "corrected_reference": {
       "runs_at_H": 40,
-      "compile_fails_at_H": 50
+      "compile_fails_at_H": 60
     },
     "original_document_modified": false,
-    "changes_to_training_models_or_measurements": false
+    "changes_to_training_models_or_measurements": false,
+    "history": [
+      {
+        "recorded_date_japan": "2026-12-04",
+        "provenance": "USER_CONFIRMED_INSTRUCTOR_CORRECTION_IN_CONVERSATION",
+        "corrected_reference": {
+          "runs_at_H": 40,
+          "compile_fails_at_H": 50
+        },
+        "scope": "TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS"
+      }
+    ],
+    "current_instruction": "教授の指定条件として60次元をコンパイル不可として扱う",
+    "evidence_status": "ACTUAL_H60_DENSE_LINK_FAILURE_AND_CSR_COMPILE_SUCCESS_SEPARATELY_RECORDED",
+    "format_scope": "DENSE_OR_CSR_NOT_SPECIFIED; DO_NOT_INFER_BOTH_FAILED",
+    "student_compile_result_tables_modified": true,
+    "actual_evidence": "ram_experiment_v11/target_builds/h60/summary.json"
   },
   "old_report_files_unchanged": {
     "report.pdf": "3257b6751939e2dc4fd6f94f17da15f2f0a40ae56b0f1c353efd67dc327a8fdf",
@@ -91,6 +267,6 @@
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
     "ram_experiment_v11/ram_probe_v11/ram_probe_v11.ino": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
     "ram_experiment_v11/ram_probe_v11/ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
-    "ram_experiment_v11/reference/instructor_correction.json": "1cee70e7198bd7fd0cd48274386cd45b57fa2c465d8e822176cef8cd6c57937a"
+    "ram_experiment_v11/reference/instructor_correction.json": "ba2d0476d1507691700ce263b6d512e3bd06b477c6559400738320f00b25921b"
   }
 }

@@ -125,6 +125,13 @@ def build():
     h50_stats=read(HERE/'h50/pc_replay_summary.csv')[0]
     assert h50['Arduino_target_compile']=='PASS' and h50['Arduino_execution_status']=='NOT_RUN'
     assert h50['source_sketch_sha256']==sha(HERE/'h50/h50_dense/h50_dense.ino')
+    h60_path=HERE/'target_builds/h60/summary.json'
+    h60=json.loads(h60_path.read_text())
+    assert h60['source_sketch_sha256']==sha(HERE/'ram_probe_v11/ram_probe_v11.ino')
+    assert h60['source_header_sha256']==sha(HERE/'ram_probe_v11/ram_model_v11.h')
+    builds={(c['H'],c['format']):c for c in h60['conditions']}
+    assert builds[60,'DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
+    assert builds[60,'CSR']['status']=='PASS'
     for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
         shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
     plots(rows,device)
@@ -169,10 +176,15 @@ def build():
         payload.append(f"| {h} | {c['threshold']:.8f} | {c['nonzero']} | {c['sparsity_pct']:.2f}% | {int(d['dense_model_bytes']):,} | {int(d['csr_model_bytes']):,} | {float(d['model_payload_reduction_percent']):.2f}% |")
         validation.append(f"| {h} | {mse(s['dense_validation_mse'])} | {mse(c['validation_mse'])} | {c['mse_increase_pct']:+.2f}% | {mse(c['training9_mse'])} |")
         for fmt in ['DENSE','CSR']:
-            statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | 未取得 | 未取得 |")
+            if (h,fmt) in builds:
+                actual=builds[h,fmt]
+                status='成功（SRAM配置確認済み）' if actual['status']=='PASS' else 'リンク失敗（RAM領域重複）'
+                ram=f"{actual['static_ram_bytes']:,}" if actual['static_ram_bytes'] is not None else '使用量表示なし'
+            else:ram,status='未取得','未取得'
+            statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | {ram} | {status} |")
     replacements={
         'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteで，全6配列が書込可能なSRAM内に配置されることをELFから確認した．保存10回分をPCで再計算した平均MSEは{mse(h50_stats['mean_mse'])}である．実機実行・新規読取・速度は未確認であり，上の8条件へ混ぜない．コンパイラはxPack GCC 7.3.1で，元の実機記録のGCC 7.2.1とは異なる．元ログ・ELF・配置確認はh50/build_evidenceに保存した．",
-        'INSTRUCTOR_REFERENCE':f"教授から訂正された授業の参考条件は，{instructor_example['runs_at_H']}次元で動作，{instructor_example['compile_fails_at_H']}次元でコンパイル不可である．この参考条件と，本実装の搭載可否の測定結果は区別して扱う．",
+        'INSTRUCTOR_REFERENCE':"教授から指定された60次元の条件を実際にコンパイルして確認した．DenseはRAM上のヒープとスタックの領域重複によってリンクで失敗し，枝刈り＋CSRは成功した．この確認はクラウド上のUNO R4 WiFi向けビルドであり，実機への書き込み・実行は未実施である．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
         'RAM_STATUS':'\n'.join(statuses),
@@ -195,6 +207,8 @@ def build():
         (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
     finish_docx(OUT/'report.docx',equation_count)
     record={'date_japan':'2026-12-04','role':'RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS',
+        'RAM_target_compile_results_available':True,'RAM_target_static_bytes_available':True,
+        'RAM_device_execution_measured':False,'verified_H60_target_builds':h60,
         'primary_comparison_hidden_sizes':[40,60,80,100],
         'additional_H50_target_build':h50,
         'all17_equations_explained_in_prose':explained,
@@ -214,13 +228,13 @@ def build():
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
-モデル配列をRAMへ置く実装と容量手計算，保存済み実測入力90組のPC再評価を反映しています．実機ビルド・RAM表示・実行時間は未取得として記載しました．「未取得」は，対象プログラムの実機用ビルドログや計測結果をまだ確認できていないことを示します．100次元Denseの32 KB超過は配列容量からの理論判定です．
+モデル配列の容量手計算，保存済み実測入力90組のPC再評価に加え，60次元の実際のボード向けビルド結果を反映しました．DenseはRAM領域の重複でリンクに失敗し，CSRは成功，静的RAMは13,604 byteでした．40・80・100次元の同構成ビルドと，全条件の実機での動作・速度は未確認です．
 
-授業の参考条件は，教授からの訂正として「40次元で動作・50次元でコンパイル不可」へ変更しています．[訂正内容の記録](../reference/instructor_correction.json)に出典と対象範囲を保存し，元の配布PDFは保持しています．
+教授から指定された60次元を実際に試し，DenseのRAM領域重複エラーをクリーンビルドでも再現しました．[元ログと結果](../target_builds/h60/README.md)を保持しています．CSRはコンパイル成功です．結果は今回のクラウド上の環境に対する確認であり，全ての環境で同じ搭載限界になるとは断定しません．
 
 読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
-実際のコンパイル結果を受領後，該当条件の成否・RAM使用量・実行結果を反映します．
+残る条件のコンパイルと，ボードへ書き込んだ後の実行結果は，取得後に反映します．
 追加の50次元Denseは別途コンパイルを確認し，本文に追記しています．実機実行は未確認です．[確認記録](../h50/README.md)
 ''')
     print('Built RAM-focused PDF/Word with17 equations,verified80 PC-replay MSEs,and explicit pending device measurements.')

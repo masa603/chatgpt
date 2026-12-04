@@ -4,8 +4,8 @@
   "pages": 39,
   "topics": 38,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "9a1e139ccede8519fa4bcf8cbd9d09e030773c211a0b8fe28d2b7606df8e2928",
-  "source_report_md_sha256": "df633401dd1139ffd7e90cbd9e301507d390b3c7d5d0f6baef8fe69b361925f0",
+  "source_report_pdf_sha256": "fe8936db536365ccaf45435c81ef10eff8c26ece9d30455af9c692407f07445b",
+  "source_report_md_sha256": "67470bc35359c7d277718b87baa937b399e63234c4c69f06926cfecc597973ea",
   "equations_covered": [
     1,
     2,
@@ -26,10 +26,43 @@
     17
   ],
   "all8_mean_MSEs_from_verified_PC_replay": true,
-  "Arduino_RAM_and_time_results_remain_pending": true,
+  "Arduino_physical_execution_and_time_remain_pending": true,
+  "H60_target_builds_verified": {
+    "DENSE": {
+      "H": 60,
+      "format": "DENSE",
+      "status": "LINK_ERROR_RAM_LAYOUT_OVERLAP",
+      "model_array_bytes": 16332,
+      "flash_bytes": null,
+      "static_ram_bytes": null,
+      "actual_failed_builds": 2,
+      "heap_start": "0x20005b78",
+      "heap_end_inclusive": "0x20007b77",
+      "heap_reserved_bytes": 8192,
+      "stack_start": "0x20007b00",
+      "stack_end_inclusive": "0x20007eff",
+      "stack_reserved_bytes": 1024,
+      "vector_table_reserved_bytes": 256,
+      "overlap_bytes": 120,
+      "physical_execution": "NOT_RUN",
+      "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
+    },
+    "CSR": {
+      "H": 60,
+      "format": "CSR",
+      "status": "PASS",
+      "model_array_bytes": 6449,
+      "flash_bytes": 63472,
+      "static_ram_bytes": 13604,
+      "remaining_after_static_bytes": 19164,
+      "writable_sram_check": "PASS",
+      "physical_execution": "NOT_RUN",
+      "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
+    }
+  },
   "instructor_reference_is_separate_from_own_measurements": {
     "runs_at_H": 40,
-    "compile_fails_at_H": 50
+    "compile_fails_at_H": 60
   },
   "version_labels_omitted_from_prose": true,
   "MSE_display": "TRUNCATE_THIRD_AND_LATER_DECIMALS",
@@ -39,16 +72,16 @@
   "additional_H50_target_compile": "PASS",
   "additional_H50_physical_execution": "NOT_RUN",
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "9a1e139ccede8519fa4bcf8cbd9d09e030773c211a0b8fe28d2b7606df8e2928",
-    "ram_experiment_v11/report/report.md": "df633401dd1139ffd7e90cbd9e301507d390b3c7d5d0f6baef8fe69b361925f0",
-    "ram_experiment_v11/report/report.docx": "301db60c47d74fcb52331db438c0cc76a9e5110f1e9003022b2dbcdc438b3d90",
-    "ram_experiment_v11/report/report.tex": "39b83f58bc7c5c5849725bdf3d8facbcd6c981560a7d896fdfcd33a65804595e",
+    "ram_experiment_v11/report/report.pdf": "fe8936db536365ccaf45435c81ef10eff8c26ece9d30455af9c692407f07445b",
+    "ram_experiment_v11/report/report.md": "67470bc35359c7d277718b87baa937b399e63234c4c69f06926cfecc597973ea",
+    "ram_experiment_v11/report/report.docx": "68071aad89406e6142c700d7811e2fd93965c7f0d8dfe07280026e571cec07d5",
+    "ram_experiment_v11/report/report.tex": "0c2d830bd9014b8e462d2642024239c0f0fec36932946382f77f482d23c07e40",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
-    "ram_experiment_v11/report/verification.json": "2f946e25c2ec19a303cde846ce0dc4907e00cfcf86472d235db67ff2019cdb36",
+    "ram_experiment_v11/report/verification.json": "dcea193627e229468c5a502623ca998ffbe17327469f423716e4b767eeaf97f4",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
-    "ram_experiment_v11/reference/instructor_correction.json": "1cee70e7198bd7fd0cd48274386cd45b57fa2c465d8e822176cef8cd6c57937a",
+    "ram_experiment_v11/reference/instructor_correction.json": "ba2d0476d1507691700ce263b6d512e3bd06b477c6559400738320f00b25921b",
     "ram_experiment_v11/ram_probe_v11/ram_probe_v11.ino": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
     "ram_experiment_v11/ram_probe_v11/elf_ram.py": "d3d8e712e3997aac15015b1aab856527bc97224e42ac0ca19cd67d56737ebefa",
     "ram_experiment_v11/ram_probe_v11/ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
@@ -137,6 +170,7 @@
     "experiment_report_v10/verify_package.py": "7914ec6d1a71a224a058e534dc146c80ba60b80e2a4b991472bc27b83ba24051",
     "ram_experiment_v11/tools/verify_host.py": "49b1926990ddb3cfeacd5baa7260e5c717476e3675e21ad5392da19a10779b9b",
     "ram_experiment_v11/h50/target_build_summary.json": "4b9b685788a56ff95f39de4639e29cd1bf4a07c2c674dd053716bba956fbfe4b",
-    "ram_experiment_v11/h50/pc_replay_summary.csv": "2ccdd559be9f121ee46f8a99c145724bacd7db17addb5356a9cffa1be699fc4e"
+    "ram_experiment_v11/h50/pc_replay_summary.csv": "2ccdd559be9f121ee46f8a99c145724bacd7db17addb5356a9cffa1be699fc4e",
+    "ram_experiment_v11/target_builds/h60/summary.json": "b45ad31d76fc086e78f036d68ac61adda7838a3bf874d1f1de27bc40b7c793b8"
   }
 }

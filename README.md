@@ -2,7 +2,7 @@
 
 **2026年12月4日：50次元Denseを新しく学習し，UNO R4 WiFi向けのコンパイルに成功しました．[追加確認のPDF](ram_experiment_v11/h50/summary.pdf) ／ [データとコード](ram_experiment_v11/h50/README.md)**
 
-50次元の静的RAMは18,672 byteです．保存10回分のPC再計算の平均MSEは245.90です．実機実行・新規測定は未実施です．従来の40・60・80・100次元の変更可能な配列を使う条件は，引き続き実機ログの取得待ちです．
+50次元の静的RAMは18,672 byteです．保存10回分のPC再計算の平均MSEは245.90です．追加で60次元を実際にビルドし，DenseのRAM配置によるリンク失敗と，CSRの成功（静的RAM13,604 byte）を確認しました．[60次元の元ログ](ram_experiment_v11/target_builds/h60/README.md)を保存しています．これらのボード上での実行・速度・新規測定は未実施です．
 
 [レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) は，配列容量の計算とPCでの精度再評価を反映しています．「未取得」は，対象プログラムの実機ログがまだ確認できていない欄です．
 

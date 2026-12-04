@@ -1,0 +1,8 @@
+{
+  "H": 60,
+  "format": "DENSE",
+  "compile_returncode": 1,
+  "compile_success": false,
+  "scope": "CLOUD_ARM_CROSS_COMPILE;NOT_PHYSICAL_EXECUTION",
+  "physical_execution": "NOT_RUN"
+}

@@ -1,0 +1,20 @@
+[
+  "/tmp/h50-arduino-tools/arduino-cli",
+  "--config-file",
+  "/tmp/h50-arduino-tools/arduino-cli.yaml",
+  "compile",
+  "--fqbn",
+  "arduino:renesas_uno:unor4wifi",
+  "--build-property",
+  "build.compiler_path=/tmp/h50-arduino-tools/gcc7/arm-none-eabi-gcc/7.3.1-1.2/bin/",
+  "--build-property",
+  "runtime.tools.ctags.path=/tmp/h50-arduino-tools/ctags",
+  "--build-property",
+  "build.extra_flags=-DRAM_H=60 -DRAM_CSR=0",
+  "--build-path",
+  "/tmp/actual-h60-evidence/h60_dense/build",
+  "--jobs",
+  "4",
+  "--json",
+  "/workspace/chatgpt/ram_experiment_v11/ram_probe_v11"
+]

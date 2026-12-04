@@ -28,8 +28,8 @@ def build():
     protected += [p for p in (HERE/'h50').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     before={str(p.relative_to(ROOT)):sha(p) for p in protected}
     record=json.loads((REPORT/'verification.json').read_text())
-    assert not record['RAM_device_compile_results_received']
-    assert not record['RAM_static_bytes_measured'] and not record['RAM_device_timing_measured']
+    assert record['RAM_target_compile_results_available']
+    assert not record['RAM_device_execution_measured'] and not record['RAM_device_timing_measured']
     stats={(int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_summary.csv')}
     reads={(int(r['capture']),int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_all80.csv')}
     assert len(stats)==8 and len(reads)==80
@@ -39,6 +39,10 @@ def build():
     reference_times={int(r['H']):r for r in read_rows(OLD/'data/fixed_input_device_timing_capacity.csv')}
     h50=json.loads((HERE/'h50/target_build_summary.json').read_text())
     h50_stats=read_rows(HERE/'h50/pc_replay_summary.csv')[0]
+    h60=json.loads((HERE/'target_builds/h60/summary.json').read_text())
+    h60_conditions={c['format']:c for c in h60['conditions']}
+    assert h60_conditions['DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
+    assert h60_conditions['CSR']['status']=='PASS'
     assert h50['Arduino_target_compile']=='PASS' and h50['Arduino_execution_status']=='NOT_RUN'
     correction=json.loads((HERE/'reference/instructor_correction.json').read_text())
     assert correction['scope']=='TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS'
@@ -58,6 +62,7 @@ def build():
         'current_host_verifier':HERE/'tools/verify_host.py',
         'H50_build_summary':HERE/'h50/target_build_summary.json',
         'H50_replay_summary':HERE/'h50/pc_replay_summary.csv',
+        'H60_target_build_summary':HERE/'target_builds/h60/summary.json',
     }
     inference,scanner,trainer=[paths[n].read_text() for n in ['inference','scanner','trainer']]
     start=inference.index('    float value=m.b1[r];')
@@ -102,6 +107,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
         if line.strip():assert tokens(line+';') in tokens(inference)
     changes=100*(float(stats[60,'CSR']['mean_mse'])/float(stats[60,'DENSE']['mean_mse'])-1)
     substitutions={
+        'H60_RAM':f"{h60_conditions['CSR']['static_ram_bytes']:,}",
         'H50_FLASH':f"{h50['flash_bytes']:,}",'H50_RAM':f"{h50['static_RAM_bytes']:,}",
         'H50_MODEL_BYTES':f"{h50['model_array_bytes']:,}",
         'H50_MEAN':mse_text(h50_stats['mean_mse']),'H50_PASS':h50_stats['mse_le300_reads'],
@@ -172,7 +178,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'source_report_pdf_sha256':sha(REPORT/'report.pdf'),
         'source_report_md_sha256':sha(REPORT/'report.md'),
         'equations_covered':list(range(1,18)),
-        'all8_mean_MSEs_from_verified_PC_replay':True,'Arduino_RAM_and_time_results_remain_pending':True,
+        'all8_mean_MSEs_from_verified_PC_replay':True,'Arduino_physical_execution_and_time_remain_pending':True,
+        'H60_target_builds_verified':h60_conditions,
         'instructor_reference_is_separate_from_own_measurements':correction['corrected_reference'],
         'version_labels_omitted_from_prose':True,'MSE_display':'TRUNCATE_THIRD_AND_LATER_DECIMALS',
         'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,

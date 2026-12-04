@@ -1,0 +1,2 @@
+*.map -text -diff
+h60/fsp.ld -text -diff

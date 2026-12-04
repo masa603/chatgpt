@@ -1,0 +1,12 @@
+{
+  "H": 60,
+  "format": "CSR",
+  "status": "PASS",
+  "model_array_bytes": 6449,
+  "flash_bytes": 63472,
+  "static_ram_bytes": 13604,
+  "remaining_after_static_bytes": 19164,
+  "writable_sram_check": "PASS",
+  "physical_execution": "NOT_RUN",
+  "scope": "CLOUD_UNO_R4_WIFI_TARGET_BUILD;DEFAULT_CORE_MEMORY_LAYOUT_UNCHANGED"
+}

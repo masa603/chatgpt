@@ -1,6 +1,6 @@
 {
   "recorded_date_japan": "2026-12-04",
-  "provenance": "USER_CONFIRMED_INSTRUCTOR_CORRECTION_IN_CONVERSATION",
+  "provenance": "USER_REPORTED_INSTRUCTOR_SPECIFICATION_IN_CONVERSATION",
   "scope": "TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS",
   "original_document": "experiment_report_v10/requirements/week6.pdf",
   "original_document_sha256": "c464f467443b4d4592fbd457d78b074c6692f570fccfb8f29e92bbd27d3a0af3",
@@ -11,8 +11,24 @@
   },
   "corrected_reference": {
     "runs_at_H": 40,
-    "compile_fails_at_H": 50
+    "compile_fails_at_H": 60
   },
   "original_document_modified": false,
-  "changes_to_training_models_or_measurements": false
+  "changes_to_training_models_or_measurements": false,
+  "history": [
+    {
+      "recorded_date_japan": "2026-12-04",
+      "provenance": "USER_CONFIRMED_INSTRUCTOR_CORRECTION_IN_CONVERSATION",
+      "corrected_reference": {
+        "runs_at_H": 40,
+        "compile_fails_at_H": 50
+      },
+      "scope": "TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS"
+    }
+  ],
+  "current_instruction": "教授の指定条件として60次元をコンパイル不可として扱う",
+  "evidence_status": "ACTUAL_H60_DENSE_LINK_FAILURE_AND_CSR_COMPILE_SUCCESS_SEPARATELY_RECORDED",
+  "format_scope": "DENSE_OR_CSR_NOT_SPECIFIED; DO_NOT_INFER_BOTH_FAILED",
+  "student_compile_result_tables_modified": true,
+  "actual_evidence": "ram_experiment_v11/target_builds/h60/summary.json"
 }
