@@ -1,0 +1,18 @@
+{
+  "recorded_date_japan": "2026-12-04",
+  "provenance": "USER_CONFIRMED_INSTRUCTOR_CORRECTION_IN_CONVERSATION",
+  "scope": "TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS",
+  "original_document": "experiment_report_v10/requirements/week6.pdf",
+  "original_document_sha256": "c464f467443b4d4592fbd457d78b074c6692f570fccfb8f29e92bbd27d3a0af3",
+  "page": 4,
+  "original_reference": {
+    "runs_at_H": 60,
+    "compile_fails_at_H": 70
+  },
+  "corrected_reference": {
+    "runs_at_H": 40,
+    "compile_fails_at_H": 50
+  },
+  "original_document_modified": false,
+  "changes_to_training_models_or_measurements": false
+}

@@ -7,6 +7,24 @@
   "h100_dense_capacity_result": "MODEL_ARRAY_ONLY_EXCEEDS_32768_BYTES; THEORETICAL_NOT_A_COMPILE_LOG",
   "old_device_times": "REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES",
   "all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM": true,
+  "instructor_reference_correction": {
+    "recorded_date_japan": "2026-12-04",
+    "provenance": "USER_CONFIRMED_INSTRUCTOR_CORRECTION_IN_CONVERSATION",
+    "scope": "TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS",
+    "original_document": "experiment_report_v10/requirements/week6.pdf",
+    "original_document_sha256": "c464f467443b4d4592fbd457d78b074c6692f570fccfb8f29e92bbd27d3a0af3",
+    "page": 4,
+    "original_reference": {
+      "runs_at_H": 60,
+      "compile_fails_at_H": 70
+    },
+    "corrected_reference": {
+      "runs_at_H": 40,
+      "compile_fails_at_H": 50
+    },
+    "original_document_modified": false,
+    "changes_to_training_models_or_measurements": false
+  },
   "old_report_files_unchanged": {
     "report.pdf": "3257b6751939e2dc4fd6f94f17da15f2f0a40ae56b0f1c353efd67dc327a8fdf",
     "report.md": "3551c103521cb53da1e6b6a93cb0941e6c6dbfa6cc8c272c68187300bb46973f",
@@ -18,6 +36,7 @@
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
     "ram_experiment_v11/ram_probe_v11/ram_probe_v11.ino": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
-    "ram_experiment_v11/ram_probe_v11/ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126"
+    "ram_experiment_v11/ram_probe_v11/ram_model_v11.h": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+    "ram_experiment_v11/reference/instructor_correction.json": "1cee70e7198bd7fd0cd48274386cd45b57fa2c465d8e822176cef8cd6c57937a"
   }
 }

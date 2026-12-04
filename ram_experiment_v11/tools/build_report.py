@@ -116,6 +116,11 @@ def build():
         assert abs(float(previous['mean_mse'])-float(row['mean_mse']))<1e-10
         assert abs(float(previous['sample_stddev_mse'])-float(row['sample_stddev_mse']))<1e-10
     selections={h:json.loads((OLD/f'source_snapshot/teacher_result_v10/selection/h{h}/summary.json').read_text()) for h in device}
+    correction_path=HERE/'reference/instructor_correction.json'
+    correction=json.loads(correction_path.read_text())
+    assert sha(ROOT/correction['original_document'])==correction['original_document_sha256']
+    assert correction['scope']=='TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS'
+    instructor_example=correction['corrected_reference']
     for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
         shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
     plots(rows,device)
@@ -156,6 +161,7 @@ def build():
         for fmt in ['DENSE','CSR']:
             statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | 未取得 | 未取得 |")
     replacements={
+        'INSTRUCTOR_REFERENCE':f"教授から訂正された授業の参考条件は，{instructor_example['runs_at_H']}次元で動作，{instructor_example['compile_fails_at_H']}次元でコンパイル不可である．この参考条件と，本実装の搭載可否の測定結果は区別して扱う．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
         'RAM_STATUS':'\n'.join(statuses),
@@ -181,8 +187,9 @@ def build():
         'h100_dense_capacity_result':'MODEL_ARRAY_ONLY_EXCEEDS_32768_BYTES; THEORETICAL_NOT_A_COMPILE_LOG',
         'old_device_times':'REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES',
         'all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM':True,
+        'instructor_reference_correction':correction,
         'old_report_files_unchanged':original_report,
-        'source_files':{str(p.relative_to(ROOT)):sha(p) for p in [HERE/'pc_replay_mse_all80.csv',HERE/'pc_replay_mse_summary.csv',HERE/'host_verification.json',HERE/'ram_probe_v11/ram_probe_v11.ino',HERE/'ram_probe_v11/ram_model_v11.h']}}
+        'source_files':{str(p.relative_to(ROOT)):sha(p) for p in [HERE/'pc_replay_mse_all80.csv',HERE/'pc_replay_mse_summary.csv',HERE/'host_verification.json',HERE/'ram_probe_v11/ram_probe_v11.ino',HERE/'ram_probe_v11/ram_model_v11.h',correction_path]}}
     assert original_report=={name:sha(OLD/name) for name in original_report}
     (OUT/'verification.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
     (OUT/'README.md').write_text('''# RAM配置版のレポート
@@ -190,6 +197,8 @@ def build():
 [PDF](report.pdf) ／ [Word](report.docx) ／ [本文](report.md)
 
 モデル配列をRAMへ置く実装と容量手計算，保存済み実測入力90組のPC再評価を反映しています．RAM版の実機ビルド・RAM表示・実行時間は未取得として記載しました．100次元Denseの32 KB超過は配列容量からの理論判定であり，受領していないコンパイルエラーを実測結果にはしていません．
+
+授業の参考条件は，教授からの訂正として「40次元で動作・50次元でコンパイル不可」へ変更しています．[訂正内容の記録](../reference/instructor_correction.json)に出典と対象範囲を保存し，元の配布PDFは保持しています．
 
 旧保存配置の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [RAM版の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
