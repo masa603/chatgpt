@@ -121,6 +121,10 @@ def build():
     assert sha(ROOT/correction['original_document'])==correction['original_document_sha256']
     assert correction['scope']=='TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS'
     instructor_example=correction['corrected_reference']
+    h50=json.loads((HERE/'h50/target_build_summary.json').read_text())
+    h50_stats=read(HERE/'h50/pc_replay_summary.csv')[0]
+    assert h50['Arduino_target_compile']=='PASS' and h50['Arduino_execution_status']=='NOT_RUN'
+    assert h50['source_sketch_sha256']==sha(HERE/'h50/h50_dense/h50_dense.ino')
     for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
         shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
     plots(rows,device)
@@ -131,6 +135,13 @@ def build():
     theory=theory.replace('パーソナルコンピュータ（Personal Computer：PC）','PC')
     theory=theory.replace('この計算は数値配列のみを対象とし，構造体・アラインメント・Arduinoコア等を含むFlash全体は，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に評価した．',
         'この計算はRAMに置く数値配列のみを対象とする．構造体・アラインメント・Arduinoの共通変数を含む静的RAMは，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に取得する．')
+    explanations=json.loads((HERE/'report_sources/equation_explanations.json').read_text())
+    explained=[]
+    def expand_equation(match):
+        identifier=match[1];explained.append(identifier)
+        return match[0]+'\n\n'+explanations[identifier]
+    theory=re.sub(r'(?ms)^::: \{#(eq:[\w-]+) \.numbered-equation\}\n.*?^:::[ \t]*$',expand_equation,theory)
+    assert set(explained)==set(explanations) and len(explained)==17
     selected=lambda name:(HERE/f'report_sources/{name}.md').read_text()
     report=metadata+selected('introduction')+'\n'+theory+selected('methods')+'\n'+selected('results')+'\n'+selected('ending')+'\n'
     bibliography='# 参考文献'+source.split('# 参考文献',1)[1].split('# 付録：',1)[0]
@@ -160,6 +171,7 @@ def build():
         for fmt in ['DENSE','CSR']:
             statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | 未取得 | 未取得 |")
     replacements={
+        'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteで，全6配列が書込可能なSRAM内に配置されることをELFから確認した．保存10回分をPCで再計算した平均MSEは{mse(h50_stats['mean_mse'])}である．実機実行・新規読取・速度は未確認であり，上の8条件へ混ぜない．コンパイラはxPack GCC 7.3.1で，元の実機記録のGCC 7.2.1とは異なる．元ログ・ELF・配置確認はh50/build_evidenceに保存した．",
         'INSTRUCTOR_REFERENCE':f"教授から訂正された授業の参考条件は，{instructor_example['runs_at_H']}次元で動作，{instructor_example['compile_fails_at_H']}次元でコンパイル不可である．この参考条件と，本実装の搭載可否の測定結果は区別して扱う．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
@@ -183,6 +195,10 @@ def build():
         (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
     finish_docx(OUT/'report.docx',equation_count)
     record={'date_japan':'2026-12-04','role':'RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS',
+        'primary_comparison_hidden_sizes':[40,60,80,100],
+        'additional_H50_target_build':h50,
+        'all17_equations_explained_in_prose':explained,
+        'program_and_recording_workflow_explained':True,
         'RAM_device_compile_results_received':False,'RAM_static_bytes_measured':False,'RAM_device_timing_measured':False,
         'h100_dense_capacity_result':'MODEL_ARRAY_ONLY_EXCEEDS_32768_BYTES; THEORETICAL_NOT_A_COMPILE_LOG',
         'old_device_times':'REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES',
@@ -196,7 +212,7 @@ def build():
 
 [PDF](report.pdf) ／ [Word](report.docx) ／ [本文](report.md)
 
-[口頭説明用PDF](../explanation/oral_guide.pdf)は，式・コード・結果を32項目で説明する33ページの資料です．
+[口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
 モデル配列をRAMへ置く実装と容量手計算，保存済み実測入力90組のPC再評価を反映しています．実機ビルド・RAM表示・実行時間は未取得として記載しました．「未取得」は，対象プログラムの実機用ビルドログや計測結果をまだ確認できていないことを示します．100次元Denseの32 KB超過は配列容量からの理論判定です．
 
@@ -205,6 +221,7 @@ def build():
 読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
 実際のコンパイル結果を受領後，該当条件の成否・RAM使用量・実行結果を反映します．
+追加の50次元Denseは別途コンパイルを確認し，本文に追記しています．実機実行は未確認です．[確認記録](../h50/README.md)
 ''')
     print('Built RAM-focused PDF/Word with17 equations,verified80 PC-replay MSEs,and explicit pending device measurements.')
 

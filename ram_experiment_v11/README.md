@@ -6,7 +6,7 @@
 
 **[Arduino用ZIPをダウンロード](downloads/ram_probe_v11.zip)**
 
-[レポートPDF](report/report.pdf) ／ [Word](report/report.docx) ／ [口頭説明用PDF（33ページ）](explanation/oral_guide.pdf) を用意しています．モデル配列の論理RAM容量，保存済み90入力のPC再評価，未取得の実機測定を区別しています．[PC再評価80個のMSE](pc_replay_mse_all80.csv)と[10回分の集計](pc_replay_mse_summary.csv)も保存しました．
+[レポートPDF](report/report.pdf) ／ [Word](report/report.docx) ／ [口頭説明用PDF（39ページ）](explanation/oral_guide.pdf) を用意しています．レポート本文に式17個の文章での説明と，使用プログラム・操作・ログ保存の流れを追加しました．口頭説明の33〜36は操作と記録，37は追加の50次元，38は式を文章で話す練習です．[PC再評価80個のMSE](pc_replay_mse_all80.csv)と[10回分の集計](pc_replay_mse_summary.csv)も保存しました．
 
 授業の参考条件は，教授からの訂正に従い「40次元で動作・50次元でコンパイル不可」と記載しています．訂正は授業例に適用し，実際の測定値や元の配布PDFは保持しています．[訂正記録](reference/instructor_correction.json)
 

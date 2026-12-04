@@ -19,7 +19,7 @@
 | constを使わずRAMで比較する | [使用コードと手順](ram_experiment_v11/README.md) ／ [Arduino用ZIP](ram_experiment_v11/downloads/ram_probe_v11.zip) |
 | 報告書を見る | [PDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) |
 | 採取時の報告書・測定記録を見る | [採取時のPDF](experiment_report_v10/report.pdf) |
-| 口頭で説明する練習をする | [口頭説明用PDF（33ページ）](ram_experiment_v11/explanation/oral_guide.pdf) |
+| 口頭で説明する練習をする | [口頭説明用PDF（39ページ）](ram_experiment_v11/explanation/oral_guide.pdf)．使用プログラムと記録方法は33〜36，式を文章で話す練習は38を確認 |
 | 目的・方法・MSE集計まで確認する | [途中稿PDF（完成版からの抜粋）](experiment_report_v10/draft/report_draft.pdf) |
 | 採取時の実装を理解する | [解説PDF（8ページ）](experiment_report_v10/explanation/guide.pdf) |
 | 採取時の式・コードを読む | [A5解説PDF（23ページ）](experiment_report_v10/explanation/commute_guide.pdf) |

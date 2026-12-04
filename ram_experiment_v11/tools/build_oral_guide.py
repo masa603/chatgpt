@@ -25,6 +25,7 @@ def build():
     protected=[REPORT/name for name in ['report.pdf','report.md','report.docx','report.tex','equations.json','verification.json']]
     protected += [HERE/name for name in ['pc_replay_mse_all80.csv','pc_replay_mse_summary.csv','host_verification.json','reference/instructor_correction.json']]
     protected += [p for p in (HERE/'ram_probe_v11').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    protected += [p for p in (HERE/'h50').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     before={str(p.relative_to(ROOT)):sha(p) for p in protected}
     record=json.loads((REPORT/'verification.json').read_text())
     assert not record['RAM_device_compile_results_received']
@@ -36,6 +37,9 @@ def build():
     capacities={(c['H'],c['format']):c['model_array_bytes'] for c in metadata['conditions']}
     selections={h:json.loads((OLD/f'source_snapshot/teacher_result_v10/selection/h{h}/summary.json').read_text()) for h in [40,60,80,100]}
     reference_times={int(r['H']):r for r in read_rows(OLD/'data/fixed_input_device_timing_capacity.csv')}
+    h50=json.loads((HERE/'h50/target_build_summary.json').read_text())
+    h50_stats=read_rows(HERE/'h50/pc_replay_summary.csv')[0]
+    assert h50['Arduino_target_compile']=='PASS' and h50['Arduino_execution_status']=='NOT_RUN'
     correction=json.loads((HERE/'reference/instructor_correction.json').read_text())
     assert correction['scope']=='TEACHING_REFERENCE_EXAMPLE; NOT_STUDENT_DEVICE_MEASUREMENTS'
     for field in ['runs_at_H','compile_fails_at_H']:
@@ -46,6 +50,14 @@ def build():
         'scanner':OLD/'code/teacher_fresh_v10/teacher_fresh_v10.ino',
         'trainer':OLD/'source_snapshot/teacher_result_v10/train.py',
         'row_weights':OLD/'source_snapshot/teacher_result_v10/data_weights.py',
+        'threshold_selector':OLD/'source_snapshot/teacher_result_v10/select_compression.py',
+        'capture_recorder':OLD/'source_snapshot/teacher_result_v10/record_fresh_capture.py',
+        'comparison_scanner':OLD/'code/teacher_compare_v10/teacher_compare_v10.ino',
+        'original_memory_probe':OLD/'code/memory_probe_v10/memory_probe_v10.ino',
+        'package_verifier':OLD/'verify_package.py',
+        'current_host_verifier':HERE/'tools/verify_host.py',
+        'H50_build_summary':HERE/'h50/target_build_summary.json',
+        'H50_replay_summary':HERE/'h50/pc_replay_summary.csv',
     }
     inference,scanner,trainer=[paths[n].read_text() for n in ['inference','scanner','trainer']]
     start=inference.index('    float value=m.b1[r];')
@@ -90,6 +102,9 @@ mse+=static_cast<double>(error)*error/27.0;'''
         if line.strip():assert tokens(line+';') in tokens(inference)
     changes=100*(float(stats[60,'CSR']['mean_mse'])/float(stats[60,'DENSE']['mean_mse'])-1)
     substitutions={
+        'H50_FLASH':f"{h50['flash_bytes']:,}",'H50_RAM':f"{h50['static_RAM_bytes']:,}",
+        'H50_MODEL_BYTES':f"{h50['model_array_bytes']:,}",
+        'H50_MEAN':mse_text(h50_stats['mean_mse']),'H50_PASS':h50_stats['mse_le300_reads'],
         'DENSE_CODE':dense,'NORMALIZE_CODE':normalize,'TRAIN_FLOW_CODE':train_flow,
         'LOSS_ROWS_CODE':loss_rows,'FULL_LOSS_CODE':full_loss,'CSR_BODY':csr,'TIMER_BODY':timer,'MSE_CODE':mse_code,
         'TAU60':f"{selections[60]['selected']['threshold']:.8f}",
@@ -110,7 +125,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
     body=(HERE/'report_sources/oral_guide.md').read_text()
     for key,value in substitutions.items():body=body.replace('@@'+key+'@@',value)
     assert '@@' not in body
-    assert len(re.findall(r'^# \d+　',body,re.M))==32
+    topics=[int(n) for n in re.findall(r'^# (\d+)　',body,re.M)]
+    assert topics==list(range(1,39))
     assert set(range(1,18)).issubset({int(n) for n in re.findall(r'\((\d+)\)',body)})
     assert not re.search(r'RAM(?:配置)?版',body,re.I)
     assert '。' not in body and '、' not in body
@@ -146,13 +162,13 @@ mse+=static_cast<double>(error)*error/27.0;'''
     assert before=={str(p.relative_to(ROOT)):sha(p) for p in protected}
     with fitz.open(output/'oral_guide.pdf') as pdf:
         pages=len(pdf)
-        assert len(pdf.get_toc())==32
-        assert pages==33,'Expected one cover and one page per topic;check overflow.'
-        assert [entry[2] for entry in pdf.get_toc()]==list(range(2,34))
+        assert len(pdf.get_toc())==len(topics)
+        assert pages==len(topics)+1,'Expected one cover and one page per topic;check overflow.'
+        assert [entry[2] for entry in pdf.get_toc()]==list(range(2,len(topics)+2))
         assert all(len(page.get_text())>100 for page in pdf)
     verification={
         'date_japan':'2026-12-04','role':'ORAL_EXPLANATION_OF_CURRENT_REPORT',
-        'pages':pages,'topics':32,'format':'A5,14pt body,10pt code,one topic per page',
+        'pages':pages,'topics':len(topics),'format':'A5,14pt body,10pt code,one topic per page',
         'source_report_pdf_sha256':sha(REPORT/'report.pdf'),
         'source_report_md_sha256':sha(REPORT/'report.md'),
         'equations_covered':list(range(1,18)),
@@ -160,6 +176,9 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'instructor_reference_is_separate_from_own_measurements':correction['corrected_reference'],
         'version_labels_omitted_from_prose':True,'MSE_display':'TRUNCATE_THIRD_AND_LATER_DECIMALS',
         'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,
+        'programs_commands_and_recording_workflow_covered':True,
+        'additional_H50_target_compile':h50['Arduino_target_compile'],
+        'additional_H50_physical_execution':h50['Arduino_execution_status'],
         'protected_report_code_and_measurements_unchanged':before,
         'new_sensor_capture':False,'retraining':False,
         'source_files_sha256':{str(p.relative_to(ROOT)):sha(p) for p in paths.values()},
@@ -169,13 +188,15 @@ mse+=static_cast<double>(error)*error/27.0;'''
 
 [口頭説明PDF](oral_guide.pdf)
 
-最新の[実験レポート](../report/report.pdf)の内容を，32項目で説明するA5の資料です．式17個・使用コード・容量計算・精度・授業の参考条件と実施範囲を，口頭説明と具体例で確認できます．「未取得」の意味と，計算値・PC再評価・実機確認の区別も説明しています．
+最新の[実験レポート](../report/report.pdf)の内容を，38項目・39ページで説明するA5の資料です．式17個・使用コード・容量計算・精度に加え，どのプログラムで何を入力・出力し，どうログを保存したかを説明しています．
+
+**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較8条件と追加H50，採取時の実測・PC再評価・実機確認を区別しています．
 
 原稿は[oral_guide.md](oral_guide.md)，照合記録は[oral_verification.json](oral_verification.json)です．元のレポート・学習済みモデル・測定データは変更していません．保存後は図も含めてオフラインで読めます．
 
 リポジトリのルートで`python3 ram_experiment_v11/tools/build_oral_guide.py`を実行すると再作成できます．Pandoc，XeLaTeX，Noto CJKフォント，PyMuPDFが必要です．
 ''')
-    print('Built oral guide:33 A5 pages,32 topics,17 equations;current report and measured data unchanged.')
+    print(f'Built oral guide:{pages} A5 pages,{len(topics)} topics,17 equations;report and measured data unchanged.')
 
 
 if __name__=='__main__':build()
