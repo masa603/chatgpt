@@ -90,7 +90,7 @@ DenseはH40が成功し，H60・80・100はリンク時のRAM容量・配置の�
 
 H60 Denseの元エラーは，`.stack_dummy`と`.heap`の配置の重複を示した．ヒープの確保領域は0x20005b78〜0x20007b77，スタックの確保領域は0x20007b00〜0x20007effで，120 byte重なっている．既定のヒープ8,192 byte，スタック1,024 byte，RAM末尾のベクタ領域256 byteは変更していない．配列16,332 byteがRAM総容量より小さくても，共通変数と予約領域を含む全体の配置では収まらなかった．実行時にスタックが溢れたという測定ではない．
 
-H60 CSRはFlash63,472 byte，静的RAM13,604 byteでビルドが成功し，ELFからモデル配列6,449 byteが書込可能なSRAM内にあることを確認した．環境はArduino CLI 1.6.0，ArduinoCore-renesasソース1.6.0，API 1.5.2，xPack GCC 7.3.1である．元ログ・再確認ログ・リンカマップは`target_builds/h60`に保存した．ボードへの書き込み・実行・速度は未確認である．
+H60 CSRはFlash63,472 byte，静的RAM13,604 byteでビルドが成功し，ELFからモデル配列6,449 byteが書込可能なSRAM内にあることを確認した．環境はArduino CLI 1.6.0，ArduinoCore-renesasソース1.6.0，API 1.5.2，xPack GCC 7.3.1である．元ログ・再確認ログ・リンカマップは`target_builds/h60`に保存した．
 
 H80 Denseは`.bss`，H100 Denseは`.data`がRAM領域に収まらないリンクエラーを確認した．H100 Denseはモデル配列43,212 byteだけでもRAM総容量32,768 byteを10,444 byte超える．配列単体の超過量と，リンク時の配置エラーの表示値は区別する．
 

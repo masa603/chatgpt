@@ -100,8 +100,8 @@
     },
     {
       "path": "explanation/oral_guide.pdf",
-      "bytes": 502329,
-      "sha256": "b9adf034a6fa199897f33cd7a78beb31581e907ff914db7ff32d1e777adcdab5"
+      "bytes": 502338,
+      "sha256": "355682995a13bf624eab8e5709b13f9b530403e6bf1763ccf676c6e988dbc3ec"
     },
     {
       "path": "explanation/oral_guide.tex",
@@ -116,7 +116,7 @@
     {
       "path": "explanation/oral_verification.json",
       "bytes": 14393,
-      "sha256": "4449492229002a8840e48c0cf4ec3a5f407601db10bd16bd2777f19ae3432b6c"
+      "sha256": "9b60eae019b65a43aa0fadf2831dd68ee9205409874b904942919127a18fe38e"
     },
     {
       "path": "h50/.gitattributes",
@@ -595,23 +595,23 @@
     },
     {
       "path": "report/report.docx",
-      "bytes": 1257101,
-      "sha256": "3758ad05b088b526380ece60366427da5fecb1bd3ab20168469bae38b0d00d6f"
+      "bytes": 1257085,
+      "sha256": "548b15e5a31497266fdd40e437428fe7d94337be5158de96732cf0aaac6de56c"
     },
     {
       "path": "report/report.md",
-      "bytes": 51063,
-      "sha256": "1f95eb547665fa4d9fe45e1776394f65193d07e94d1236e7f47e673d4c2c5666"
+      "bytes": 50994,
+      "sha256": "7b31bf3043ce4f41884b0016db48c2d1b71d56cd99cf94c9a60fd2cf9b9c8ff5"
     },
     {
       "path": "report/report.pdf",
-      "bytes": 1443814,
-      "sha256": "1fccd5c6eaf8884f8a1c48dc53a0927ea638fb7437415f3521fac9dbd34197c6"
+      "bytes": 1443780,
+      "sha256": "9bf454a06721fd6f6a229b04da09dabb35b1665d1562430e95ba031d2f9c6877"
     },
     {
       "path": "report/report.tex",
-      "bytes": 65102,
-      "sha256": "3638d341293e4d6fba81987921dd91caccedf8bfe7672b8ca1935aa0ee9c40db"
+      "bytes": 65033,
+      "sha256": "5156cfa5b0393cc2b8b4bd19cb9d116c1c750bf6b7fd3006841d310bb7924594"
     },
     {
       "path": "report/verification.json",
@@ -645,8 +645,8 @@
     },
     {
       "path": "report_sources/results.md",
-      "bytes": 10400,
-      "sha256": "2cb048bb0714a720effde47c5fad89a7a0c036a5b554a618f8e4f208445861d8"
+      "bytes": 10331,
+      "sha256": "6783abd1d6cd9067c9f6edd2f883636116fda1dce5f7c52493f01863e6189035"
     },
     {
       "path": "results_template.csv",
