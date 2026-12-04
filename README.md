@@ -1,6 +1,8 @@
 # 色補正実験：最新版の案内
 
-**提出する報告書は [report.pdf](experiment_report_v10/report.pdf) です。**
+**2026年12月4日：先生の指示に合わせた[RAM配置版の追加比較](ram_experiment_v11/README.md)を用意しました．Arduinoでの新しいRAM値は取得待ちです．**
+
+これまでの[報告書PDF](experiment_report_v10/report.pdf)は，旧配置で確認したFlash・静的RAM・速度・精度の記録です．RAM版の結果は分けて取得し，反映します．
 2026年11月27日更新．提出用レポートは用語表と重複説明を削り，句読点を「．」「，」に統一しました．内容を理解するための解説PDFも用意しています．
 図表キャプションは中央揃え・句読点なしです．MSEは小数第2位まで表示し，第3位以降を切り捨てています．元の測定データは保持しています．
 使用関数の役割は本文で説明し，行ごとの説明は付録のコメント付きコードにまとめています．
@@ -9,6 +11,7 @@
 
 | やりたいこと | 開く場所 |
 | --- | --- |
+| constを使わずRAMで比較する | [RAM版コードと手順](ram_experiment_v11/README.md) ／ [Arduino用ZIP](ram_experiment_v11/downloads/ram_probe_v11.zip) |
 | 提出用の報告書を見る | [報告書PDF](experiment_report_v10/report.pdf) |
 | 完成版を口頭で説明する練習をする | [口頭説明用PDF](experiment_report_v10/explanation/oral_guide.pdf) |
 | 目的・方法・MSE集計まで確認する | [途中稿PDF（完成版からの抜粋）](experiment_report_v10/draft/report_draft.pdf) |

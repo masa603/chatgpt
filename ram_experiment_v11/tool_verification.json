@@ -1,0 +1,8 @@
+{
+  "scope": "SYNTHETIC_TESTS_ONLY; all fake CLI/ELF outputs discarded; not Arduino evidence",
+  "writable_SRAM_accepted": true,
+  "readonly_and_outside_SRAM_rejected": true,
+  "eight_compile_records_and_overflow_classification": "PASS",
+  "overflow_has_no_invented_memory_usage": true,
+  "device_execution_never_claimed": true
+}

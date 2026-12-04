@@ -1,0 +1,81 @@
+{
+  "date_japan": "2026-12-04",
+  "scope": "RAM implementation and PC checks only; Arduino results pending",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 50,
+      "sha256": "2d5ef797f3304aba1ef2a0763b4c988a22079343a0a4f92b842758d60467a5a0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7903,
+      "sha256": "03c397bb4029c8c1392eb26f865c8de9316cf2abd32450a0714a74a9f965d43e"
+    },
+    {
+      "path": "downloads/ram_probe_v11.zip",
+      "bytes": 180770,
+      "sha256": "bf7a2ad8a0a23de5b7b4682d0e0694eafa0a2cbf877471c5ed0591bf9dba802e"
+    },
+    {
+      "path": "host_verification.json",
+      "bytes": 4006,
+      "sha256": "bee1c01f8d20fbecf8c9301edf83d7a90297e36bfbb9274b9943e2ccd0a79267"
+    },
+    {
+      "path": "ram_probe_v11/README.md",
+      "bytes": 3261,
+      "sha256": "51c8fd7bf1956baf1f0978b30b5a59a3a6baf2ab80ce98e2a92da2f2814e755e"
+    },
+    {
+      "path": "ram_probe_v11/conditions.json",
+      "bytes": 9803,
+      "sha256": "040863b867fd6c9cd11cddb4df43a81e29fda67ac14aa8f6bbd49e87eabd5b24"
+    },
+    {
+      "path": "ram_probe_v11/elf_ram.py",
+      "bytes": 2459,
+      "sha256": "d3d8e712e3997aac15015b1aab856527bc97224e42ac0ca19cd67d56737ebefa"
+    },
+    {
+      "path": "ram_probe_v11/ram_model_v11.h",
+      "bytes": 525755,
+      "sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126"
+    },
+    {
+      "path": "ram_probe_v11/ram_probe_v11.ino",
+      "bytes": 8164,
+      "sha256": "72fc486188b60d1ff9a99c94b3697eef07003acc216d899de1d0aa343c393785"
+    },
+    {
+      "path": "ram_probe_v11/run_ram_builds.py",
+      "bytes": 13777,
+      "sha256": "4d1909f400ac46a21d564a52dbf7ee68a0d6b411581a5f73046d5057ba1f6f86"
+    },
+    {
+      "path": "results_template.csv",
+      "bytes": 585,
+      "sha256": "7a0b64266170587472990c2b3b65dadb769ec26daaa2a8ecb305763249f3afca"
+    },
+    {
+      "path": "tool_verification.json",
+      "bytes": 330,
+      "sha256": "5101cc155685c3e009a02c03bd0ede7e71dd9db36a188d82e30a1f94e6ddaf49"
+    },
+    {
+      "path": "tools/generate.py",
+      "bytes": 4725,
+      "sha256": "6c3d9eac2048b0508e3b229bab8b989afb80241c198839b8942d8e7415b94dc3"
+    },
+    {
+      "path": "tools/verify_host.py",
+      "bytes": 7640,
+      "sha256": "f7cc841425a1733001fe35178b6a97884ca741333edea573cf37ca6ced695740"
+    },
+    {
+      "path": "tools/verify_tools.py",
+      "bytes": 5103,
+      "sha256": "c8b15a3fe9ee538d4e10128a37e0551407538b6edd31c066af3524431bcd1007"
+    }
+  ]
+}

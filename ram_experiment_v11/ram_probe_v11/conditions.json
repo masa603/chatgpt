@@ -1,0 +1,427 @@
+{
+  "firmware": "RAM_PROBE_V11",
+  "created_date_japan": "2026-12-04",
+  "model_generation": "FROZEN_V10_UNCHANGED",
+  "storage": "MUTABLE_INITIALIZED_RAM",
+  "initialization": "Writable global initialized arrays; startup copies their initial values into RAM.",
+  "training_data_sha256": "67385d38c581978bde6bacc2d4571283d0198573939cc8eebc6bea39e6ade73a",
+  "reference_sha256": "582b783b099db5bd6fae89ee0355a17f427fb4a4fc3f2750a8acb8398e5383e2",
+  "original_v10_header_sha256": "705a272d6ae147b76a716f0d0215432f2dfd346f93926ef451ee427ddad4d684",
+  "ram_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+  "declared_local_work_arrays_bytes": 800,
+  "stack_peak": "NOT_MEASURED",
+  "fixture_ram_bytes": 162,
+  "physical_sensor_captures": 0,
+  "retraining": false,
+  "new_threshold_selection": false,
+  "conditions": [
+    {
+      "H": 40,
+      "format": "DENSE",
+      "model_array_bytes": 7692,
+      "threshold": 0,
+      "model_source_sha256": "fa212721df9bb6a3cbfa1ac44470311cd5d4cd4627e73988f1e3c769b5422fbf",
+      "RAM_H": 40,
+      "RAM_CSR": 0,
+      "arrays": [
+        {
+          "name": "weight_1",
+          "bytes": 480
+        },
+        {
+          "name": "bias_1",
+          "bytes": 160
+        },
+        {
+          "name": "weight_2",
+          "bytes": 6400
+        },
+        {
+          "name": "bias_2",
+          "bytes": 160
+        },
+        {
+          "name": "weight_3",
+          "bytes": 480
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 122.44444444444444,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 40,
+      "format": "CSR",
+      "model_array_bytes": 2854,
+      "threshold": 0.06084980629384518,
+      "model_source_sha256": "fa212721df9bb6a3cbfa1ac44470311cd5d4cd4627e73988f1e3c769b5422fbf",
+      "RAM_H": 40,
+      "RAM_CSR": 1,
+      "arrays": [
+        {
+          "name": "values_1",
+          "bytes": 296
+        },
+        {
+          "name": "columns_1",
+          "bytes": 74
+        },
+        {
+          "name": "rows_1",
+          "bytes": 82
+        },
+        {
+          "name": "bias_1",
+          "bytes": 160
+        },
+        {
+          "name": "values_2",
+          "bytes": 1400
+        },
+        {
+          "name": "columns_2",
+          "bytes": 350
+        },
+        {
+          "name": "rows_2",
+          "bytes": 82
+        },
+        {
+          "name": "bias_2",
+          "bytes": 160
+        },
+        {
+          "name": "values_3",
+          "bytes": 184
+        },
+        {
+          "name": "columns_3",
+          "bytes": 46
+        },
+        {
+          "name": "rows_3",
+          "bytes": 8
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 297.22222222222223,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 60,
+      "format": "DENSE",
+      "model_array_bytes": 16332,
+      "threshold": 0,
+      "model_source_sha256": "d6117f1410afa0339cda916d444d3853f7e2faaefa8938b75424aae5582eb4c8",
+      "RAM_H": 60,
+      "RAM_CSR": 0,
+      "arrays": [
+        {
+          "name": "weight_1",
+          "bytes": 720
+        },
+        {
+          "name": "bias_1",
+          "bytes": 240
+        },
+        {
+          "name": "weight_2",
+          "bytes": 14400
+        },
+        {
+          "name": "bias_2",
+          "bytes": 240
+        },
+        {
+          "name": "weight_3",
+          "bytes": 720
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 33.96296296296296,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 60,
+      "format": "CSR",
+      "model_array_bytes": 6449,
+      "threshold": 0.054341791197657585,
+      "model_source_sha256": "d6117f1410afa0339cda916d444d3853f7e2faaefa8938b75424aae5582eb4c8",
+      "RAM_H": 60,
+      "RAM_CSR": 1,
+      "arrays": [
+        {
+          "name": "values_1",
+          "bytes": 444
+        },
+        {
+          "name": "columns_1",
+          "bytes": 111
+        },
+        {
+          "name": "rows_1",
+          "bytes": 122
+        },
+        {
+          "name": "bias_1",
+          "bytes": 240
+        },
+        {
+          "name": "values_2",
+          "bytes": 3768
+        },
+        {
+          "name": "columns_2",
+          "bytes": 942
+        },
+        {
+          "name": "rows_2",
+          "bytes": 122
+        },
+        {
+          "name": "bias_2",
+          "bytes": 240
+        },
+        {
+          "name": "values_3",
+          "bytes": 352
+        },
+        {
+          "name": "columns_3",
+          "bytes": 88
+        },
+        {
+          "name": "rows_3",
+          "bytes": 8
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 273.18518518518516,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 80,
+      "format": "DENSE",
+      "model_array_bytes": 28172,
+      "threshold": 0,
+      "model_source_sha256": "457734b63a71bb419f3e8d2812049d2dfc3674bc7858b3da6ed399cdbb7df7c0",
+      "RAM_H": 80,
+      "RAM_CSR": 0,
+      "arrays": [
+        {
+          "name": "weight_1",
+          "bytes": 960
+        },
+        {
+          "name": "bias_1",
+          "bytes": 320
+        },
+        {
+          "name": "weight_2",
+          "bytes": 25600
+        },
+        {
+          "name": "bias_2",
+          "bytes": 320
+        },
+        {
+          "name": "weight_3",
+          "bytes": 960
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 60.851851851851855,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 80,
+      "format": "CSR",
+      "model_array_bytes": 9229,
+      "threshold": 0.04554719850420952,
+      "model_source_sha256": "457734b63a71bb419f3e8d2812049d2dfc3674bc7858b3da6ed399cdbb7df7c0",
+      "RAM_H": 80,
+      "RAM_CSR": 1,
+      "arrays": [
+        {
+          "name": "values_1",
+          "bytes": 564
+        },
+        {
+          "name": "columns_1",
+          "bytes": 141
+        },
+        {
+          "name": "rows_1",
+          "bytes": 162
+        },
+        {
+          "name": "bias_1",
+          "bytes": 320
+        },
+        {
+          "name": "values_2",
+          "bytes": 5600
+        },
+        {
+          "name": "columns_2",
+          "bytes": 1400
+        },
+        {
+          "name": "rows_2",
+          "bytes": 162
+        },
+        {
+          "name": "bias_2",
+          "bytes": 320
+        },
+        {
+          "name": "values_3",
+          "bytes": 432
+        },
+        {
+          "name": "columns_3",
+          "bytes": 108
+        },
+        {
+          "name": "rows_3",
+          "bytes": 8
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 443.037037037037,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 100,
+      "format": "DENSE",
+      "model_array_bytes": 43212,
+      "threshold": 0,
+      "model_source_sha256": "6effa561714a6e031303058014972a61c0629997089d789876f1b8296de3bd0c",
+      "RAM_H": 100,
+      "RAM_CSR": 0,
+      "arrays": [
+        {
+          "name": "weight_1",
+          "bytes": 1200
+        },
+        {
+          "name": "bias_1",
+          "bytes": 400
+        },
+        {
+          "name": "weight_2",
+          "bytes": 40000
+        },
+        {
+          "name": "bias_2",
+          "bytes": 400
+        },
+        {
+          "name": "weight_3",
+          "bytes": 1200
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 21.925925925925927,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    },
+    {
+      "H": 100,
+      "format": "CSR",
+      "model_array_bytes": 13094,
+      "threshold": 0.05893201567232609,
+      "model_source_sha256": "6effa561714a6e031303058014972a61c0629997089d789876f1b8296de3bd0c",
+      "RAM_H": 100,
+      "RAM_CSR": 1,
+      "arrays": [
+        {
+          "name": "values_1",
+          "bytes": 684
+        },
+        {
+          "name": "columns_1",
+          "bytes": 171
+        },
+        {
+          "name": "rows_1",
+          "bytes": 202
+        },
+        {
+          "name": "bias_1",
+          "bytes": 400
+        },
+        {
+          "name": "values_2",
+          "bytes": 8260
+        },
+        {
+          "name": "columns_2",
+          "bytes": 2065
+        },
+        {
+          "name": "rows_2",
+          "bytes": 202
+        },
+        {
+          "name": "bias_2",
+          "bytes": 400
+        },
+        {
+          "name": "values_3",
+          "bytes": 552
+        },
+        {
+          "name": "columns_3",
+          "bytes": 138
+        },
+        {
+          "name": "rows_3",
+          "bytes": 8
+        },
+        {
+          "name": "bias_3",
+          "bytes": 12
+        }
+      ],
+      "saved_input9_mse": 360.55555555555554,
+      "device_compile_status": "PENDING_USER_ARDUINO_BUILD",
+      "device_execution_status": "NOT_RUN",
+      "device_ram_bytes": null
+    }
+  ]
+}
