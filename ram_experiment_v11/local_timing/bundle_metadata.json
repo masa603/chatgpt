@@ -1,0 +1,55 @@
+{
+  "role": "PRESET_SKETCHES_FOR_LOCAL_PHYSICAL_BOARD_TIMING",
+  "base_sketch_sha256": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
+  "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+  "configuration_changes_only": true,
+  "device_timing_measured": false,
+  "new_sensor_capture": false,
+  "conditions": [
+    {
+      "H": 40,
+      "format": "DENSE",
+      "archive": "h40_dense.zip",
+      "sketch_sha256": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
+      "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+      "physical_execution": "NOT_RUN",
+      "timing_result": null
+    },
+    {
+      "H": 40,
+      "format": "CSR",
+      "archive": "h40_csr.zip",
+      "sketch_sha256": "2a6fdce7426ff66412822ff9fc088b2c6a3f3a1e2ec69b9dd9dd10afeea52947",
+      "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+      "physical_execution": "NOT_RUN",
+      "timing_result": null
+    },
+    {
+      "H": 60,
+      "format": "CSR",
+      "archive": "h60_csr.zip",
+      "sketch_sha256": "d2f1fb5f60f58e0e86feb95f008913a92c98019e7a0f0c16ba2166ec1f109ef8",
+      "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+      "physical_execution": "NOT_RUN",
+      "timing_result": null
+    },
+    {
+      "H": 80,
+      "format": "CSR",
+      "archive": "h80_csr.zip",
+      "sketch_sha256": "a366e1bdc8a83edc740085aaf7fc942e3fb1ff286d4d958b08feaa9db2c5d1fd",
+      "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+      "physical_execution": "NOT_RUN",
+      "timing_result": null
+    },
+    {
+      "H": 100,
+      "format": "CSR",
+      "archive": "h100_csr.zip",
+      "sketch_sha256": "deafb5a2474b6b8c87d60f7e3093e78573c7faa15d37017c1f217916657c7e86",
+      "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126",
+      "physical_execution": "NOT_RUN",
+      "timing_result": null
+    }
+  ]
+}

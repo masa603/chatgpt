@@ -42,6 +42,8 @@
 
 ## 動作と速度を確認する
 
+[設定済みの実機速度測定セット](local_timing/README.md)を用意しています．[40次元Dense](local_timing/h40_dense.zip)と[40次元CSR](local_timing/h40_csr.zip)は，展開して書き込むだけで条件を切り替えられます．[成功5条件の一式](local_timing/all_conditions.zip)には，CSR60・80・100も含めています．設定済みコードの配布であり，実機の計測結果はまだ含みません．
+
 コンパイルできた条件を1つずつ書き込み，シリアルモニタを9600 bpsで開きます．
 
 - **i**：条件・配列のRAMアドレス・保存入力9色の再生結果を表示します．`RAM_ADDRESS_CHECK=PASS`と`RGB8_MATCH_FROZEN_REFERENCE=PASS`を確認し，ログ全体を保存します．

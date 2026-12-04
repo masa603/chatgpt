@@ -75,8 +75,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10147,
-      "sha256": "6602870adb6e430aa11e1e475a5247afdfb41193b6319d0ddc489675fbb4e269"
+      "bytes": 10600,
+      "sha256": "0a0d33392afb3ac7b30a1ca601cdcad1bfe7eddf61cac6b49fcf51fb8cca598b"
     },
     {
       "path": "downloads/ram_probe_v11.zip",
@@ -447,6 +447,46 @@
       "path": "host_verification.json",
       "bytes": 4482,
       "sha256": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97"
+    },
+    {
+      "path": "local_timing/README.md",
+      "bytes": 2170,
+      "sha256": "3e3e3adbdd480c2c2fcdcb1bfea57c1bd751230e30d06b908ce6f4887a962253"
+    },
+    {
+      "path": "local_timing/all_conditions.zip",
+      "bytes": 856634,
+      "sha256": "ccc734f8326a08d52a82f9820c8175ec915eb0cc6e61b786a64e475ff9481cf4"
+    },
+    {
+      "path": "local_timing/bundle_metadata.json",
+      "bytes": 2071,
+      "sha256": "84006b090d51997a47c9596074605a1c38f3f557d6d4908f1a88ecd06bc1375b"
+    },
+    {
+      "path": "local_timing/h100_csr.zip",
+      "bytes": 170931,
+      "sha256": "c27e12fcea9d6128dfeee49e673421f187336c7fe417d1145c5ec3e12cf4d5b1"
+    },
+    {
+      "path": "local_timing/h40_csr.zip",
+      "bytes": 170925,
+      "sha256": "a020c45c4a23eacef4e649b91eb2c43c689ab1223b1385609f9955270d62d6fb"
+    },
+    {
+      "path": "local_timing/h40_dense.zip",
+      "bytes": 170937,
+      "sha256": "2933627f70dd2f8dfa4c7cc83381a558883506614f9ea9eecc0fd730882da6bf"
+    },
+    {
+      "path": "local_timing/h60_csr.zip",
+      "bytes": 170925,
+      "sha256": "2fd2f8b98e8ff54c977e9be0cfdafe61f9aaf245032d808a8b302cdbeeacd240"
+    },
+    {
+      "path": "local_timing/h80_csr.zip",
+      "bytes": 170925,
+      "sha256": "909eac7bbc1b63ee501fb602898f4d69cd9f510352ce76ba7cb5ff4c19bdc1e9"
     },
     {
       "path": "pc_replay_mse_all80.csv",
@@ -1032,6 +1072,11 @@
       "path": "tools/package_delivery.py",
       "bytes": 2369,
       "sha256": "0671ab9614988741ae6bcb5765cf1ca86112272a84bd47fe70426d42a3e5be78"
+    },
+    {
+      "path": "tools/package_timing_ready.py",
+      "bytes": 5359,
+      "sha256": "b0e1f483f25bada321d82eec8b75b79d0729126b0d9c5ba21ceb007ee2768b3d"
     },
     {
       "path": "tools/report_figures.py",

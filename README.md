@@ -6,6 +6,8 @@ DenseはH40が成功，H60・80・100がRAM容量・配置の問題で失敗し�
 
 [レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) に，全8条件のビルド結果を反映しています．表の「使用量表示なし」は，リンク失敗で最終使用量が表示されなかった欄です．
 
+実機での速度測定には，[40次元Denseの設定済みZIP](ram_experiment_v11/local_timing/h40_dense.zip)と[40次元CSRの設定済みZIP](ram_experiment_v11/local_timing/h40_csr.zip)を使えます．コードの編集は不要です．[操作手順と成功5条件のセット](ram_experiment_v11/local_timing/README.md)を用意しています．計測結果はまだ含みません．
+
 採取時の[報告書PDF](experiment_report_v10/report.pdf)は，その配列配置で確認したFlash・静的RAM・速度・精度の記録です．現在の実装の実機結果は別に取得して反映します．
 2026年11月27日更新．提出用レポートは用語表と重複説明を削り，句読点を「．」「，」に統一しました．内容を理解するための解説PDFも用意しています．
 図表キャプションは中央揃え・句読点なしです．MSEは小数第2位まで表示し，第3位以降を切り捨てています．元の測定データは保持しています．
