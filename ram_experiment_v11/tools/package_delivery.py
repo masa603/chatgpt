@@ -24,8 +24,14 @@ def build():
     h60=json.loads(h60_path.read_text()) if h60_path.exists() else None
     all_builds_path=ROOT/'target_builds/full8/summary.json'
     all_builds=json.loads(all_builds_path.read_text()) if all_builds_path.exists() else None
-    record={'date_japan':'2026-12-04',
-        'scope':'All8 target builds and additional H50 verified;physical execution and timing pending',
+    physical_path=ROOT/'device_measurements/summary.json'
+    physical=json.loads(physical_path.read_text()) if physical_path.exists() else None
+    measured=physical['completed_conditions'] if physical else []
+    record={'date_japan':physical['latest_date_received_japan'] if physical else '2026-12-04',
+        'scope':'All8 target builds and additional H50 verified;received device logs listed separately' if measured else 'All8 target builds and additional H50 verified;physical execution and timing pending',
+        'target_build_records_date_japan':'2026-12-04',
+        'received_device_timing_conditions':measured,
+        'device_timing_summary_path':'device_measurements/summary.json' if physical else None,
         'verified_all8_target_builds':[{k:c[k] for k in ['H','format','status','physical_execution']} for c in all_builds['conditions']] if all_builds else [],
         'verified_H60_target_builds':[{k:c[k] for k in ['H','format','status','physical_execution']} for c in h60['conditions']] if h60 else [],
         'additional_H50_target_compile':additional['Arduino_target_compile'] if additional else None,
@@ -33,7 +39,7 @@ def build():
         'files':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,
                   'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}
     (ROOT/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')
-    print(f'Packaged Arduino ZIP and {len(paths)} file hashes;physical execution and timing remain pending.')
+    print(f'Packaged Arduino ZIP and {len(paths)} file hashes;device timing received for {len(measured)} conditions.')
 
 
 if __name__=='__main__':build()

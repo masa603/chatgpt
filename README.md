@@ -1,8 +1,10 @@
 # 色補正実験：最新版の案内
 
+**2026年12月8日：40次元DenseのRAM配置・出力一致・実機速度を確認しました．平均347.9960 µs/推論，5組の平均値の標本SDは0.0055 µsです．[元ログと検算記録](ram_experiment_v11/device_measurements/README.md)** CSRの実機ログは待機中で，速度短縮率はまだ計算していません．
+
 **2026年12月4日：40・60・80・100次元のDense／CSR，全8条件のボード向けコンパイルを確認しました．[全結果と元ログ](ram_experiment_v11/target_builds/full8/README.md) ／ [結果CSV](ram_experiment_v11/target_builds/full8/results.csv)**
 
-DenseはH40が成功，H60・80・100がRAM容量・配置の問題で失敗し，CSRは全4条件で成功しました．追加のH50 Denseも成功し，静的RAMは18,672 byte，保存入力のPC再計算の平均MSEは245.90です．[H50の確認記録](ram_experiment_v11/h50/README.md)は別に保存しています．ボード上での実行・速度・新規測定は未実施です．
+DenseはH40が成功，H60・80・100がRAM容量・配置の問題で失敗し，CSRは全4条件で成功しました．追加のH50 Denseも成功し，静的RAMは18,672 byte，保存入力のPC再計算の平均MSEは245.90です．[H50の確認記録](ram_experiment_v11/h50/README.md)は別に保存しています．追加H50のボード上での実行・速度・新規読取は未実施です．
 
 [レポートPDF](ram_experiment_v11/report/report.pdf) ／ [Word](ram_experiment_v11/report/report.docx) ／ [口頭説明用PDF](ram_experiment_v11/explanation/oral_guide.pdf) に，全8条件のビルド結果を反映しています．表の「使用量表示なし」は，リンク失敗で最終使用量が表示されなかった欄です．
 
@@ -56,4 +58,4 @@ archive/                  ← 開発履歴・再計算用ソース・別の課�
 | 1モデルずつFlash・静的RAMを測った版 | [memory_probe_v10](experiment_report_v10/code/memory_probe_v10) |
 
 各フォルダの `.ino` と `.h` を同じフォルダに置いて開きます。学習データは [data](experiment_report_v10/data) に分けてあります。
-測定済みなのは、紙の読取10回と単独メモリ8条件です。これらの元データは保持しています。
+採取時の紙の読取10回と単独メモリ8条件の元データは保持しています．新しく受領したRAM配置での実機結果は，上の計測記録へ分けて保存しています．

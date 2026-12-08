@@ -1,0 +1,31 @@
+{
+  "scope": "RECEIVED_PHYSICAL_RAM_PROBE_DEVICE_LOGS;NO_NEW_SENSOR_READINGS",
+  "latest_date_received_japan": "2026-12-08",
+  "received_benchmark_runs": 1,
+  "completed_conditions": [
+    {
+      "H": 40,
+      "format": "DENSE",
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    }
+  ],
+  "valid_same_environment_pairs": [],
+  "peak_stack_measured": false,
+  "IDE_memory_lines_received": false,
+  "records": [
+    {
+      "date_received_japan": "2026-12-08",
+      "H": 40,
+      "format": "DENSE",
+      "mean_us_per_inference": 347.996,
+      "sample_sd_of_group_means_us": 0.00547722557504668,
+      "groups": 5,
+      "calls_per_group": 100,
+      "model_array_bytes": 7692,
+      "saved_input9_mse": 122.44444444444444,
+      "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+      "f_cpu_hz": 48000000,
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    }
+  ]
+}

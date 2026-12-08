@@ -1,8 +1,10 @@
 # 色補正モデルの比較実験
 
+**2026年12月8日：40次元Denseの実機ログを検算しました．RAM配置と保存9入力の出力一致はPASS，平均は347.9960 µs/推論，5組の平均値の標本SDは0.0055 µsでした．[元ログ・CSV・検算](device_measurements/README.md)** 今回のコンパイラはGCC 7.2.1です．CSRの実機ログは待機中で，速度の比較表は両条件がそろってから更新します．
+
 **追加の50次元Denseは，学習とUNO R4 WiFi向けコンパイルを確認しました．[結果PDF](h50/summary.pdf) ／ [データ・コード・元ログ](h50/README.md)** 静的RAMは18,672 byteです．以下の既存8条件とは別の追加実験として記録しています．50次元の実機実行・新規読取は未実施です．
 
-2026年12月4日．モデルの重み・バイアス・CSR索引を，読み書き可能なRAM配列として実装しています．**全8条件を確認し，DenseはH40が成功，H60・80・100がRAM容量・配置でリンク失敗，CSRは全4条件で成功しました．** [全結果と元ログ](target_builds/full8/README.md) ／ [結果CSV](target_builds/full8/results.csv)を保存しています．ボード上での動作・速度は未確認です．
+2026年12月4日．モデルの重み・バイアス・CSR索引を，読み書き可能なRAM配列として実装しています．**全8条件を確認し，DenseはH40が成功，H60・80・100がRAM容量・配置でリンク失敗，CSRは全4条件で成功しました．** [全結果と元ログ](target_builds/full8/README.md) ／ [結果CSV](target_builds/full8/results.csv)を保存しています．このビルド確認自体には，実機での動作・速度の測定を含めていません．
 
 **[Arduino用ZIPをダウンロード](downloads/ram_probe_v11.zip)**
 
@@ -105,7 +107,7 @@ IDEの静的RAM表示には，モデル配列に加えてメタデータ・再�
 
 [PC検算記録](host_verification.json)には，8条件それぞれ626入力のFP32・整数RGB照合，ASan/UBSan，最適化後の書込可能な配列の保持，数値を書き換えて戻した際の推論結果の確認を記録します．[ツール検査](tool_verification.json)は，人工ELF等による読取・記録処理のテストであり，実験のRAM値を生成したものではありません．
 
-Arduino配布サイトへの接続が制限されているため，公式GitHubソースから用意した同じ環境で全8条件と追加H50をコンパイルしました．[環境の記録](h50/build_evidence/toolchain_provenance.json)を保持しています．コンパイル確認は完了していますが，実機動作・速度は未確認です．
+Arduino配布サイトへの接続が制限されているため，公式GitHubソースから用意した同じ環境で全8条件と追加H50をコンパイルしました．[環境の記録](h50/build_evidence/toolchain_provenance.json)を保持しています．コンパイル結果と，新しく受領した[実機動作・速度の記録](device_measurements/README.md)は分けて保存しています．
 
 元データは`experiment_report_v10`の最終V10です．重みと閾値を変えずに保存形式だけを変え，[条件・元ファイルのハッシュ](ram_probe_v11/conditions.json)を保存しています．旧版の全条件6,764 byteは，旧配置での結果として保持します．
 

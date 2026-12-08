@@ -1,6 +1,15 @@
 {
-  "date_japan": "2026-12-04",
-  "scope": "All8 target builds and additional H50 verified;physical execution and timing pending",
+  "date_japan": "2026-12-08",
+  "scope": "All8 target builds and additional H50 verified;received device logs listed separately",
+  "target_build_records_date_japan": "2026-12-04",
+  "received_device_timing_conditions": [
+    {
+      "H": 40,
+      "format": "DENSE",
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    }
+  ],
+  "device_timing_summary_path": "device_measurements/summary.json",
   "verified_all8_target_builds": [
     {
       "H": 40,
@@ -75,8 +84,48 @@
     },
     {
       "path": "README.md",
-      "bytes": 10600,
-      "sha256": "0a0d33392afb3ac7b30a1ca601cdcad1bfe7eddf61cac6b49fcf51fb8cca598b"
+      "bytes": 11117,
+      "sha256": "30272596ec3286387da9f7d039c13de984959baebff9ca9bd334ab08727ed5ea"
+    },
+    {
+      "path": "device_measurements/2026-12-08/h40_dense/run_01/normalized_log.txt",
+      "bytes": 2006,
+      "sha256": "b058ee8f0b0fecb184005bc96532fda51c446439276e2cd84b2b2166655e7647"
+    },
+    {
+      "path": "device_measurements/2026-12-08/h40_dense/run_01/replayed_rgb9.ppm",
+      "bytes": 95,
+      "sha256": "09ced6f33d507d0f31af5f32245d8f650eb60675cd1ee7b585a622e19d28adea"
+    },
+    {
+      "path": "device_measurements/2026-12-08/h40_dense/run_01/submitted_log.txt",
+      "bytes": 2081,
+      "sha256": "0cf44804a286c8b3dadf8fc5543fdb71023dcf73b8c9c4a08f9ecef600dce613"
+    },
+    {
+      "path": "device_measurements/2026-12-08/h40_dense/run_01/timing_groups.csv",
+      "bytes": 191,
+      "sha256": "9b4f272cab86224a4ac666e9465977f5c7cec86325eb4cab62b0cb0197201b9e"
+    },
+    {
+      "path": "device_measurements/2026-12-08/h40_dense/run_01/verification.json",
+      "bytes": 2403,
+      "sha256": "50c0fca3cab2e22bfcb7f39e4d6308b247753fa4574e3fc46044b63a00b029e5"
+    },
+    {
+      "path": "device_measurements/README.md",
+      "bytes": 1649,
+      "sha256": "a31ed198f94c27814c1ba0c2cd220ebf914776f002598989ecb532ce9f8bff82"
+    },
+    {
+      "path": "device_measurements/summary.json",
+      "bytes": 918,
+      "sha256": "18eef879ffa17682f1ba356e1003317ba7bf0f79c624fa2948abab22a235f3e0"
+    },
+    {
+      "path": "device_measurements/timing_runs.csv",
+      "bytes": 352,
+      "sha256": "a63dad66cf83ca2c169050ba70d5f1538c834ecf2f755e24a4042adb3efe9787"
     },
     {
       "path": "downloads/ram_probe_v11.zip",
@@ -1070,13 +1119,18 @@
     },
     {
       "path": "tools/package_delivery.py",
-      "bytes": 2369,
-      "sha256": "0671ab9614988741ae6bcb5765cf1ca86112272a84bd47fe70426d42a3e5be78"
+      "bytes": 2955,
+      "sha256": "bba60812c19c21ce31d0eb7f686d02fe63deef46dadc8f636558f12b3a430c87"
     },
     {
       "path": "tools/package_timing_ready.py",
       "bytes": 5359,
       "sha256": "b0e1f483f25bada321d82eec8b75b79d0729126b0d9c5ba21ceb007ee2768b3d"
+    },
+    {
+      "path": "tools/record_device_timing.py",
+      "bytes": 14188,
+      "sha256": "582131e3b27a17dc4162f266b51990aa05155231802b5423feb72a8ef0120c7e"
     },
     {
       "path": "tools/report_figures.py",
