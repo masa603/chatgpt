@@ -1,9 +1,9 @@
 {
-  "date_japan": "2026-12-04",
-  "role": "RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS",
+  "date_japan": "2026-12-08",
+  "role": "RAM_REPORT_WITH_PC_REPLAY_TARGET_BUILDS_AND_VERIFIED_H40_DEVICE_TIMING",
   "RAM_target_compile_results_available": true,
   "RAM_target_static_bytes_available": true,
-  "RAM_device_execution_measured": false,
+  "RAM_device_execution_measured": true,
   "verified_H60_target_builds": {
     "date_japan": "2026-12-04",
     "conditions": [
@@ -161,6 +161,86 @@
       }
     ]
   },
+  "RAM_device_execution_measured_conditions": [
+    {
+      "H": 40,
+      "format": "CSR",
+      "record_directory": "2026-12-08/h40_csr/run_01"
+    },
+    {
+      "H": 40,
+      "format": "DENSE",
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    }
+  ],
+  "RAM_device_timing_pairs": [
+    {
+      "H": 40,
+      "dense_mean_us": 347.996,
+      "csr_mean_us": 231.754,
+      "time_reduction_percent": 33.40325750870699
+    }
+  ],
+  "device_log_summary": {
+    "scope": "RECEIVED_PHYSICAL_RAM_PROBE_DEVICE_LOGS;NO_NEW_SENSOR_READINGS",
+    "latest_date_received_japan": "2026-12-08",
+    "received_benchmark_runs": 2,
+    "completed_conditions": [
+      {
+        "H": 40,
+        "format": "CSR",
+        "record_directory": "2026-12-08/h40_csr/run_01"
+      },
+      {
+        "H": 40,
+        "format": "DENSE",
+        "record_directory": "2026-12-08/h40_dense/run_01"
+      }
+    ],
+    "valid_same_environment_pairs": [
+      {
+        "H": 40,
+        "dense_mean_us": 347.996,
+        "csr_mean_us": 231.754,
+        "csr_time_reduction_percent": 33.40325750870699,
+        "dense_record": "2026-12-08/h40_dense/run_01",
+        "csr_record": "2026-12-08/h40_csr/run_01"
+      }
+    ],
+    "peak_stack_measured": false,
+    "IDE_memory_lines_received": false,
+    "records": [
+      {
+        "date_received_japan": "2026-12-08",
+        "H": 40,
+        "format": "CSR",
+        "mean_us_per_inference": 231.754,
+        "sample_sd_of_group_means_us": 0.00547722557504668,
+        "groups": 5,
+        "calls_per_group": 100,
+        "model_array_bytes": 2854,
+        "saved_input9_mse": 297.22222222222223,
+        "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+        "f_cpu_hz": 48000000,
+        "record_directory": "2026-12-08/h40_csr/run_01"
+      },
+      {
+        "date_received_japan": "2026-12-08",
+        "H": 40,
+        "format": "DENSE",
+        "mean_us_per_inference": 347.996,
+        "sample_sd_of_group_means_us": 0.00547722557504668,
+        "groups": 5,
+        "calls_per_group": 100,
+        "model_array_bytes": 7692,
+        "saved_input9_mse": 122.44444444444444,
+        "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+        "f_cpu_hz": 48000000,
+        "record_directory": "2026-12-08/h40_dense/run_01"
+      }
+    ]
+  },
+  "all8_device_execution_measured": false,
   "verified_all8_target_builds": {
     "date_japan": "2026-12-04",
     "conditions": [
@@ -780,13 +860,25 @@
     },
     "chart_role": "TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV",
     "new_sensor_capture": false,
-    "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS"
+    "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_H40_DEVICE_TIMING",
+    "device_timing_conditions": [
+      {
+        "H": 40,
+        "format": "CSR",
+        "record_directory": "2026-12-08/h40_csr/run_01"
+      },
+      {
+        "H": 40,
+        "format": "DENSE",
+        "record_directory": "2026-12-08/h40_dense/run_01"
+      }
+    ]
   },
   "discussion_located_with_results": true,
   "program_and_recording_workflow_explained": true,
   "compiler_static_RAM_totals_available": true,
   "runtime_RAM_peak_measured": false,
-  "RAM_device_timing_measured": false,
+  "RAM_device_timing_measured": true,
   "h100_dense_capacity_result": "ACTUAL_LINK_ERROR_RAM_CAPACITY;MODEL_ARRAY_ONLY_ALSO_EXCEEDS_32768_BYTES",
   "old_device_times": "REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES",
   "all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM": true,

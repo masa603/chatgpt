@@ -195,5 +195,17 @@
   },
   "chart_role": "TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV",
   "new_sensor_capture": false,
-  "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS"
+  "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_H40_DEVICE_TIMING",
+  "device_timing_conditions": [
+    {
+      "H": 40,
+      "format": "CSR",
+      "record_directory": "2026-12-08/h40_csr/run_01"
+    },
+    {
+      "H": 40,
+      "format": "DENSE",
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    }
+  ]
 }

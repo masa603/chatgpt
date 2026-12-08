@@ -1,6 +1,6 @@
 # 色補正実験：最新版の案内
 
-**2026年12月8日：40次元DenseのRAM配置・出力一致・実機速度を確認しました．平均347.9960 µs/推論，5組の平均値の標本SDは0.0055 µsです．[元ログと検算記録](ram_experiment_v11/device_measurements/README.md)** CSRの実機ログは待機中で，速度短縮率はまだ計算していません．
+**2026年12月8日：40次元のDense・CSRのRAM配置・出力一致・実機速度を確認しました．平均347.996→231.754 µs/推論となり，CSRで33.40%短縮しました．両方式の5組の平均値の標本SDは0.0055 µsです．[元ログと検算記録](ram_experiment_v11/device_measurements/README.md)** 最新レポートの表5に実測値を反映しています．他のHの実機計時と最大スタック量は未測定です．
 
 **2026年12月4日：40・60・80・100次元のDense／CSR，全8条件のボード向けコンパイルを確認しました．[全結果と元ログ](ram_experiment_v11/target_builds/full8/README.md) ／ [結果CSV](ram_experiment_v11/target_builds/full8/results.csv)**
 
@@ -10,7 +10,7 @@ DenseはH40が成功，H60・80・100がRAM容量・配置の問題で失敗し�
 
 実機での速度測定には，[40次元Denseの設定済みZIP](ram_experiment_v11/local_timing/h40_dense.zip)と[40次元CSRの設定済みZIP](ram_experiment_v11/local_timing/h40_csr.zip)を使えます．コードの編集は不要です．[操作手順と成功5条件のセット](ram_experiment_v11/local_timing/README.md)を用意しています．計測結果はまだ含みません．
 
-採取時の[報告書PDF](experiment_report_v10/report.pdf)は，その配列配置で確認したFlash・静的RAM・速度・精度の記録です．現在の実装の実機結果は別に取得して反映します．
+採取時の[報告書PDF](experiment_report_v10/report.pdf)は，その配列配置で確認したFlash・静的RAM・速度・精度の記録です．現在の実装の実機結果は別の記録として，最新版へ反映しています．
 2026年11月27日更新．提出用レポートは用語表と重複説明を削り，句読点を「．」「，」に統一しました．内容を理解するための解説PDFも用意しています．
 図表キャプションは中央揃え・句読点なしです．MSEは小数第2位まで表示し，第3位以降を切り捨てています．元の測定データは保持しています．
 使用関数の役割は本文で説明し，行ごとの説明は付録のコメント付きコードにまとめています．

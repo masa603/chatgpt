@@ -1,0 +1,2 @@
+H,dense_mean_us,csr_mean_us,csr_time_reduction_percent,dense_record,csr_record
+40,347.996,231.754,33.40325750870699,2026-12-08/h40_dense/run_01,2026-12-08/h40_csr/run_01

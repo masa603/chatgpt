@@ -8,6 +8,8 @@ import subprocess
 import sys
 import textwrap
 
+from device_results import load_device_results
+
 import fitz
 
 HERE=Path(__file__).resolve().parents[1]
@@ -26,17 +28,19 @@ def build():
     protected += [HERE/name for name in ['pc_replay_mse_all80.csv','pc_replay_mse_summary.csv','host_verification.json','reference/instructor_correction.json']]
     protected += [p for p in (HERE/'ram_probe_v11').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     protected += [p for p in (HERE/'h50').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    protected += [p for p in (HERE/'device_measurements').rglob('*') if p.is_file()]
     before={str(p.relative_to(ROOT)):sha(p) for p in protected}
     record=json.loads((REPORT/'verification.json').read_text())
     assert record['RAM_target_compile_results_available']
-    assert not record['RAM_device_execution_measured'] and not record['RAM_device_timing_measured']
+    assert record['RAM_device_execution_measured'] and record['RAM_device_timing_measured']
+    physical,physical_runs,physical_pairs=load_device_results(HERE)
+    pair40=next(p for p in physical_pairs if p['H']==40)
     stats={(int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_summary.csv')}
     reads={(int(r['capture']),int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_all80.csv')}
     assert len(stats)==8 and len(reads)==80
     metadata=json.loads((HERE/'ram_probe_v11/conditions.json').read_text())
     capacities={(c['H'],c['format']):c['model_array_bytes'] for c in metadata['conditions']}
     selections={h:json.loads((OLD/f'source_snapshot/teacher_result_v10/selection/h{h}/summary.json').read_text()) for h in [40,60,80,100]}
-    reference_times={int(r['H']):r for r in read_rows(OLD/'data/fixed_input_device_timing_capacity.csv')}
     h50=json.loads((HERE/'h50/target_build_summary.json').read_text())
     h50_stats=read_rows(HERE/'h50/pc_replay_summary.csv')[0]
     h60=json.loads((HERE/'target_builds/h60/summary.json').read_text())
@@ -68,6 +72,7 @@ def build():
         'H50_replay_summary':HERE/'h50/pc_replay_summary.csv',
         'H60_target_build_summary':HERE/'target_builds/h60/summary.json',
         'all8_target_build_summary':HERE/'target_builds/full8/summary.json',
+        'received_device_summary':HERE/'device_measurements/summary.json',
     }
     inference,scanner,trainer=[paths[n].read_text() for n in ['inference','scanner','trainer']]
     start=inference.index('    float value=m.b1[r];')
@@ -112,6 +117,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
         if line.strip():assert tokens(line+';') in tokens(inference)
     changes=100*(float(stats[60,'CSR']['mean_mse'])/float(stats[60,'DENSE']['mean_mse'])-1)
     substitutions={
+        'H40_TIME_REDUCTION':f"{pair40['time_reduction_percent']:.2f}",
         'H40_RAM':f"{target_conditions[40,'DENSE']['static_ram_bytes']:,}",
         'CSR_RAM_LIST':'・'.join(f"{target_conditions[h,'CSR']['static_ram_bytes']:,}" for h in [40,60,80,100]),
         'H60_RAM':f"{h60_conditions['CSR']['static_ram_bytes']:,}",
@@ -133,7 +139,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'PASS_COUNT_TABLE':'\n'.join(f"| {h} | {stats[h,'DENSE']['reads_with_mse_le300']}/10 | {stats[h,'CSR']['reads_with_mse_le300']}/10 |" for h in selections),
         'VALIDATION_TABLE':'\n'.join(f"| {h} | {mse_text(s['dense_validation_mse'])} | {mse_text(s['selected']['validation_mse'])} |" for h,s in selections.items()),
         'CAPACITY_TABLE':'\n'.join(f"| {h} | {capacities[h,'DENSE']:,} | {capacities[h,'CSR']:,} |" for h in selections),
-        'TIME_TABLE':'\n'.join(f"| {h} | {float(d['dense_mean_us']):.3f} | {float(d['csr_mean_us']):.3f} | {-float(d['csr_time_change_percent']):.2f}% |" for h,d in reference_times.items()),
+        'TIME_TABLE':'\n'.join(f"| {p['H']} | {p['dense_mean_us']:.3f} | {p['csr_mean_us']:.3f} | {p['time_reduction_percent']:.2f}% |" for p in physical_pairs),
     }
     body=(HERE/'report_sources/oral_guide.md').read_text()
     for key,value in substitutions.items():body=body.replace('@@'+key+'@@',value)
@@ -180,12 +186,15 @@ mse+=static_cast<double>(error)*error/27.0;'''
         assert [entry[2] for entry in pdf.get_toc()]==list(range(2,len(topics)+2))
         assert all(len(page.get_text())>100 for page in pdf)
     verification={
-        'date_japan':'2026-12-04','role':'ORAL_EXPLANATION_OF_CURRENT_REPORT',
+        'date_japan':record['date_japan'],'role':'ORAL_EXPLANATION_OF_CURRENT_REPORT',
         'pages':pages,'topics':len(topics),'format':'A5,14pt body,10pt code,one topic per page',
         'source_report_pdf_sha256':sha(REPORT/'report.pdf'),
         'source_report_md_sha256':sha(REPORT/'report.md'),
         'equations_covered':list(range(1,18)),
-        'all8_mean_MSEs_from_verified_PC_replay':True,'Arduino_physical_execution_and_time_remain_pending':True,
+        'all8_mean_MSEs_from_verified_PC_replay':True,
+        'Arduino_device_execution_and_timing_received_conditions':physical['completed_conditions'],
+        'Arduino_device_timing_pairs':physical_pairs,
+        'other_H_device_timing_and_peak_stack_remain_unmeasured':True,
         'H60_target_builds_verified':h60_conditions,
         'all8_target_builds_verified':True,
         'instructor_reference_is_separate_from_own_measurements':correction['corrected_reference'],
@@ -205,7 +214,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
 
 最新の[実験レポート](../report/report.pdf)の内容を，38項目・39ページで説明するA5の資料です．式17個・使用コード・容量計算・精度に加え，どのプログラムで何を入力・出力し，どうログを保存したかを説明しています．
 
-**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．実際のビルド結果は25・29・30も参照してください．ボード上の動作・速度は未確認です．
+**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．H40の2方式は実機動作と速度も確認し，27に時間短縮を反映しました．他のHの実機計時と最大スタック量は未測定です．
 
 原稿は[oral_guide.md](oral_guide.md)，照合記録は[oral_verification.json](oral_verification.json)です．元のレポート・学習済みモデル・測定データは変更していません．保存後は図も含めてオフラインで読めます．
 

@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from report_figures import create_method_figures
+from device_results import load_device_results
 
 HERE=Path(__file__).resolve().parents[1]
 ROOT=HERE.parent
@@ -139,13 +140,18 @@ def build():
     assert len(builds)==8
     assert builds[60,'DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
     assert builds[60,'CSR']['status']=='PASS'
+    physical,physical_runs,physical_pairs=load_device_results(HERE)
+    report_date=physical['latest_date_received_japan']
+    year,month,day=map(int,report_date.split('-'))
+    measured_conditions=physical['completed_conditions']
+    pair40=next(p for p in physical_pairs if p['H']==40)
     for name in ['comparison_flow.png','theory_network.png','theory_learning.png','theory_pruning_csr.png','circuit.png']:
         shutil.copyfile(OLD/'figures'/name,OUT/'figures'/name)
     plots(rows,device)
-    method_figures=create_method_figures(OLD/'data/training135.csv',OUT/'figures',ROOT)
+    method_figures=create_method_figures(OLD/'data/training135.csv',OUT/'figures',ROOT,physical)
     source=(OLD/'report.md').read_text()
     metadata=source.split('# はじめに',1)[0]
-    metadata=metadata.replace('2026年11月27日','2026年12月4日')
+    metadata=metadata.replace('2026年11月27日',f'{year}年{month}月{day}日')
     theory='# 仕組みと計算方法'+source.split('# 仕組みと計算方法',1)[1].split('# 実験方法',1)[0]
     theory=re.sub(r'図([234])',lambda match:'図'+str(int(match[1])-1),theory)
     theory=theory.replace('この計算は数値配列のみを対象とし，構造体・アラインメント・Arduinoコア等を含むFlash全体は，Arduinoの統合開発環境（Integrated Development Environment：IDE）の表示で別に評価した．',
@@ -171,6 +177,19 @@ def build():
     csr=annotate(function(implementation,'void sparseLayer('))
     timer=annotate(function(implementation,'RAM_NOINLINE uint32_t timeGroup('))
     appendix+='\n## コメント付きコード\n\n### CSR層の推論\n\n```cpp\n'+csr+'\n```\n\n### 100推論の時間計測\n\n```cpp\n'+timer+'\n```\n'
+    appendix+='''
+## 以前の構成で取得した推論時間
+
+以下は読取専用配列と8条件を含む以前のプログラムで，保存9入力，10推論の準備後に100推論×5組を測定した参考値である．現在のRAM配列・単独条件の表5とは構成が異なるため，現在の速度短縮率へ混ぜない．
+
+\\Needspace{11\\baselineskip}
+
+表6　読取専用配列を用いた実機推論時間の参考値（µs/推論）
+
+| H | Dense 平均±SD | CSR 平均±SD | 時間短縮率 |
+| --- | ---: | ---: | ---: |
+@@OLD_TIMING@@
+'''
     report+=bibliography+appendix
     paired=[]
     for h in device:
@@ -195,6 +214,9 @@ def build():
             else:ram,status='未取得','未取得'
             statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | {ram} | {status} |")
     replacements={
+        'DEVICE_TIMING':'\n'.join(f"| {p['H']} | {p['dense_mean_us']:.3f} ± {physical_runs[p['H'],'DENSE']['sample_sd_of_group_means_us']:.4f} | {p['csr_mean_us']:.3f} ± {physical_runs[p['H'],'CSR']['sample_sd_of_group_means_us']:.4f} | {p['time_reduction_percent']:.2f}% |" for p in physical_pairs),
+        'H40_DENSE_US':f"{pair40['dense_mean_us']:.3f}",'H40_CSR_US':f"{pair40['csr_mean_us']:.3f}",
+        'H40_TIME_REDUCTION':f"{pair40['time_reduction_percent']:.2f}",
         'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteで，全6配列が書込可能なSRAM内に配置されることをELFから確認した．保存10回分をPCで再計算した平均MSEは{mse(h50_stats['mean_mse'])}である．実機実行・新規読取・速度は未確認であり，上の8条件へ混ぜない．コンパイラはxPack GCC 7.3.1で，元の実機記録のGCC 7.2.1とは異なる．元ログ・ELF・配置確認はh50/build_evidenceに保存した．",
         'INSTRUCTOR_REFERENCE':"教授から指定された60次元の条件を実際にコンパイルして確認した．DenseはRAM上のヒープとスタックの領域重複によってリンクで失敗し，枝刈り＋CSRは成功した．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
@@ -218,9 +240,12 @@ def build():
         if result.returncode:raise RuntimeError(result.stderr)
         (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
     finish_docx(OUT/'report.docx',equation_count)
-    record={'date_japan':'2026-12-04','role':'RAM_FOCUSED_REPORT_WITH_PC_REPLAY_AND_PENDING_DEVICE_RESULTS',
+    record={'date_japan':report_date,'role':'RAM_REPORT_WITH_PC_REPLAY_TARGET_BUILDS_AND_VERIFIED_H40_DEVICE_TIMING',
         'RAM_target_compile_results_available':True,'RAM_target_static_bytes_available':True,
-        'RAM_device_execution_measured':False,'verified_H60_target_builds':h60,
+        'RAM_device_execution_measured':True,'verified_H60_target_builds':h60,
+        'RAM_device_execution_measured_conditions':measured_conditions,
+        'RAM_device_timing_pairs':physical_pairs,'device_log_summary':physical,
+        'all8_device_execution_measured':False,
         'verified_all8_target_builds':all_builds,'all8_target_builds_checked':True,
         'primary_comparison_hidden_sizes':[40,60,80,100],
         'additional_H50_target_build':h50,
@@ -229,7 +254,7 @@ def build():
         'experiment_workflow_and_training_data_figures':method_figures,
         'discussion_located_with_results':True,
         'program_and_recording_workflow_explained':True,
-        'compiler_static_RAM_totals_available':True,'runtime_RAM_peak_measured':False,'RAM_device_timing_measured':False,
+        'compiler_static_RAM_totals_available':True,'runtime_RAM_peak_measured':False,'RAM_device_timing_measured':True,
         'h100_dense_capacity_result':'ACTUAL_LINK_ERROR_RAM_CAPACITY;MODEL_ARRAY_ONLY_ALSO_EXCEEDS_32768_BYTES',
         'old_device_times':'REFERENCE_ONLY_NOT_RELABELED_AS_RAM_TIMES',
         'all80_MSE_from_RAM_code_PC_replay_match_old_received_PPM':True,
@@ -246,16 +271,16 @@ def build():
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
-モデル配列の容量手計算，保存済み実測入力90組のPC再評価に加え，全8条件のボード向けビルド結果を反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．ボード上の動作・速度は未確認です．
+モデル配列の容量手計算，保存済み実測入力90組のPC再評価に加え，全8条件のボード向けビルド結果を反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．H40の2方式は，[実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度も確認しました．表5は今回の実測値，表6は以前の構成の参考値です．
 
 教授から指定された60次元を実際に試し，DenseのRAM領域重複エラーをクリーンビルドでも再現しました．[元ログと結果](../target_builds/h60/README.md)を保持しています．CSRはコンパイル成功です．結果は今回のクラウド上の環境に対する確認であり，全ての環境で同じ搭載限界になるとは断定しません．
 
 読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
-8条件のコンパイル確認は完了しました．ボードへ書き込んだ後の実行結果と速度は，取得後に反映します．
+8条件のコンパイル確認に加え，H40のDense・CSRの実機動作と計時を反映しました．他のHの実機動作・速度と，最大スタック量は未確認です．
 追加の50次元Denseは別途コンパイルを確認し，本文に追記しています．実機実行は未確認です．[確認記録](../h50/README.md)
 ''')
-    print('Built RAM-focused PDF/Word with17 equations,verified80 PC-replay MSEs,and explicit pending device measurements.')
+    print('Built report PDF/Word with17 equations,verified80 PC-replay MSEs,and verified H40 Dense/CSR physical timing.')
 
 
 if __name__=='__main__':build()

@@ -1,11 +1,11 @@
 {
-  "date_japan": "2026-12-04",
+  "date_japan": "2026-12-08",
   "role": "ORAL_EXPLANATION_OF_CURRENT_REPORT",
   "pages": 39,
   "topics": 38,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "1a055dea753fd1dbbfa99f9c93ca1c3d2b0a227e1a61b186d247f760ec39eca8",
-  "source_report_md_sha256": "4b6eb8bbb40bc1060416f86b8e5156add9f4f56017a4d8b4f880aa61600d65f1",
+  "source_report_pdf_sha256": "05161f02d094165701dcee9f95cda39cd81f791f44ac13b6075602e30da83e92",
+  "source_report_md_sha256": "80989c386e79eadf2f13eea66484dc2a4ee4842b7ddcf731e13fba3a881a1dc8",
   "equations_covered": [
     1,
     2,
@@ -26,7 +26,27 @@
     17
   ],
   "all8_mean_MSEs_from_verified_PC_replay": true,
-  "Arduino_physical_execution_and_time_remain_pending": true,
+  "Arduino_device_execution_and_timing_received_conditions": [
+    {
+      "H": 40,
+      "format": "CSR",
+      "record_directory": "2026-12-08/h40_csr/run_01"
+    },
+    {
+      "H": 40,
+      "format": "DENSE",
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    }
+  ],
+  "Arduino_device_timing_pairs": [
+    {
+      "H": 40,
+      "dense_mean_us": 347.996,
+      "csr_mean_us": 231.754,
+      "time_reduction_percent": 33.40325750870699
+    }
+  ],
+  "other_H_device_timing_and_peak_stack_remain_unmeasured": true,
   "H60_target_builds_verified": {
     "DENSE": {
       "H": 60,
@@ -73,12 +93,12 @@
   "additional_H50_target_compile": "PASS",
   "additional_H50_physical_execution": "NOT_RUN",
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "1a055dea753fd1dbbfa99f9c93ca1c3d2b0a227e1a61b186d247f760ec39eca8",
-    "ram_experiment_v11/report/report.md": "4b6eb8bbb40bc1060416f86b8e5156add9f4f56017a4d8b4f880aa61600d65f1",
-    "ram_experiment_v11/report/report.docx": "9c9f1d4a3e6874a169b08f3645f72b0f6bb71f959e2b82a80d71bdda7faa567f",
-    "ram_experiment_v11/report/report.tex": "c75f360ae19a325f0341398685426344d8e57fdb9308e6bd5337c0324e6b6fc2",
+    "ram_experiment_v11/report/report.pdf": "05161f02d094165701dcee9f95cda39cd81f791f44ac13b6075602e30da83e92",
+    "ram_experiment_v11/report/report.md": "80989c386e79eadf2f13eea66484dc2a4ee4842b7ddcf731e13fba3a881a1dc8",
+    "ram_experiment_v11/report/report.docx": "7f790cc86d337e9c1703d58d2d86eb298ad2c930a08feea90612008c181b1e4c",
+    "ram_experiment_v11/report/report.tex": "4a123a2d0526ade3613e7667373ab2d34b33e1be1370cec295001a3e31646a28",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
-    "ram_experiment_v11/report/verification.json": "f880c5cea538601d6fd00ac1ca7eec1437d68f9b83645d6d8bfd2111ff011d8c",
+    "ram_experiment_v11/report/verification.json": "d0d9126396b1a63263bf3dfd3ce89750e0e3e2a96a3a3b2910854b7b0e6437be",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
@@ -154,7 +174,21 @@
     "ram_experiment_v11/h50/model/summary.json": "b5ad5b738c28b8da6633b8b01ba5f2c349ff9a6a4603e99fe2ee755a5cecd004",
     "ram_experiment_v11/h50/model/checkpoint.pt": "aee936e81bd9af61f894b5a1a38a4b29e320de3061806f57d62b29f49867f713",
     "ram_experiment_v11/h50/model/model_arrays.npz": "a1d7092b3e179ab6df16a4c06c6f37d44d9876fda18cf401160129bdf37c65e2",
-    "ram_experiment_v11/h50/model/training_predictions.csv": "d405962557792b6f4b3b499d9111e5a6f36b74d0680ec75a9f287ef44eb26f7e"
+    "ram_experiment_v11/h50/model/training_predictions.csv": "d405962557792b6f4b3b499d9111e5a6f36b74d0680ec75a9f287ef44eb26f7e",
+    "ram_experiment_v11/device_measurements/summary.json": "a0b07f2091a7e1398898fc5341f2b8ebd1422ee856d2027fb54f97e368c2cac2",
+    "ram_experiment_v11/device_measurements/paired_timing.csv": "6641df05a6e4cf9fa6856975062b0509339d2887b26feef0a6571b176de5c157",
+    "ram_experiment_v11/device_measurements/timing_runs.csv": "47096eedff3ed5b729dd45b355c206ec8a2e0604303606f9fe99e8aa88ef2d60",
+    "ram_experiment_v11/device_measurements/README.md": "49acebd08f57483ef47309d66f343867b2fe18217d13d0e86f2bfdd4a5f0e3e7",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_dense/run_01/submitted_log.txt": "0cf44804a286c8b3dadf8fc5543fdb71023dcf73b8c9c4a08f9ecef600dce613",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_dense/run_01/normalized_log.txt": "b058ee8f0b0fecb184005bc96532fda51c446439276e2cd84b2b2166655e7647",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_dense/run_01/verification.json": "50c0fca3cab2e22bfcb7f39e4d6308b247753fa4574e3fc46044b63a00b029e5",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_dense/run_01/replayed_rgb9.ppm": "09ced6f33d507d0f31af5f32245d8f650eb60675cd1ee7b585a622e19d28adea",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_dense/run_01/timing_groups.csv": "9b4f272cab86224a4ac666e9465977f5c7cec86325eb4cab62b0cb0197201b9e",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_csr/run_01/submitted_log.txt": "a71a0779a5523ad38d3064df0832f235e8951c0a1b9ff8cf0cf82c62f07a0f36",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_csr/run_01/normalized_log.txt": "e2bcafcec66ce85661d9a75366aadbc484a11ccb18a7f0b2ef1bd1ced7b6ed1c",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_csr/run_01/verification.json": "d5d35472630266e2610f89420779dceb86293d70c45fda9ed261ddd9af93a463",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_csr/run_01/replayed_rgb9.ppm": "d4620df23e97c0f672a9d08254e6483a5dcfc3e3d733a14d4eba82cf8226517d",
+    "ram_experiment_v11/device_measurements/2026-12-08/h40_csr/run_01/timing_groups.csv": "f0c3bab596228758f44802d1a75833c0703aec0dc8bb3fa7f91bf89d84517770"
   },
   "new_sensor_capture": false,
   "retraining": false,
@@ -174,6 +208,7 @@
     "ram_experiment_v11/h50/target_build_summary.json": "4b9b685788a56ff95f39de4639e29cd1bf4a07c2c674dd053716bba956fbfe4b",
     "ram_experiment_v11/h50/pc_replay_summary.csv": "2ccdd559be9f121ee46f8a99c145724bacd7db17addb5356a9cffa1be699fc4e",
     "ram_experiment_v11/target_builds/h60/summary.json": "b45ad31d76fc086e78f036d68ac61adda7838a3bf874d1f1de27bc40b7c793b8",
-    "ram_experiment_v11/target_builds/full8/summary.json": "0b5ac09324602321e78bc80332ec387afb92d754ded6359d400ed89900637a05"
+    "ram_experiment_v11/target_builds/full8/summary.json": "0b5ac09324602321e78bc80332ec387afb92d754ded6359d400ed89900637a05",
+    "ram_experiment_v11/device_measurements/summary.json": "a0b07f2091a7e1398898fc5341f2b8ebd1422ee856d2027fb54f97e368c2cac2"
   }
 }
