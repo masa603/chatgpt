@@ -211,6 +211,11 @@
       "H": 60,
       "format": "CSR",
       "record_directory": "2026-12-09/h60_csr/run_01"
+    },
+    {
+      "H": 80,
+      "format": "CSR",
+      "record_directory": "2026-12-09/h80_csr/run_01"
     }
   ]
 }

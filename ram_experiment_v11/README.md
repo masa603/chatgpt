@@ -1,10 +1,12 @@
 # 色補正モデルの比較実験
 
+**2026年12月9日：80次元CSRの実機ログを検算しました．平均723.116 µs/推論，5組の平均時間の標本SDは0.0134 µsです．[元ログ・CSV・検算](device_measurements/2026-12-09/h80_csr/run_01/verification.json)** RAM配置・参照RGB・チェックサムがPASSでした．80次元Denseの同構成の計時値がないため，速度短縮率は算出していません．
+
 **2026年12月9日：60次元CSRの実機ログを検算しました．平均508.018 µs/推論，5組の平均時間の標本SDは0.0110 µsです．[元ログ・CSV・検算](device_measurements/2026-12-09/h60_csr/run_01/verification.json)** RAM配置・参照RGB・チェックサムがPASSでした．60次元Denseの同構成の計時値がないため，速度短縮率は算出していません．
 
 **現在の追加作業は速度測定だけです．[速度測定の手順](local_checks/SPEED_ONLY.md)** 色の読取は40・60・80・100次元のDense・CSRの全8条件で実機取得済みです．9色×10回のRGBとMSEを保持し，PCの再計算は照合として記録しています．
 
-**2026年12月9日：残っている実機確認用の設定済みコードと記録手順をまとめました．[手順](local_checks/README.md) ／ [実行待ち3条件](local_checks/remaining_runs.zip) ／ [手元のビルド確認を含む9条件](local_checks/all_local_checks.zip)** ZIPは設定済みコードの配布物であり，計測値は受領した元ログへ別に保存しています．
+**2026年12月9日：残っている実機確認用の設定済みコードと記録手順をまとめました．[手順](local_checks/README.md) ／ [実行待ち2条件](local_checks/remaining_runs.zip) ／ [手元のビルド確認を含む9条件](local_checks/all_local_checks.zip)** ZIPは設定済みコードの配布物であり，計測値は受領した元ログへ別に保存しています．
 
 **2026年12月8日：40次元Dense・CSRの実機ログを検算しました．両方式でRAM配置と各方式の保存参照RGBとの一致がPASSとなり，平均347.996→231.754 µs/推論で33.40%短縮しました．[元ログ・CSV・検算](device_measurements/README.md)** 両方式ともGCC 7.2.1，48 MHzで，100推論×5組を計時しました．最新版の表5に実測値を反映し，旧構成の参考値は付録の表6へ移しています．
 
