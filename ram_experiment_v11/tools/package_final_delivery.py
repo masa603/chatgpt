@@ -77,7 +77,7 @@ def build():
         'ram_experiment_v11/local_checks/', 'ram_experiment_v11/local_timing/',
         'ram_experiment_v11/downloads/', 'ram_experiment_v11/h50/downloads/'))}
     omitted.update(name for name in names if name.startswith('archive/')
-                   and Path(name).suffix not in SOURCE_SUFFIXES
+                   and Path(name).suffix not in {'.py','.lua','.md'}
                    and name != 'archive/moved_paths.json')
     omitted.update(name for name in names if name.startswith('ram_experiment_v11/')
                    and (Path(name).suffix in {'.elf','.bin','.hex'}
