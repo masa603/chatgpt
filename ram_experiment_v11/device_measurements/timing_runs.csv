@@ -1,3 +1,4 @@
 date_received_japan,H,format,mean_us_per_inference,sample_sd_of_group_means_us,groups,calls_per_group,model_array_bytes,saved_input9_mse,compiler,f_cpu_hz,record_directory
 2026-12-08,40,CSR,231.754,0.00547722557504668,5,100,2854,297.22222222222223,7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204],48000000,2026-12-08/h40_csr/run_01
 2026-12-08,40,DENSE,347.996,0.00547722557504668,5,100,7692,122.44444444444444,7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204],48000000,2026-12-08/h40_dense/run_01
+2026-12-09,60,CSR,508.018,0.01095445115009336,5,100,6449,273.18518518518516,7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204],48000000,2026-12-09/h60_csr/run_01

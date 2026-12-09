@@ -7,6 +7,43 @@ from pathlib import Path
 import statistics
 
 
+def timing_condition_text(runs):
+    labels=[]
+    for hidden in sorted({h for h, _ in runs}):
+        formats=[name for fmt,name in [('DENSE','Dense'),('CSR','CSR')] if (hidden,fmt) in runs]
+        labels.append(f"H{hidden} "+'・'.join(formats))
+    return '，'.join(labels)
+
+
+def timing_table_rows(runs, pairs, include_sd=True):
+    paired={p['H']:p for p in pairs}
+    lines=[]
+    for hidden in sorted({h for h, _ in runs}):
+        cells=[]
+        for fmt in ['DENSE','CSR']:
+            run=runs.get((hidden,fmt))
+            if run is None:
+                cells.append('—')
+                continue
+            cell=f"{run['mean_us_per_inference']:.3f}"
+            if include_sd:cell+=f" ± {run['sample_sd_of_group_means_us']:.4f}"
+            cells.append(cell)
+        reduction=f"{paired[hidden]['time_reduction_percent']:.2f}%" if hidden in paired else '—'
+        lines.append(f"| {hidden} | {cells[0]} | {cells[1]} | {reduction} |")
+    return '\n'.join(lines)
+
+
+def unpaired_timing_note(runs, pairs):
+    paired={p['H'] for p in pairs}
+    notes=[]
+    for (hidden,fmt),run in sorted(runs.items()):
+        if hidden in paired:continue
+        label='Dense' if fmt=='DENSE' else 'CSR'
+        notes.append(f"H{hidden} {label}は平均{run['mean_us_per_inference']:.3f} µs，標本SD{run['sample_sd_of_group_means_us']:.4f} µs")
+    if not notes:return ''
+    return '単独計測では，'+'，'.join(notes)+'となった．同じHの両方式がそろっていないため，短縮率は算出していない．'
+
+
 def load_device_results(root):
     root = Path(root)
     folder = root / 'device_measurements'

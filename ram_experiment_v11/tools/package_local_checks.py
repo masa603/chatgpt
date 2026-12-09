@@ -79,8 +79,8 @@ def build():
                      'sketch_sha256': sha(source),
                      'files': {n: sha(d) for n, d in files.items()}})
 
-    assert {(r['H'], r['format']) for r in rows if r['pending_execution']} == {
-        (60, 'CSR'), (80, 'CSR'), (100, 'CSR'), (50, 'DENSE')}
+    expected_pending={(60, 'CSR'), (80, 'CSR'), (100, 'CSR'), (50, 'DENSE')}-measured
+    assert {(r['H'], r['format']) for r in rows if r['pending_execution']} == expected_pending
     metadata = {'prepared_date_japan': '2026-12-09',
                 'role': 'LOCAL_CHECK_PREPARATION_ONLY;NO_NEW_RESULTS',
                 'physical_status_source': '../device_measurements/summary.json',
@@ -106,7 +106,7 @@ def build():
         common['SPEED_ONLY.md'] = speed_guide.read_bytes()
     archive(OUT / 'remaining_runs.zip', {**remaining_files, **common})
     archive(OUT / 'all_local_checks.zip', {**all_files, **common})
-    print('Prepared 9 preset sketches, 4 pending execution conditions, and compile-check instructions; no new measurements.')
+    print(f'Prepared 9 preset sketches, {len(expected_pending)} pending execution conditions, and compile-check instructions; no new measurements.')
 
 
 if __name__ == '__main__':

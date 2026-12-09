@@ -8,7 +8,7 @@ import subprocess
 import sys
 import textwrap
 
-from device_results import load_device_results
+from device_results import load_device_results,timing_condition_text,timing_table_rows,unpaired_timing_note
 
 import fitz
 
@@ -141,7 +141,9 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'PASS_COUNT_TABLE':'\n'.join(f"| {h} | {stats[h,'DENSE']['reads_with_mse_le300']}/10 | {stats[h,'CSR']['reads_with_mse_le300']}/10 |" for h in selections),
         'VALIDATION_TABLE':'\n'.join(f"| {h} | {mse_text(s['dense_validation_mse'])} | {mse_text(s['selected']['validation_mse'])} |" for h,s in selections.items()),
         'CAPACITY_TABLE':'\n'.join(f"| {h} | {capacities[h,'DENSE']:,} | {capacities[h,'CSR']:,} |" for h in selections),
-        'TIME_TABLE':'\n'.join(f"| {p['H']} | {p['dense_mean_us']:.3f} | {p['csr_mean_us']:.3f} | {p['time_reduction_percent']:.2f}% |" for p in physical_pairs),
+        'TIME_TABLE':timing_table_rows(physical_runs,physical_pairs,include_sd=False),
+        'TIME_CONDITIONS':timing_condition_text(physical_runs),
+        'SINGLE_TIMING_NOTES':unpaired_timing_note(physical_runs,physical_pairs),
     }
     body=(HERE/'report_sources/oral_guide.md').read_text()
     for key,value in substitutions.items():body=body.replace('@@'+key+'@@',value)
@@ -200,7 +202,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'next_measurement_task':'REMAINING_SAVED_INPUT_INFERENCE_TIMING_ONLY',
         'Arduino_device_execution_and_timing_received_conditions':physical['completed_conditions'],
         'Arduino_device_timing_pairs':physical_pairs,
-        'other_H_device_timing_and_peak_stack_remain_unmeasured':True,
+        'unmeasured_primary_timing_conditions':[{'H':h,'format':fmt} for h in [40,60,80,100] for fmt in ['DENSE','CSR'] if (h,fmt) not in physical_runs],
+        'peak_stack_remains_unmeasured':True,
         'H60_target_builds_verified':h60_conditions,
         'all8_target_builds_verified':True,
         'instructor_reference_is_separate_from_own_measurements':correction['corrected_reference'],
@@ -220,7 +223,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
 
 最新の[実験レポート](../report/report.pdf)の内容を，38項目・39ページで説明するA5の資料です．式17個・使用コード・容量計算・精度に加え，どのプログラムで何を入力・出力し，どうログを保存したかを説明しています．
 
-**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．H40の2方式は実機動作と速度も確認し，27に時間短縮を反映しました．他のHの実機計時と最大スタック量は未測定です．
+**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．受領済みの実機計時を27へ反映し，同じHの両方式がそろう場合だけ時間短縮率を算出しました．未計時の条件と最大スタック量は未測定として保持しています．
 
 原稿は[oral_guide.md](oral_guide.md)，照合記録は[oral_verification.json](oral_verification.json)です．元のレポート・学習済みモデル・測定データは変更していません．保存後は図も含めてオフラインで読めます．
 

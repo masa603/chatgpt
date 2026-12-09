@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from report_figures import create_method_figures
-from device_results import load_device_results
+from device_results import load_device_results,timing_condition_text,timing_table_rows,unpaired_timing_note
 
 HERE=Path(__file__).resolve().parents[1]
 ROOT=HERE.parent
@@ -231,7 +231,9 @@ def build():
             else:ram,status='未取得','未取得'
             statuses.append(f"| {h} | {fmt} | {int(d[fmt.lower()+'_model_bytes']):,} | {ram} | {status} |")
     replacements={
-        'DEVICE_TIMING':'\n'.join(f"| {p['H']} | {p['dense_mean_us']:.3f} ± {physical_runs[p['H'],'DENSE']['sample_sd_of_group_means_us']:.4f} | {p['csr_mean_us']:.3f} ± {physical_runs[p['H'],'CSR']['sample_sd_of_group_means_us']:.4f} | {p['time_reduction_percent']:.2f}% |" for p in physical_pairs),
+        'DEVICE_TIMING':timing_table_rows(physical_runs,physical_pairs),
+        'TIME_CONDITIONS':timing_condition_text(physical_runs),
+        'SINGLE_TIMING_NOTES':unpaired_timing_note(physical_runs,physical_pairs),
         'H40_DENSE_US':f"{pair40['dense_mean_us']:.3f}",'H40_CSR_US':f"{pair40['csr_mean_us']:.3f}",
         'H40_TIME_REDUCTION':f"{pair40['time_reduction_percent']:.2f}",
         'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteで，全6配列が書込可能なSRAM内に配置されることをELFから確認した．保存10回分をPCで再計算した平均MSEは{mse(h50_stats['mean_mse'])}である．実機実行・新規読取・速度は未確認であり，上の8条件へ混ぜない．コンパイラはxPack GCC 7.3.1で，元の実機記録のGCC 7.2.1とは異なる．元ログ・ELF・配置確認はh50/build_evidenceに保存した．",
@@ -257,7 +259,7 @@ def build():
         if result.returncode:raise RuntimeError(result.stderr)
         (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
     finish_docx(OUT/'report.docx',equation_count)
-    record={'date_japan':report_date,'role':'PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_H40_DEVICE_TIMING',
+    record={'date_japan':report_date,'role':'PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_VERIFIED_DEVICE_TIMING',
         'physical_colour_readings_completed':True,'physical_colour_chart_captures':10,
         'physical_colour_conditions':[{'H':h,'format':fmt} for h in [40,60,80,100] for fmt in ['DENSE','CSR']],
         'physical_colour_program':'teacher_fresh_v10.ino',
@@ -296,7 +298,7 @@ def build():
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
-色の読取は実機で9色×10回行い，全8条件のRGBと80MSEを取得済みです．表1・2と図7はこの実測結果を集計し，PCでの再計算を照合として残しています．モデル配列の容量手計算と全8条件のボード向けビルド結果も反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．H40の2方式は，[実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度も確認しました．表5は今回の実測値，表6は以前の構成の参考値です．
+色の読取は実機で9色×10回行い，全8条件のRGBと80MSEを取得済みです．表1・2と図7はこの実測結果を集計し，PCでの再計算を照合として残しています．モデル配列の容量手計算と全8条件のボード向けビルド結果も反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．[受領した実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度を確認し，同じHの両方式がそろわない時間も表5へ単独で掲載しています．表6は以前の構成の参考値です．
 
 教授から指定された60次元を実際に試し，DenseのRAM領域重複エラーをクリーンビルドでも再現しました．[元ログと結果](../target_builds/h60/README.md)を保持しています．CSRはコンパイル成功です．結果は今回のクラウド上の環境に対する確認であり，全ての環境で同じ搭載限界になるとは断定しません．
 

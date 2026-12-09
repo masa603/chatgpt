@@ -1,6 +1,6 @@
 {
   "date_japan": "2026-12-09",
-  "role": "PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_H40_DEVICE_TIMING",
+  "role": "PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_VERIFIED_DEVICE_TIMING",
   "physical_colour_readings_completed": true,
   "physical_colour_chart_captures": 10,
   "physical_colour_conditions": [
@@ -244,6 +244,11 @@
       "H": 40,
       "format": "DENSE",
       "record_directory": "2026-12-08/h40_dense/run_01"
+    },
+    {
+      "H": 60,
+      "format": "CSR",
+      "record_directory": "2026-12-09/h60_csr/run_01"
     }
   ],
   "RAM_device_timing_pairs": [
@@ -256,8 +261,8 @@
   ],
   "device_log_summary": {
     "scope": "RECEIVED_PHYSICAL_RAM_PROBE_DEVICE_LOGS;NO_NEW_SENSOR_READINGS",
-    "latest_date_received_japan": "2026-12-08",
-    "received_benchmark_runs": 2,
+    "latest_date_received_japan": "2026-12-09",
+    "received_benchmark_runs": 3,
     "completed_conditions": [
       {
         "H": 40,
@@ -268,6 +273,11 @@
         "H": 40,
         "format": "DENSE",
         "record_directory": "2026-12-08/h40_dense/run_01"
+      },
+      {
+        "H": 60,
+        "format": "CSR",
+        "record_directory": "2026-12-09/h60_csr/run_01"
       }
     ],
     "valid_same_environment_pairs": [
@@ -310,6 +320,20 @@
         "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
         "f_cpu_hz": 48000000,
         "record_directory": "2026-12-08/h40_dense/run_01"
+      },
+      {
+        "date_received_japan": "2026-12-09",
+        "H": 60,
+        "format": "CSR",
+        "mean_us_per_inference": 508.018,
+        "sample_sd_of_group_means_us": 0.01095445115009336,
+        "groups": 5,
+        "calls_per_group": 100,
+        "model_array_bytes": 6449,
+        "saved_input9_mse": 273.18518518518516,
+        "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+        "f_cpu_hz": 48000000,
+        "record_directory": "2026-12-09/h60_csr/run_01"
       }
     ]
   },
@@ -934,7 +958,7 @@
     },
     "chart_role": "TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV",
     "new_sensor_capture": false,
-    "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_H40_DEVICE_TIMING",
+    "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_RECEIVED_DEVICE_TIMING",
     "device_timing_conditions": [
       {
         "H": 40,
@@ -945,6 +969,11 @@
         "H": 40,
         "format": "DENSE",
         "record_directory": "2026-12-08/h40_dense/run_01"
+      },
+      {
+        "H": 60,
+        "format": "CSR",
+        "record_directory": "2026-12-09/h60_csr/run_01"
       }
     ]
   },

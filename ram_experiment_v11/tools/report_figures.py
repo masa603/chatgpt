@@ -36,6 +36,7 @@ def _save(fig, output, name):
 
 
 def _flow(output, physical):
+    measured_count=len(physical['completed_conditions'])
     fig, ax = plt.subplots(figsize=(10.8, 7.5))
     fig.subplots_adjust(left=.015, right=.985, bottom=.01, top=.995)
     ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis('off')
@@ -56,13 +57,13 @@ def _flow(output, physical):
     _box(ax, .025, .18, .445, .145, '実機MSEの集計・PC照合',
          '実機で保存した80MSEを集計\nPC再計算で元の出力との一致を確認', '#edf6f0')
     _box(ax, .53, .18, .445, .145, '必要RAM・ビルド・実機計時',
-         '全8条件のビルドとモデル配列容量を確認\nH40の2方式を保存9入力で実機計時', '#edf6f0')
+         f'全8条件のビルドとモデル配列容量を確認\n保存9入力で{measured_count}条件を実機計時', '#edf6f0')
     for x in [.2475, .7525]:
         ax.plot([.5, x], [.367, .367], color='#43566b', linewidth=1.35)
         _arrow(ax, (x, .367), (x, .334))
     ax.plot([.5, .5], [.395, .367], color='#43566b', linewidth=1.35)
     _box(ax, .055, .015, .89, .105, '容量削減・補正精度・推論時間を比較して考察',
-         '精度は全8条件の実機読取値　／　推論時間はH40の2方式を実機計時', '#fff5e9')
+         f'精度は全8条件の実機読取値　／　推論時間は取得済み{measured_count}条件', '#fff5e9')
     for x in [.2475, .7525]:
         ax.plot([x, x], [.171, .146], color='#43566b', linewidth=1.35)
     ax.plot([.2475, .7525], [.146, .146], color='#43566b', linewidth=1.35)
@@ -139,7 +140,7 @@ def create_method_figures(training_csv, output, root, physical):
         'training_rows': len(rows), 'charts': charts,
         'chart_role': 'TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV',
         'new_sensor_capture': False,
-        'workflow': 'TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_H40_DEVICE_TIMING',
+        'workflow': 'TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_RECEIVED_DEVICE_TIMING',
         'device_timing_conditions':physical['completed_conditions'],
     }
     (output / 'method_figures.json').write_text(
