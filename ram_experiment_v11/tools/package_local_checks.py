@@ -101,6 +101,9 @@ def build():
     (OUT / 'checklist.csv').write_bytes(checklist)
     common = {'README.md': (OUT / 'README.md').read_bytes(),
               'checklist.csv': checklist, 'bundle_metadata.json': encoded}
+    speed_guide = OUT / 'SPEED_ONLY.md'
+    if speed_guide.exists():
+        common['SPEED_ONLY.md'] = speed_guide.read_bytes()
     archive(OUT / 'remaining_runs.zip', {**remaining_files, **common})
     archive(OUT / 'all_local_checks.zip', {**all_files, **common})
     print('Prepared 9 preset sketches, 4 pending execution conditions, and compile-check instructions; no new measurements.')

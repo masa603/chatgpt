@@ -35,8 +35,8 @@ def build():
     assert record['RAM_device_execution_measured'] and record['RAM_device_timing_measured']
     physical,physical_runs,physical_pairs=load_device_results(HERE)
     pair40=next(p for p in physical_pairs if p['H']==40)
-    stats={(int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_summary.csv')}
-    reads={(int(r['capture']),int(r['H']),r['format']):r for r in read_rows(HERE/'pc_replay_mse_all80.csv')}
+    stats={(int(r['H']),r['format']):r for r in read_rows(OLD/'data/physical10_mse_summary.csv')}
+    reads={(int(r['capture_counter']),int(r['H']),r['format']):r for r in read_rows(OLD/'data/physical10_mse_all80.csv')}
     assert len(stats)==8 and len(reads)==80
     metadata=json.loads((HERE/'ram_probe_v11/conditions.json').read_text())
     capacities={(c['H'],c['format']):c['model_array_bytes'] for c in metadata['conditions']}
@@ -73,6 +73,8 @@ def build():
         'H60_target_build_summary':HERE/'target_builds/h60/summary.json',
         'all8_target_build_summary':HERE/'target_builds/full8/summary.json',
         'received_device_summary':HERE/'device_measurements/summary.json',
+        'original_physical_colour_MSEs':OLD/'data/physical10_mse_all80.csv',
+        'original_physical_colour_summary':OLD/'data/physical10_mse_summary.csv',
     }
     inference,scanner,trainer=[paths[n].read_text() for n in ['inference','scanner','trainer']]
     start=inference.index('    float value=m.b1[r];')
@@ -130,8 +132,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'H60_MEAN':mse_text(stats[60,'DENSE']['mean_mse']),
         'H60_MEAN_C':mse_text(stats[60,'CSR']['mean_mse']),
         'H60_SD':mse_text(stats[60,'DENSE']['sample_stddev_mse']),
-        'H60_FIRST':mse_text(reads[1,60,'DENSE']['mse_pc_ram_code']),
-        'H60_SECOND':mse_text(reads[2,60,'DENSE']['mse_pc_ram_code']),
+        'H60_FIRST':mse_text(reads[1,60,'DENSE']['mse_from_received_ppm']),
+        'H60_SECOND':mse_text(reads[2,60,'DENSE']['mse_from_received_ppm']),
         'H60_MSE_CHANGE':f'{changes:.2f}',
         'TEACHER_RUNS':str(correction['corrected_reference']['runs_at_H']),
         'TEACHER_FAILS':str(correction['corrected_reference']['compile_fails_at_H']),
@@ -192,6 +194,10 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'source_report_md_sha256':sha(REPORT/'report.md'),
         'equations_covered':list(range(1,18)),
         'all8_mean_MSEs_from_verified_PC_replay':True,
+        'all8_colour_results_from_received_physical_logs':True,
+        'physical_colour_chart_captures':10,
+        'PC_replay_role':'CROSSCHECK_OF_RECEIVED_PHYSICAL_RGB_AND_MSE',
+        'next_measurement_task':'REMAINING_SAVED_INPUT_INFERENCE_TIMING_ONLY',
         'Arduino_device_execution_and_timing_received_conditions':physical['completed_conditions'],
         'Arduino_device_timing_pairs':physical_pairs,
         'other_H_device_timing_and_peak_stack_remain_unmeasured':True,

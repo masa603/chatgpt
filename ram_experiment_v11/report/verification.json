@@ -1,6 +1,79 @@
 {
-  "date_japan": "2026-12-08",
-  "role": "RAM_REPORT_WITH_PC_REPLAY_TARGET_BUILDS_AND_VERIFIED_H40_DEVICE_TIMING",
+  "date_japan": "2026-12-09",
+  "role": "PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_H40_DEVICE_TIMING",
+  "physical_colour_readings_completed": true,
+  "physical_colour_chart_captures": 10,
+  "physical_colour_conditions": [
+    {
+      "H": 40,
+      "format": "DENSE"
+    },
+    {
+      "H": 40,
+      "format": "CSR"
+    },
+    {
+      "H": 60,
+      "format": "DENSE"
+    },
+    {
+      "H": 60,
+      "format": "CSR"
+    },
+    {
+      "H": 80,
+      "format": "DENSE"
+    },
+    {
+      "H": 80,
+      "format": "CSR"
+    },
+    {
+      "H": 100,
+      "format": "DENSE"
+    },
+    {
+      "H": 100,
+      "format": "CSR"
+    }
+  ],
+  "physical_colour_program": "teacher_fresh_v10.ino",
+  "physical_colour_mse_count": 80,
+  "physical_colour_source_hashes": {
+    "experiment_report_v10/raw_logs/physical10/capture_01/submitted_log.txt": "51a56ba7fe6c0caa28b353aa273e99e9988358892972face9497754d914fc7cb",
+    "experiment_report_v10/raw_logs/physical10/capture_01/normalized_log.txt": "7d401203b97bb494d590c24ced91498961ce5c7efb0079ab6ca3e89a5d9c7070",
+    "experiment_report_v10/raw_logs/physical10/capture_01/mse.csv": "a869b7ad72e72d299d667e69c580945ace73d1e6454c4f247d7cc3b85812cc54",
+    "experiment_report_v10/raw_logs/physical10/capture_02/submitted_log.txt": "313233a628351148c5afe206aa85eba4761f849e35a939420ecda36fd53a1bc7",
+    "experiment_report_v10/raw_logs/physical10/capture_02/normalized_log.txt": "02a161744469504b5edcfa94ba04c3d8b53c12cc75fd618961d5bcfb2a9875be",
+    "experiment_report_v10/raw_logs/physical10/capture_02/mse.csv": "b6112d4c09f777b068aaeace1b9c42cb96487efddcc7c75f2624f4b114a748aa",
+    "experiment_report_v10/raw_logs/physical10/capture_03/submitted_log.txt": "baa86ed87b8b6a22d1b0de41bad87ac3e0724cf5b00c6dc8845cdb5967c34b34",
+    "experiment_report_v10/raw_logs/physical10/capture_03/normalized_log.txt": "bcfb2897dc09ba75164678d5cbe088c2b57c59e252189f5668df2ac82ebb8d43",
+    "experiment_report_v10/raw_logs/physical10/capture_03/mse.csv": "8c684944407616f5a47b9fe51bb86248d831e4d3506ba4395258bcf3fd19ee88",
+    "experiment_report_v10/raw_logs/physical10/capture_04/submitted_log.txt": "cfb6194b35a385292a769a5016a53d6daed11aa565fc7fff4603b9af72b6b46e",
+    "experiment_report_v10/raw_logs/physical10/capture_04/normalized_log.txt": "cff184bf03f7ddfe05e47e1372eaa9bb21091cb83e46fa11a61db2076e252fe0",
+    "experiment_report_v10/raw_logs/physical10/capture_04/mse.csv": "206bb6c2b149fa50c051604c03bc92ff1294f2b52d46a35f45605adf0376372c",
+    "experiment_report_v10/raw_logs/physical10/capture_05/submitted_log.txt": "ba23f9a54cb613b4c6707ade06da836d94632ef36025caa98c14d592f7f4c258",
+    "experiment_report_v10/raw_logs/physical10/capture_05/normalized_log.txt": "15850474dbe12f65c3bc8a2fde294a2c5287d68bc92a7146473dd7eec16ed13c",
+    "experiment_report_v10/raw_logs/physical10/capture_05/mse.csv": "1515478abf19b194105d5aba414b778568410b340fb7e3d428e6d4246f64ef3f",
+    "experiment_report_v10/raw_logs/physical10/capture_06/submitted_log.txt": "9890ca76ab620644871a9f762ebdb96f62baa5091fed7d63d9075478b11b95f1",
+    "experiment_report_v10/raw_logs/physical10/capture_06/normalized_log.txt": "f3c077d4f25b0a4f7107a5059652e0f9c4c667e483791a943fc6c7e7c0cd0c58",
+    "experiment_report_v10/raw_logs/physical10/capture_06/mse.csv": "1de5d3eaabeaa603e24551ee1018697b829650aabe325e87dee2308bdc09f916",
+    "experiment_report_v10/raw_logs/physical10/capture_07/submitted_log.txt": "c460f092aba356b42d79217027a5f819ee49c44940b97374f5f9c035027ce2cb",
+    "experiment_report_v10/raw_logs/physical10/capture_07/normalized_log.txt": "86c0832187b992d47b11b9ce43c3d7de6fed0188f263d4252c6a2a0bbcf4b9e1",
+    "experiment_report_v10/raw_logs/physical10/capture_07/mse.csv": "3b89c5b3831a989e281f5e1907a76e17d6b3a1d30cb6fd91ba5a8d5f10d379a1",
+    "experiment_report_v10/raw_logs/physical10/capture_08/submitted_log.txt": "1523e0eeafb570260cac1c7bee1a6e4eecad309b8ab6e377cef88bde98876884",
+    "experiment_report_v10/raw_logs/physical10/capture_08/normalized_log.txt": "3983912f3362e8493ffb6cb3cede367ba5e059abd7ea9d9de518e4eddc4ac173",
+    "experiment_report_v10/raw_logs/physical10/capture_08/mse.csv": "b0180b8fca4dc4a3bfee9880c2a44d835ba2ef0671d2e8966ec19c3cab7d8a6a",
+    "experiment_report_v10/raw_logs/physical10/capture_09/submitted_log.txt": "1bf493c821189af9e8a50ad515d24f7675f4e646518518711f69df0d84e49e6d",
+    "experiment_report_v10/raw_logs/physical10/capture_09/normalized_log.txt": "aae0f8606eee0ca8b31ecab89b804b6a2e5de3913548aa25695207eef7eba902",
+    "experiment_report_v10/raw_logs/physical10/capture_09/mse.csv": "d99193d3cc1d821b76823ced1aa72229bdaeac6f79dd6c0a04a1afc7688c8925",
+    "experiment_report_v10/raw_logs/physical10/capture_10/submitted_log.txt": "3fd65533c0f91e3ecbd024f5c41542867e0bed04d75a574433ba9f9ab8fac190",
+    "experiment_report_v10/raw_logs/physical10/capture_10/normalized_log.txt": "613f46b8a77b0d85f22270cc42402646306a312a53a60d93b4122eeab4afee07",
+    "experiment_report_v10/raw_logs/physical10/capture_10/mse.csv": "8243bee4338dcdb0c2ee405d0f398a46ec28206f20bb0eca3248ad8bbf7eed5e"
+  },
+  "physical_colour_MSE_primary_source": "experiment_report_v10/data/physical10_mse_all80.csv",
+  "PC_replay_role": "CROSSCHECK_OF_RECEIVED_PHYSICAL_RGB_AND_MSE",
+  "next_measurement_task": "REMAINING_SAVED_INPUT_INFERENCE_TIMING_ONLY",
   "RAM_target_compile_results_available": true,
   "RAM_target_static_bytes_available": true,
   "RAM_device_execution_measured": true,
@@ -241,6 +314,7 @@
     ]
   },
   "all8_device_execution_measured": false,
+  "all8_device_execution_scope": "CURRENT_MUTABLE_RAM_PROBE_ONLY;ORIGINAL_PHYSICAL_COLOUR_ALL8_CONFIRMED",
   "verified_all8_target_builds": {
     "date_japan": "2026-12-04",
     "conditions": [

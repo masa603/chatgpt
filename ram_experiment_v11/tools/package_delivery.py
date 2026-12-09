@@ -27,7 +27,13 @@ def build():
     physical_path=ROOT/'device_measurements/summary.json'
     physical=json.loads(physical_path.read_text()) if physical_path.exists() else None
     measured=physical['completed_conditions'] if physical else []
-    record={'date_japan':physical['latest_date_received_japan'] if physical else '2026-12-04',
+    report_path=ROOT/'report/verification.json'
+    report=json.loads(report_path.read_text()) if report_path.exists() else None
+    dates=['2026-12-04']
+    if physical:dates.append(physical['latest_date_received_japan'])
+    if report:dates.append(report['date_japan'])
+    record={'date_japan':max(dates),
+        'device_logs_latest_received_date_japan':physical['latest_date_received_japan'] if physical else None,
         'scope':'All8 target builds and additional H50 verified;received device logs listed separately' if measured else 'All8 target builds and additional H50 verified;physical execution and timing pending',
         'target_build_records_date_japan':'2026-12-04',
         'received_device_timing_conditions':measured,

@@ -153,7 +153,7 @@
 \begin{tabular}{rl}
 学籍番号 & 25G1017 \\
 氏名 & 岩澤大心 \\
-作成日 & 2026年12月8日\end{tabular}
+作成日 & 2026年12月9日\end{tabular}
 }
 \vspace*{25mm}
 \end{titlepage}
@@ -179,7 +179,7 @@ Row：CSR）を用いた．通常配列に0を残すだけでは領域が減ら�
 Squared
 Error：MSE）を用い，Denseに対する増加5\%以下を精度維持の条件とし，MSE300以下も別に判定した．
 
-結果として，モデル配列の必要RAMを60.51〜69.70\%削減でき，ボード向けビルドではCSRによる搭載範囲の拡大を確認した．H40では2方式の実機動作も確認し，枝刈り＋CSRの推論時間はDenseより33.40\%短かった．一方，保存済み実測入力による再評価では，枝刈り後の平均MSEが全次元で増加し，精度維持の条件を満たさなかった．
+結果として，モデル配列の必要RAMを60.51〜69.70\%削減でき，ボード向けビルドではCSRによる搭載範囲の拡大を確認した．色の読取では全8条件のRGBとMSEを実機で取得し，枝刈り後の平均MSEが全次元で増加して精度維持の条件を満たさなかった．H40の2方式では変更可能なRAM配列を用いた実機計時も行い，枝刈り＋CSRの推論時間はDenseより33.40\%短かった．
 
 \section{仕組みと計算方法}\label{ux4ed5ux7d44ux307fux3068ux8a08ux7b97ux65b9ux6cd5}
 
@@ -457,7 +457,7 @@ R_T=100\left(1-\frac{T_{\mathrm{CSR}}}{T_{\mathrm{Dense}}}\right)\quad[\%]
 
 \section{実験方法}\label{ux5b9fux9a13ux65b9ux6cd5}
 
-Hを40・60・80・100とし，Denseと枝刈り＋CSRの計8条件を比較した．精度は，保存した9色×10回の実測入力を，同じ固定モデルをもつ本実装の推論コードでPC上から再評価した．RAM使用量と搭載可否は，1条件ずつ含むスケッチのボード向けビルドで確認した．実験全体の流れを図4に示す．
+Hを40・60・80・100とし，Denseと枝刈り＋CSRの計8条件を比較した．色の読取は実機で9色×10回行い，各入力から全8条件のRGBとMSEを実機で取得した．精度はこの実測結果を集計し，同じ固定モデルをもつ本実装の推論コードでPCから再計算して照合した．RAM使用量と搭載可否は，1条件ずつ含むスケッチのボード向けビルドで確認した．実験全体の流れを図4に示す．
 
 \Needspace{30\baselineskip}
 
@@ -491,7 +491,7 @@ Hを40・60・80・100とし，Denseと枝刈り＋CSRの計8条件を比較し�
 学習 & 過去の実測135行：3×3チャート111行，6×4チャート24行 \\
 閾値選択 & 別の8×8チャートを2回読んだ128入力と，学習内9入力 \\
 精度評価 &
-保存済みの3×3チャート10回分，計90入力を本実装の推論コードでPC再生 \\
+実機で3×3チャートを10回読み，全8条件の計80MSEを取得・集計し，PCで照合 \\
 容量評価 & RAMに置く数値配列の手計算と，単独ビルドの静的RAM使用量 \\
 速度評価 &
 H40の2方式を別々に書き込み，同じ保存済み9入力で100推論×5組を実機計時 \\
@@ -602,7 +602,7 @@ H & 検証Dense MSE & 検証CSR MSE & 変化率 & 学習内9入力CSR MSE \\
 100 & 5237.21 & 4632.38 & -11.55\% & 290.37 \\
 \end{longtable}
 
-\subsection{保存済み実測入力による精度評価}\label{ux4fddux5b58ux6e08ux307fux5b9fux6e2cux5165ux529bux306bux3088ux308bux7cbeux5ea6ux8a55ux4fa1}
+\subsection{実機の色読取と精度評価}\label{ux5b9fux6a5fux306eux8272ux8aadux53d6ux3068ux7cbeux5ea6ux8a55ux4fa1}
 
 \subsubsection{読取プログラムと操作}\label{ux8aadux53d6ux30d7ux30edux30b0ux30e9ux30e0ux3068ux64cdux4f5c}
 
@@ -620,7 +620,7 @@ bpsのシリアルモニタでファームウェア名と全モデルの数値�
 
 元ログは\texttt{raw\_logs/physical10/capture\_01/submitted\_log.txt}等に保持した．\texttt{record\_fresh\_capture.py}による整理では，表示上のバックスラッシュ等を取り除いたログ，正規化入力の\texttt{inputs.csv}，出力RGBの\texttt{rgb9.csv}，条件別の\texttt{mse.csv}を分けて保存した．PPMはP3・3×3・最大値255の形式とし，ヘッダに続く27整数を9色のRGBとして保存する．元ログも残すことで，CSVや画像の値をどの回から取り出したか追跡できる．
 
-この採取済み90入力を，固定モデルの数値をもつ本実装の推論コードへPC上で与え，8条件の計80MSEを再計算した．同じ入力を全条件で共有し，採取時のPPMとも照合した．本稿の精度表はこのPC再評価であり，本実装を使って紙を新しく10回読んだ結果ではない．
+精度表には，採取時に全8条件の実機出力として保存したRGBとMSEを用いた．さらに，この90入力を固定モデルの数値をもつ本実装の推論コードへPC上で与え，80MSEと出力RGBが元ログに一致することを確認した．PCでの処理は実測結果の照合であり，紙の読取回数へ加えていない．色の読取は取得済みの10回で完了し，追加の計測はモデル配列の配置を変更した後の推論時間を対象とする．
 
 PCの\texttt{verify\_host.py}は，各条件626入力でC++の推論とPythonの参照計算を照合し，このうち保存90入力の出力から全80MSEを再計算する．\texttt{verify\_package.py}は，元のPPMの27成分から正解画像とのMSEを求め直し，元ログ・集計CSV・モデルファイルの対応を検査する．
 
@@ -660,16 +660,16 @@ WiFi向けのコンパイル成功を確認した．H50は学習の初期条件�
 
 \section{結果と考察}\label{ux7d50ux679cux3068ux8003ux5bdf}
 
-\subsection{実測入力10回分のPC再評価MSE}\label{ux5b9fux6e2cux5165ux529b10ux56deux5206ux306epcux518dux8a55ux4fa1mse}
+\subsection{実機で取得した9色×10回のMSE}\label{ux5b9fux6a5fux3067ux53d6ux5f97ux3057ux305f9ux827210ux56deux306emse}
 
-本実装の推論コードで再計算した80MSEと2,160
-RGB成分は，採取時に保存した実機出力と一致した．表1は各回9色のMSEを全10回で集計した値である．
+40・60・80・100次元のDenseと枝刈り＋CSRについて，色の読取時に実機で得たRGBとMSEを使用した．表1は各回9色のMSEを全10回で集計した値である．本実装の推論コードによるPCでの照合でも，80MSEと2,160
+RGB成分は元の実機出力に一致した．
 
 \Needspace{15\baselineskip}
 
 \begingroup\centering\setlength{\parindent}{0pt}
 
-表1　保存済み実測入力10回分のPC再評価
+表1　実機の色読取10回分のMSE
 
 \par\endgroup
 
@@ -691,8 +691,7 @@ H & 方式 & 平均MSE & 標本SD & 最小 & 最大 & 300以下の回数 \\
 \end{longtable}
 
 平均MSE300以下はDenseのH60・80・100だった．CSRは全Hで平均300を超え，H100は全回で300を超えた．H100
-Denseの精度値はPCでの再評価であり，32
-KBの実機RAMへ搭載して実行できたことを意味しない．
+DenseのMSEも採取時のプログラムによる実機出力に基づく．この読取時の結果と，モデル配列を変更可能なRAM配列にした後のビルド成否は区別する．
 
 \Needspace{10\baselineskip}
 
@@ -725,7 +724,7 @@ H & 平均差 & 差の標本SD & 平均MSEの相対増加 \\
 
 \begingroup\centering\setlength{\parindent}{0pt}
 
-図7　保存済み実測入力のPC再評価（縦軸は対数目盛　破線は目標300）
+図7　実機の色読取10回分のMSE（縦軸は対数目盛　破線は目標300）
 
 \par\endgroup\vspace*{12pt}
 
@@ -894,7 +893,7 @@ PCでは8条件それぞれ626入力についてFP32出力と整数RGBを検査�
 
 閾値選択に用いた検証入力では，異なる6色が同じ0入力になる問題があった．異なる正解を同一入力から区別できないため，この入力群だけで閾値の適切さを判断することには限界がある．入力が失われる原因を調べ，閾値の引下げ，層別の選択，削った接続を0に固定した再学習を検討する必要がある．設定を固定した後は，学習・閾値選択に使っていない別チャートで評価する．読取のばらつきを切り分けるため，照度・距離・角度と校正値の変動も記録する．
 
-搭載については，全8条件のビルド結果に加え，H40の2方式の実機動作と推論時間を確認した．他のHの実機動作・計時，最大スタック使用量，DenseのH51〜59とCSRのH100より大きい条件は未確認である．中間配列を各Hへ合わせれば宣言上800
+色の読取は全8条件で実施済みである．搭載については全8条件のビルド結果を確認し，変更可能なRAM配列を用いた推論時間はH40の2方式で取得した．他のHの同構成での計時，最大スタック使用量，DenseのH51〜59とCSRのH100より大きい条件は未確認である．中間配列を各Hへ合わせれば宣言上800
 byteから \(8H\)
 byteへ減らせるが，これは未実装であり，今回の結果には含めない．
 
@@ -908,9 +907,9 @@ Denseも成功したが，未確認の次元があるため，最大搭載次元
 H40の2方式はRAM配置と出力一致を実機でも確認した．保存9入力を用いた計時では，平均がDense
 347.996 µsからCSR 231.754 µsへ変わり，33.40\%短縮した．
 
-保存した9色×10回の実測入力をPCで再評価したところ，元の80MSEと出力が一致した．一方，CSRの平均MSEは全次元で300を超え，Denseに対する増加5\%以下も達成しなかった．今回の条件では，容量削減と精度維持の両立には至らなかった．精度評価は学習時と同じチャートの繰り返し読取に対する結果であり，未知色への性能は未確認である．
+色の読取は実機で9色×10回行い，全8条件のRGBとMSEを取得した．PCでの照合でも，元の80MSEと出力が一致した．CSRの平均MSEは全次元で300を超え，Denseに対する増加5\%以下も達成しなかった．今回の条件では，容量削減と精度維持の両立には至らなかった．精度評価は学習時と同じチャートの繰り返し読取に対する結果であり，未知色への性能は未確認である．
 
-今後は，閾値や枝刈り後の再学習を検討し，学習・閾値選択に使っていない別チャートで評価する必要がある．また，他のHの実機動作・推論時間と最大スタック使用量を確認し，容量削減が実際の運用に与える効果をさらに調べる．
+追加の計測では，色の読取は繰り返さず，他のHの推論時間を取得する．今後の改善としては，閾値や枝刈り後の再学習を検討し，別チャートでの評価や最大スタック使用量の確認により，容量削減が実際の運用に与える効果をさらに調べる．
 
 \section{参考文献}\label{ux53c2ux8003ux6587ux732e}
 
@@ -933,12 +932,12 @@ Multiplication on Throughput-Oriented Processors，'' Proceedings of SC
 Documentation，
 \url{https://docs.pytorch.org/docs/stable/generated/torch.nn.SmoothL1Loss.html}．
 
-\section{付録：保存済み実測入力の再評価と使用コード}\label{ux4ed8ux9332ux4fddux5b58ux6e08ux307fux5b9fux6e2cux5165ux529bux306eux518dux8a55ux4fa1ux3068ux4f7fux7528ux30b3ux30fcux30c9}
+\section{付録：実機読取の各回MSEと使用コード}\label{ux4ed8ux9332ux5b9fux6a5fux8aadux53d6ux306eux5404ux56demseux3068ux4f7fux7528ux30b3ux30fcux30c9}
 
 \Needspace{16\baselineskip}
 
-\subsection{保存実測10回分のPC再評価Dense
-MSE}\label{ux4fddux5b58ux5b9fux6e2c10ux56deux5206ux306epcux518dux8a55ux4fa1dense-mse}
+\subsection{実機読取10回分のDense
+MSE}\label{ux5b9fux6a5fux8aadux53d610ux56deux5206ux306edense-mse}
 
 \begin{longtable}[]{@{}lrrrr@{}}
 \toprule\noalign{}
@@ -961,8 +960,8 @@ MSE}\label{ux4fddux5b58ux5b9fux6e2c10ux56deux5206ux306epcux518dux8a55ux4fa1dense
 
 \Needspace{16\baselineskip}
 
-\subsection{保存実測10回分のPC再評価CSR
-MSE}\label{ux4fddux5b58ux5b9fux6e2c10ux56deux5206ux306epcux518dux8a55ux4fa1csr-mse}
+\subsection{実機読取10回分の枝刈り＋CSR
+MSE}\label{ux5b9fux6a5fux8aadux53d610ux56deux5206ux306eux679dux5208ux308acsr-mse}
 
 \begin{longtable}[]{@{}lrrrr@{}}
 \toprule\noalign{}

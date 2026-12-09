@@ -1,4 +1,4 @@
-"""Build a RAM-focused report with verified PC replay and explicit pending device results."""
+"""Build the report from physical colour records, checked replay, and device timing."""
 
 import csv
 from decimal import Decimal,ROUND_DOWN
@@ -80,15 +80,15 @@ def plots(rows,device):
     figure,axes=plt.subplots(2,2,figsize=(11.2,7),sharex=True,sharey=True)
     for ax,h in zip(axes.flat,[40,60,80,100]):
         for fmt,color in [('DENSE','#3569a5'),('CSR','#d58439')]:
-            selected=sorted((r for r in rows if int(r['H'])==h and r['format']==fmt),key=lambda r:int(r['capture']))
-            ax.plot([int(r['capture']) for r in selected],[float(r['mse_pc_ram_code']) for r in selected],
+            selected=sorted((r for r in rows if int(r['H'])==h and r['format']==fmt),key=lambda r:int(r['capture_counter']))
+            ax.plot([int(r['capture_counter']) for r in selected],[float(r['mse_from_received_ppm']) for r in selected],
                 marker='o',ms=4,label='Dense' if fmt=='DENSE' else '枝刈り＋CSR',color=color)
         ax.axhline(300,color='#ac3345',linestyle='--',label='目標300')
         ax.set_title(f'H = {h}');ax.set_yscale('log');ax.set_ylim(.8,4500)
         ax.set_xticks(range(1,11));ax.grid(alpha=.2,which='both')
-        ax.set_xlabel('保存された実測入力の読取回');ax.set_ylabel('PC再評価MSE')
+        ax.set_xlabel('実機での色の読取回');ax.set_ylabel('実機読取時のMSE')
     axes[0,0].legend(fontsize=10)
-    figure.suptitle('保存済み実測入力のPC再評価')
+    figure.suptitle('実機で取得した9色×10回のMSE')
     figure.tight_layout(rect=(0,0,1,.96))
     for extension in ['png','pdf']:figure.savefig(OUT/f'figures/pc_replay_mse.{extension}',dpi=180)
     plt.close(figure)
@@ -110,10 +110,27 @@ def build():
     host=json.loads((HERE/'host_verification.json').read_text())
     assert host['all80_MSE_match_original_received_PPM']
     assert host['files_sha256']['ram_probe_v11.ino']==sha(HERE/'ram_probe_v11/ram_probe_v11.ino')
-    rows=read(HERE/'pc_replay_mse_all80.csv');stats=read(HERE/'pc_replay_mse_summary.csv')
+    rows=read(OLD/'data/physical10_mse_all80.csv');stats=read(OLD/'data/physical10_mse_summary.csv')
     assert len(rows)==80 and len(stats)==8
+    replay={(int(r['capture']),int(r['H']),r['format']):r for r in read(HERE/'pc_replay_mse_all80.csv')}
+    colour_sources={}
+    for capture in range(1,11):
+        directory=OLD/f'raw_logs/physical10/capture_{capture:02d}'
+        log=(directory/'normalized_log.txt').read_text()
+        assert 'FIRMWARE=TEACHER_FRESH_V10' in log and 'INPUT_SOURCE=NEW_PHYSICAL_SENSOR_READINGS' in log
+        captured=read(directory/'mse.csv')
+        assert len(captured)==8
+        for item in captured:
+            key=(capture,int(item['H']),item['format'])
+            assert f"new_learning_chart_read,{item['H']},{item['format']},9,{item['mse_device']}" in log
+            measured=float(item['mse_from_received_ppm'])
+            assert abs(float(item['mse_device'])-measured)<=0.00000051
+            assert abs(float(replay[key]['mse_pc_ram_code'])-measured)<1e-10
+            assert int(replay[key]['max_rgb8_difference'])==0
+        for name in ['submitted_log.txt','normalized_log.txt','mse.csv']:
+            colour_sources[str((directory/name).relative_to(ROOT))]=sha(directory/name)
     device={int(r['H']):r for r in read(OLD/'data/fixed_input_device_timing_capacity.csv')}
-    baseline={(int(r['H']),r['format']):r for r in read(OLD/'data/physical10_mse_summary.csv')}
+    baseline={(int(r['H']),r['format']):r for r in read(HERE/'pc_replay_mse_summary.csv')}
     for row in stats:
         previous=baseline[int(row['H']),row['format']]
         assert abs(float(previous['mean_mse'])-float(row['mean_mse']))<1e-10
@@ -141,7 +158,7 @@ def build():
     assert builds[60,'DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
     assert builds[60,'CSR']['status']=='PASS'
     physical,physical_runs,physical_pairs=load_device_results(HERE)
-    report_date=physical['latest_date_received_japan']
+    report_date='2026-12-09'  # Document revision date; device-log reception dates stay unchanged.
     year,month,day=map(int,report_date.split('-'))
     measured_conditions=physical['completed_conditions']
     pair40=next(p for p in physical_pairs if p['H']==40)
@@ -168,9 +185,9 @@ def build():
         assert not re.search(r'^#{2,} ',selected(name),re.M)
     report=metadata+selected('introduction')+'\n'+theory+selected('methods')+'\n'+selected('results')+'\n'+selected('ending')+'\n'
     bibliography='# 参考文献'+source.split('# 参考文献',1)[1].split('# 付録：',1)[0]
-    appendix='# 付録：保存済み実測入力の再評価と使用コード\n\n'+source.split('# 付録：各回の実測値と再現資料',1)[1].split('## コメント付きコード',1)[0]
-    appendix=appendix.replace('## 全10回のDense MSE','## 保存実測10回分のPC再評価Dense MSE')
-    appendix=appendix.replace('## 全10回の枝刈り＋CSR MSE','## 保存実測10回分のPC再評価CSR MSE')
+    appendix='# 付録：実機読取の各回MSEと使用コード\n\n'+source.split('# 付録：各回の実測値と再現資料',1)[1].split('## コメント付きコード',1)[0]
+    appendix=appendix.replace('## 全10回のDense MSE','## 実機読取10回分のDense MSE')
+    appendix=appendix.replace('## 全10回の枝刈り＋CSR MSE','## 実機読取10回分の枝刈り＋CSR MSE')
     appendix=appendix.replace('使用コード・集計CSV・元ログと再計算手順は同梱READMEに，各ファイルのSHA-256（256-bit Secure Hash Algorithm）は `manifest.json` に示す．',
         '使用コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit Secure Hash Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは採取時の記録として保持した．')
     implementation=(HERE/'ram_probe_v11/ram_probe_v11.ino').read_text()
@@ -195,7 +212,7 @@ def build():
     for h in device:
         differences=[]
         for capture in range(1,11):
-            values={r['format']:float(r['mse_pc_ram_code']) for r in rows if int(r['H'])==h and int(r['capture'])==capture}
+            values={r['format']:float(r['mse_from_received_ppm']) for r in rows if int(r['H'])==h and int(r['capture_counter'])==capture}
             differences.append(values['CSR']-values['DENSE'])
         means={r['format']:float(r['mean_mse']) for r in stats if int(r['H'])==h}
         paired.append(f"| {h} | {mse(np.mean(differences))} | {mse(np.std(differences,ddof=1))} | {100*(means['CSR']/means['DENSE']-1):+.2f}% |")
@@ -240,12 +257,20 @@ def build():
         if result.returncode:raise RuntimeError(result.stderr)
         (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
     finish_docx(OUT/'report.docx',equation_count)
-    record={'date_japan':report_date,'role':'RAM_REPORT_WITH_PC_REPLAY_TARGET_BUILDS_AND_VERIFIED_H40_DEVICE_TIMING',
+    record={'date_japan':report_date,'role':'PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_H40_DEVICE_TIMING',
+        'physical_colour_readings_completed':True,'physical_colour_chart_captures':10,
+        'physical_colour_conditions':[{'H':h,'format':fmt} for h in [40,60,80,100] for fmt in ['DENSE','CSR']],
+        'physical_colour_program':'teacher_fresh_v10.ino',
+        'physical_colour_mse_count':80,'physical_colour_source_hashes':colour_sources,
+        'physical_colour_MSE_primary_source':'experiment_report_v10/data/physical10_mse_all80.csv',
+        'PC_replay_role':'CROSSCHECK_OF_RECEIVED_PHYSICAL_RGB_AND_MSE',
+        'next_measurement_task':'REMAINING_SAVED_INPUT_INFERENCE_TIMING_ONLY',
         'RAM_target_compile_results_available':True,'RAM_target_static_bytes_available':True,
         'RAM_device_execution_measured':True,'verified_H60_target_builds':h60,
         'RAM_device_execution_measured_conditions':measured_conditions,
         'RAM_device_timing_pairs':physical_pairs,'device_log_summary':physical,
         'all8_device_execution_measured':False,
+        'all8_device_execution_scope':'CURRENT_MUTABLE_RAM_PROBE_ONLY;ORIGINAL_PHYSICAL_COLOUR_ALL8_CONFIRMED',
         'verified_all8_target_builds':all_builds,'all8_target_builds_checked':True,
         'primary_comparison_hidden_sizes':[40,60,80,100],
         'additional_H50_target_build':h50,
@@ -271,13 +296,13 @@ def build():
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
-モデル配列の容量手計算，保存済み実測入力90組のPC再評価に加え，全8条件のボード向けビルド結果を反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．H40の2方式は，[実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度も確認しました．表5は今回の実測値，表6は以前の構成の参考値です．
+色の読取は実機で9色×10回行い，全8条件のRGBと80MSEを取得済みです．表1・2と図7はこの実測結果を集計し，PCでの再計算を照合として残しています．モデル配列の容量手計算と全8条件のボード向けビルド結果も反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．H40の2方式は，[実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度も確認しました．表5は今回の実測値，表6は以前の構成の参考値です．
 
 教授から指定された60次元を実際に試し，DenseのRAM領域重複エラーをクリーンビルドでも再現しました．[元ログと結果](../target_builds/h60/README.md)を保持しています．CSRはコンパイル成功です．結果は今回のクラウド上の環境に対する確認であり，全ての環境で同じ搭載限界になるとは断定しません．
 
-読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，新しく計算したMSEは [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
+読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，照合用のPC再計算は [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
-8条件のコンパイル確認に加え，H40のDense・CSRの実機動作と計時を反映しました．他のHの実機動作・速度と，最大スタック量は未確認です．
+色の読取を追加する必要はありません．現在追加する作業は，[残る条件の速度測定](../local_checks/SPEED_ONLY.md)です．最大スタック量や未知色への性能は未測定の範囲として保持し，今回の追加測定の対象にはしません．
 追加の50次元Denseは別途コンパイルを確認し，本文に追記しています．実機実行は未確認です．[確認記録](../h50/README.md)
 ''')
     print('Built report PDF/Word with17 equations,verified80 PC-replay MSEs,and verified H40 Dense/CSR physical timing.')
