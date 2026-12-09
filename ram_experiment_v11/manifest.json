@@ -89,8 +89,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11168,
-      "sha256": "f685dfbc0022a5d900f6096970ea1e35ab220cba41e66fe2c96265355c29d518"
+      "bytes": 11514,
+      "sha256": "cdd5a32077dc858846aa5da985ba58c26f5ce68ea4f8e26a8ee9e5f7eba1ed6f"
     },
     {
       "path": "device_measurements/2026-12-08/h40_csr/run_01/normalized_log.txt",
@@ -531,6 +531,76 @@
       "path": "host_verification.json",
       "bytes": 4482,
       "sha256": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97"
+    },
+    {
+      "path": "local_checks/README.md",
+      "bytes": 4390,
+      "sha256": "39cc0491d6daffbdf70c026bd7a43baf0a20db60675c1241f891591cdc02c30e"
+    },
+    {
+      "path": "local_checks/all_local_checks.zip",
+      "bytes": 1394292,
+      "sha256": "1fa50fadfe1af6e3b092217f13acc6cf44405ff2183a326849a985204f51d96c"
+    },
+    {
+      "path": "local_checks/bundle_metadata.json",
+      "bytes": 6055,
+      "sha256": "3b467c3fdcba0381ac5b2c914e071a16363a675d370e2db3bb508652017b51cc"
+    },
+    {
+      "path": "local_checks/checklist.csv",
+      "bytes": 574,
+      "sha256": "c511a6f7a9e3e82acb2ea59daeb30f56f2e3be5cf1896f84d66384b32ffaa178"
+    },
+    {
+      "path": "local_checks/h100_csr.zip",
+      "bytes": 170931,
+      "sha256": "faa160321d9eff6e071778e7ce6ba172d9c848ecbaa2fdbd7b5c029d6eef0f3d"
+    },
+    {
+      "path": "local_checks/h100_dense.zip",
+      "bytes": 170943,
+      "sha256": "0a3bf563ae554efc2de141ae185b49929b8afc95226c688d2b3785fdb8ad3e23"
+    },
+    {
+      "path": "local_checks/h40_csr.zip",
+      "bytes": 170925,
+      "sha256": "8926473097f9f729248e63a8146a6670f087afb3a758dfe98bd289fe8addc57d"
+    },
+    {
+      "path": "local_checks/h40_dense.zip",
+      "bytes": 170937,
+      "sha256": "5da38a4f032142cc9d620c48fd710cba6cbbe64cd295330333532641fca96d64"
+    },
+    {
+      "path": "local_checks/h50_dense.zip",
+      "bytes": 22970,
+      "sha256": "f7c3aaa7fa6936e4a9bc72189e5bb65ab38e6dbd3e1f60d896976574ef50d930"
+    },
+    {
+      "path": "local_checks/h60_csr.zip",
+      "bytes": 170925,
+      "sha256": "2ddc9397917dc0ccfa90a9770a994ba7db24dd26a837282aa736e255cb552bf9"
+    },
+    {
+      "path": "local_checks/h60_dense.zip",
+      "bytes": 170937,
+      "sha256": "314854744ee61d6a3a11894a6c20697b4e1dfeea44b950ae37a99626f96760d0"
+    },
+    {
+      "path": "local_checks/h80_csr.zip",
+      "bytes": 170925,
+      "sha256": "97734be3cfc5525e8a2dbd7635db445a28e895fa67cc6f6827e3e9576470e023"
+    },
+    {
+      "path": "local_checks/h80_dense.zip",
+      "bytes": 170937,
+      "sha256": "013670bbe8594c20ed6b0129ba7986ff8157d291ab964b78cb3ae96729a0a895"
+    },
+    {
+      "path": "local_checks/remaining_runs.zip",
+      "bytes": 539723,
+      "sha256": "d60b9c16fa0e66504d3b6efbbc3974491dc0855b90afb0de03149ded24b96634"
     },
     {
       "path": "local_timing/README.md",
@@ -1161,6 +1231,11 @@
       "path": "tools/package_delivery.py",
       "bytes": 2955,
       "sha256": "bba60812c19c21ce31d0eb7f686d02fe63deef46dadc8f636558f12b3a430c87"
+    },
+    {
+      "path": "tools/package_local_checks.py",
+      "bytes": 5589,
+      "sha256": "00b6aaa3ea6b4be1dd3d46331edd537a84a63c22a0a9c74442038e1cb5dec0aa"
     },
     {
       "path": "tools/package_timing_ready.py",

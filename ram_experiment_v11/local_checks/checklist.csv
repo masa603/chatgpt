@@ -1,0 +1,10 @@
+H,format,cloud_build_status,physical_timing_log_received,local_IDE_memory_lines_received,pending_execution,archive
+40,DENSE,PASS,True,False,False,h40_dense.zip
+40,CSR,PASS,True,False,False,h40_csr.zip
+60,CSR,PASS,False,False,True,h60_csr.zip
+80,CSR,PASS,False,False,True,h80_csr.zip
+100,CSR,PASS,False,False,True,h100_csr.zip
+50,DENSE,PASS,False,False,True,h50_dense.zip
+60,DENSE,LINK_ERROR_RAM_LAYOUT_OVERLAP,False,False,False,h60_dense.zip
+80,DENSE,LINK_ERROR_RAM_CAPACITY,False,False,False,h80_dense.zip
+100,DENSE,LINK_ERROR_RAM_CAPACITY,False,False,False,h100_dense.zip
