@@ -1359,6 +1359,11 @@
       "sha256": "0660c08127976295e75b30792452633edef5bca3f0416a180cb00f26d8e580a2"
     },
     {
+      "path": "tools/package_final_delivery.py",
+      "bytes": 7816,
+      "sha256": "f0e9b29fb5ba2964565562b19f2965a9583f0561129ae25a168c932e1b6c0c82"
+    },
+    {
       "path": "tools/package_local_checks.py",
       "bytes": 5798,
       "sha256": "4e418bf86cbbe13f3e0fb17d3d4592544780b587442cb911af1a3405837f0b9b"
