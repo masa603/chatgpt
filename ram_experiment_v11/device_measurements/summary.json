@@ -1,7 +1,7 @@
 {
   "scope": "RECEIVED_PHYSICAL_RAM_PROBE_DEVICE_LOGS;NO_NEW_SENSOR_READINGS",
   "latest_date_received_japan": "2026-12-09",
-  "received_benchmark_runs": 4,
+  "received_benchmark_runs": 5,
   "completed_conditions": [
     {
       "H": 40,
@@ -22,6 +22,11 @@
       "H": 80,
       "format": "CSR",
       "record_directory": "2026-12-09/h80_csr/run_01"
+    },
+    {
+      "H": 100,
+      "format": "CSR",
+      "record_directory": "2026-12-09/h100_csr/run_01"
     }
   ],
   "valid_same_environment_pairs": [
@@ -64,6 +69,20 @@
       "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
       "f_cpu_hz": 48000000,
       "record_directory": "2026-12-08/h40_dense/run_01"
+    },
+    {
+      "date_received_japan": "2026-12-09",
+      "H": 100,
+      "format": "CSR",
+      "mean_us_per_inference": 1019.788,
+      "sample_sd_of_group_means_us": 0.008366600265333146,
+      "groups": 5,
+      "calls_per_group": 100,
+      "model_array_bytes": 13094,
+      "saved_input9_mse": 360.55555555555554,
+      "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+      "f_cpu_hz": 48000000,
+      "record_directory": "2026-12-09/h100_csr/run_01"
     },
     {
       "date_received_japan": "2026-12-09",

@@ -1,0 +1,111 @@
+{
+  "role": "RECEIVED_PHYSICAL_DEVICE_LOG_VALIDATED_AGAINST_FROZEN_MODEL",
+  "date_received_japan": "2026-12-09",
+  "measurement_wall_clock_timestamp": null,
+  "H": 100,
+  "format": "CSR",
+  "firmware": "RAM_PROBE_V11",
+  "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+  "f_cpu_hz": 48000000,
+  "model_source_sha256": "6effa561714a6e031303058014972a61c0629997089d789876f1b8296de3bd0c",
+  "threshold": 0.05893201567232609,
+  "model_array_bytes": 13094,
+  "model_arrays": [
+    {
+      "name": "values_1",
+      "start_hex": "0x2000320c",
+      "end_exclusive_hex": "0x200034b8",
+      "bytes": 684
+    },
+    {
+      "name": "columns_1",
+      "start_hex": "0x2000315e",
+      "end_exclusive_hex": "0x20003209",
+      "bytes": 171
+    },
+    {
+      "name": "rows_1",
+      "start_hex": "0x20003094",
+      "end_exclusive_hex": "0x2000315e",
+      "bytes": 202
+    },
+    {
+      "name": "bias_1",
+      "start_hex": "0x20002f04",
+      "end_exclusive_hex": "0x20003094",
+      "bytes": 400
+    },
+    {
+      "name": "values_2",
+      "start_hex": "0x20000ec0",
+      "end_exclusive_hex": "0x20002f04",
+      "bytes": 8260
+    },
+    {
+      "name": "columns_2",
+      "start_hex": "0x200006ae",
+      "end_exclusive_hex": "0x20000ebf",
+      "bytes": 2065
+    },
+    {
+      "name": "rows_2",
+      "start_hex": "0x200005e4",
+      "end_exclusive_hex": "0x200006ae",
+      "bytes": 202
+    },
+    {
+      "name": "bias_2",
+      "start_hex": "0x20000454",
+      "end_exclusive_hex": "0x200005e4",
+      "bytes": 400
+    },
+    {
+      "name": "values_3",
+      "start_hex": "0x2000022c",
+      "end_exclusive_hex": "0x20000454",
+      "bytes": 552
+    },
+    {
+      "name": "columns_3",
+      "start_hex": "0x200001a0",
+      "end_exclusive_hex": "0x2000022a",
+      "bytes": 138
+    },
+    {
+      "name": "rows_3",
+      "start_hex": "0x20000198",
+      "end_exclusive_hex": "0x200001a0",
+      "bytes": 8
+    },
+    {
+      "name": "bias_3",
+      "start_hex": "0x2000018c",
+      "end_exclusive_hex": "0x20000198",
+      "bytes": 12
+    }
+  ],
+  "input_source": "ARCHIVED_REAL9",
+  "input_file_sha256": "7b9d22dd35c151c1d6d5589d4c786fbfad94076025021f35c433bb16a8bd77e1",
+  "new_sensor_capture": false,
+  "RAM_address_check": "PASS",
+  "model_array_bounds_and_nonoverlap": "PASS",
+  "RGB8_match_frozen_model": "PASS",
+  "warmup_and_group_checksums": "PASS",
+  "saved_input9_mse": 360.55555555555554,
+  "timing_scope": "INPUT_SELECTION_PREDICTION_CHECKSUM; SINGLE_CONDITION_FIRMWARE",
+  "warmup_calls": 10,
+  "groups": 5,
+  "calls_per_group": 100,
+  "timed_calls_total": 500,
+  "mean_us_per_inference": 1019.788,
+  "sample_sd_of_group_means_us": 0.008366600265333146,
+  "device_printed_mean_us": 1019.788,
+  "device_printed_sample_sd_us": 0.0084,
+  "runtime_peak_stack_measured": false,
+  "declared_work_arrays_bytes": 800,
+  "device_static_ram_bytes": null,
+  "device_flash_bytes": null,
+  "original_log_sha256": "9666eeec7ae4009f228ea7dfacf23a5869803eb0e64b25cbb5c850d915d2defb",
+  "host_sketch_source_sha256": "a085a1fee05104a3c5b9ae9646837735c20466ba1e022c39fce99d1d36455035",
+  "model_header_sha256": "f3326327c35d30d44c58acdb3d1824491d362cec5098867b51d5739030e50126"
+}
