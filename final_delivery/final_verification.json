@@ -1,0 +1,27 @@
+{
+  "date_japan": "2026-12-09",
+  "source_commit": "c8d87d5f53029008a962d3b565085c0e168ecf11",
+  "report_pages": 20,
+  "oral_guide_pages": 39,
+  "separate_code_and_data_archives": true,
+  "restored_project_files_checked": 1322,
+  "original_capture_records": 10,
+  "original_mse_count": 80,
+  "original_rgb_components": 2160,
+  "original_package_file_hashes_checked": 1000,
+  "host_cases_per_primary_condition": 626,
+  "host_primary_conditions_checked": 8,
+  "device_timing_conditions_checked": 6,
+  "device_speed_reduction_pairs_checked": [
+    40
+  ],
+  "primary_chart_is_same_as_training_chart": true,
+  "additional_H50_colour_scope": "SAVED_INPUT9_DEVICE_REPLAY_AND_SAVED_INPUT90_PC_RECALCULATION;NO_NEW_SENSOR_CAPTURE",
+  "course_document_requirements_crosschecked": true,
+  "numbered_equations": 17,
+  "punctuation_and_captions_checked": true,
+  "user_supplied_circuit_image_unchanged": true,
+  "unknown_colour_generalization_and_peak_stack_remain_unmeasured": true,
+  "no_new_measurement_or_training_performed_by_packaging": true,
+  "status": "PASS"
+}

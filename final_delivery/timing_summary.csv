@@ -1,0 +1,7 @@
+H,format,role,mean_us_per_inference,sample_sd_of_5_group_means_us,groups,calls_per_group,source,source_log_sha256
+40,CSR,PRIMARY,231.754,0.0055,5,100,ram_experiment_v11/device_measurements/2026-12-08/h40_csr/run_01,a71a0779a5523ad38d3064df0832f235e8951c0a1b9ff8cf0cf82c62f07a0f36
+40,DENSE,PRIMARY,347.996,0.0055,5,100,ram_experiment_v11/device_measurements/2026-12-08/h40_dense/run_01,0cf44804a286c8b3dadf8fc5543fdb71023dcf73b8c9c4a08f9ecef600dce613
+50,DENSE,ADDITIONAL_FRESH_INITIALIZATION,516.920,0.0122,5,100,ram_experiment_v11/device_measurements/2026-12-09/h50_dense/run_01,0765fe1588c95b0783c822c66ba35a36a0952fc2c1048eee5b5c1df65c16db8f
+60,CSR,PRIMARY,508.018,0.0110,5,100,ram_experiment_v11/device_measurements/2026-12-09/h60_csr/run_01,11ac3b1054780fa61c677512163100eb41ca8512dcce15fbf91c19637d6ea5a6
+80,CSR,PRIMARY,723.116,0.0134,5,100,ram_experiment_v11/device_measurements/2026-12-09/h80_csr/run_01,766a277dab9631314b624ec84707a6e4349922039d175fa3144511267522e24c
+100,CSR,PRIMARY,1019.788,0.0084,5,100,ram_experiment_v11/device_measurements/2026-12-09/h100_csr/run_01,9666eeec7ae4009f228ea7dfacf23a5869803eb0e64b25cbb5c850d915d2defb
