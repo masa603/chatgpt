@@ -157,7 +157,10 @@ def build():
     assert len(builds)==8
     assert builds[60,'DENSE']['status']=='LINK_ERROR_RAM_LAYOUT_OVERLAP'
     assert builds[60,'CSR']['status']=='PASS'
-    physical,physical_runs,physical_pairs=load_device_results(HERE)
+    physical,all_physical_runs,all_physical_pairs=load_device_results(HERE)
+    physical_runs={k:v for k,v in all_physical_runs.items() if k[0] in [40,60,80,100]}
+    physical_pairs=[p for p in all_physical_pairs if p['H'] in [40,60,80,100]]
+    h50_run=all_physical_runs[50,'DENSE']
     report_date='2026-12-09'  # Document revision date; device-log reception dates stay unchanged.
     year,month,day=map(int,report_date.split('-'))
     measured_conditions=physical['completed_conditions']
@@ -236,7 +239,10 @@ def build():
         'SINGLE_TIMING_NOTES':unpaired_timing_note(physical_runs,physical_pairs),
         'H40_DENSE_US':f"{pair40['dense_mean_us']:.3f}",'H40_CSR_US':f"{pair40['csr_mean_us']:.3f}",
         'H40_TIME_REDUCTION':f"{pair40['time_reduction_percent']:.2f}",
-        'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteで，全6配列が書込可能なSRAM内に配置されることをELFから確認した．保存10回分をPCで再計算した平均MSEは{mse(h50_stats['mean_mse'])}である．実機実行・新規読取・速度は未確認であり，上の8条件へ混ぜない．コンパイラはxPack GCC 7.3.1で，元の実機記録のGCC 7.2.1とは異なる．元ログ・ELF・配置確認はh50/build_evidenceに保存した．",
+        'H50_DEVICE_US':f"{h50_run['mean_us_per_inference']:.3f}",
+        'H50_DEVICE_SD':f"{h50_run['sample_sd_of_group_means_us']:.4f}",
+        'H50_DEVICE_MSE9':mse(h50_run['saved_input9_mse']),
+        'H50_CONFIRMATION':f"追加のH50 Denseは，専用のh50_dense.inoとh50_parameters.hを用い，クラウド上でUNO R4 WiFi向けのコンパイルに成功した．Flashは{h50['flash_bytes']:,} byte，静的RAMは{h50['static_RAM_bytes']:,} byte，モデル配列は{h50['model_array_bytes']:,} byteだった．これらはGCC 7.3.1のビルド結果であり，元ログ・ELF・配置確認はh50/build_evidenceに保持した．\n\n同じH50モデルをGCC 7.2.1，48 MHzの実機へ書き込み，全6配列のRAM配置と保存9入力の参照RGB一致を確認した．平均推論時間は{h50_run['mean_us_per_inference']:.3f} µs，5組の平均時間の標本SDは{h50_run['sample_sd_of_group_means_us']:.4f} µsで，保存9入力の再生MSEは{mse(h50_run['saved_input9_mse'])}だった．実機ログはdevice_measurements/2026-12-09/h50_denseに保存した．新たな紙の読取は行っておらず，保存10回分をPCで再計算した平均MSE{mse(h50_stats['mean_mse'])}とは別の入力群である．H50は学習の初期条件が異なるため，上の8条件とは別の追加確認として扱う．",
         'INSTRUCTOR_REFERENCE':"教授から指定された60次元の条件を実際にコンパイルして確認した．DenseはRAM上のヒープとスタックの領域重複によってリンクで失敗し，枝刈り＋CSRは成功した．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
@@ -266,7 +272,8 @@ def build():
         'physical_colour_mse_count':80,'physical_colour_source_hashes':colour_sources,
         'physical_colour_MSE_primary_source':'experiment_report_v10/data/physical10_mse_all80.csv',
         'PC_replay_role':'CROSSCHECK_OF_RECEIVED_PHYSICAL_RGB_AND_MSE',
-        'next_measurement_task':'REMAINING_SAVED_INPUT_INFERENCE_TIMING_ONLY',
+        'next_measurement_task':None,
+        'prepared_build_successful_conditions_timed':True,
         'RAM_target_compile_results_available':True,'RAM_target_static_bytes_available':True,
         'RAM_device_execution_measured':True,'verified_H60_target_builds':h60,
         'RAM_device_execution_measured_conditions':measured_conditions,
@@ -276,6 +283,8 @@ def build():
         'verified_all8_target_builds':all_builds,'all8_target_builds_checked':True,
         'primary_comparison_hidden_sizes':[40,60,80,100],
         'additional_H50_target_build':h50,
+        'additional_H50_physical_execution':'PASS_RECEIVED_DEVICE_LOG',
+        'additional_H50_device_measurement':h50_run,
         'all17_equations_explained_in_prose':explained,
         'introduction_and_ending_have_no_subsections':True,
         'experiment_workflow_and_training_data_figures':method_figures,
@@ -304,8 +313,8 @@ def build():
 
 読取専用配列を用いた計測の速度値は参考として区別しています．元の10回の入力・重み・閾値・MSEは変更していません．コードと実機取得手順は [実装の案内](../README.md)，照合用のPC再計算は [80条件CSV](../pc_replay_mse_all80.csv) と [集計CSV](../pc_replay_mse_summary.csv)，確認範囲は [verification.json](verification.json) にあります．
 
-色の読取を追加する必要はありません．現在追加する作業は，[残る条件の速度測定](../local_checks/SPEED_ONLY.md)です．最大スタック量や未知色への性能は未測定の範囲として保持し，今回の追加測定の対象にはしません．
-追加の50次元Denseは別途コンパイルを確認し，本文に追記しています．実機実行は未確認です．[確認記録](../h50/README.md)
+主比較のビルド成功5条件と，追加の50次元Denseの計6条件は，実機のRAM配置・出力・速度のログを受領・検算済みです．[測定状況](../local_checks/SPEED_ONLY.md)を更新しました．最大スタック量や未知色への性能は未測定の範囲として保持し，今回の追加測定の対象にはしません．
+追加の50次元Denseは，学習初期値が異なるため主比較の速度表へ混ぜず，4.3節と[確認記録](../h50/README.md)へ実機結果を記載しています．
 ''')
     print('Built report PDF/Word with17 equations,verified80 PC-replay MSEs,and verified H40 Dense/CSR physical timing.')
 

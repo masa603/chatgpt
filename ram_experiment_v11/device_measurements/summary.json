@@ -1,8 +1,40 @@
 {
-  "scope": "RECEIVED_PHYSICAL_RAM_PROBE_DEVICE_LOGS;NO_NEW_SENSOR_READINGS",
+  "scope": "RECEIVED_PHYSICAL_DEVICE_LOGS;PRIMARY_FROZEN_V10_AND_ADDITIONAL_H50;NO_NEW_SENSOR_READINGS",
   "latest_date_received_japan": "2026-12-09",
-  "received_benchmark_runs": 5,
+  "received_benchmark_runs": 6,
   "completed_conditions": [
+    {
+      "H": 40,
+      "format": "CSR",
+      "record_directory": "2026-12-08/h40_csr/run_01"
+    },
+    {
+      "H": 40,
+      "format": "DENSE",
+      "record_directory": "2026-12-08/h40_dense/run_01"
+    },
+    {
+      "H": 50,
+      "format": "DENSE",
+      "record_directory": "2026-12-09/h50_dense/run_01"
+    },
+    {
+      "H": 60,
+      "format": "CSR",
+      "record_directory": "2026-12-09/h60_csr/run_01"
+    },
+    {
+      "H": 80,
+      "format": "CSR",
+      "record_directory": "2026-12-09/h80_csr/run_01"
+    },
+    {
+      "H": 100,
+      "format": "CSR",
+      "record_directory": "2026-12-09/h100_csr/run_01"
+    }
+  ],
+  "primary_completed_conditions": [
     {
       "H": 40,
       "format": "CSR",
@@ -27,6 +59,13 @@
       "H": 100,
       "format": "CSR",
       "record_directory": "2026-12-09/h100_csr/run_01"
+    }
+  ],
+  "additional_completed_conditions": [
+    {
+      "H": 50,
+      "format": "DENSE",
+      "record_directory": "2026-12-09/h50_dense/run_01"
     }
   ],
   "valid_same_environment_pairs": [
@@ -83,6 +122,20 @@
       "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
       "f_cpu_hz": 48000000,
       "record_directory": "2026-12-09/h100_csr/run_01"
+    },
+    {
+      "date_received_japan": "2026-12-09",
+      "H": 50,
+      "format": "DENSE",
+      "mean_us_per_inference": 516.92,
+      "sample_sd_of_group_means_us": 0.012247448713904752,
+      "groups": 5,
+      "calls_per_group": 100,
+      "model_array_bytes": 11612,
+      "saved_input9_mse": 18.296296296296298,
+      "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+      "f_cpu_hz": 48000000,
+      "record_directory": "2026-12-09/h50_dense/run_01"
     },
     {
       "date_received_japan": "2026-12-09",

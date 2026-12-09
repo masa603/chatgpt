@@ -222,5 +222,12 @@
       "format": "CSR",
       "record_directory": "2026-12-09/h100_csr/run_01"
     }
+  ],
+  "additional_H50_device_timing_conditions": [
+    {
+      "H": 50,
+      "format": "DENSE",
+      "record_directory": "2026-12-09/h50_dense/run_01"
+    }
   ]
 }

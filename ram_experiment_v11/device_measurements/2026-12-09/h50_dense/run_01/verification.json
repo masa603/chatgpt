@@ -1,0 +1,78 @@
+{
+  "role": "RECEIVED_PHYSICAL_DEVICE_LOG_VALIDATED_AGAINST_FROZEN_MODEL",
+  "date_received_japan": "2026-12-09",
+  "measurement_wall_clock_timestamp": null,
+  "H": 50,
+  "format": "DENSE",
+  "firmware": "H50_DENSE",
+  "model_role": "ADDITIONAL_H50_FRESH_INITIALIZATION",
+  "compiler": "7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+  "f_cpu_hz": 48000000,
+  "model_source_sha256": "a1d7092b3e179ab6df16a4c06c6f37d44d9876fda18cf401160129bdf37c65e2",
+  "threshold": 0,
+  "model_array_bytes": 11612,
+  "model_arrays": [
+    {
+      "name": "weight_1",
+      "start_hex": "0x20002c34",
+      "end_exclusive_hex": "0x20002e8c",
+      "bytes": 600
+    },
+    {
+      "name": "bias_1",
+      "start_hex": "0x20002b6c",
+      "end_exclusive_hex": "0x20002c34",
+      "bytes": 200
+    },
+    {
+      "name": "weight_2",
+      "start_hex": "0x2000045c",
+      "end_exclusive_hex": "0x20002b6c",
+      "bytes": 10000
+    },
+    {
+      "name": "bias_2",
+      "start_hex": "0x20000394",
+      "end_exclusive_hex": "0x2000045c",
+      "bytes": 200
+    },
+    {
+      "name": "weight_3",
+      "start_hex": "0x2000013c",
+      "end_exclusive_hex": "0x20000394",
+      "bytes": 600
+    },
+    {
+      "name": "bias_3",
+      "start_hex": "0x20000130",
+      "end_exclusive_hex": "0x2000013c",
+      "bytes": 12
+    }
+  ],
+  "input_source": "ARCHIVED_REAL9",
+  "input_file_sha256": "7b9d22dd35c151c1d6d5589d4c786fbfad94076025021f35c433bb16a8bd77e1",
+  "new_sensor_capture": false,
+  "RAM_address_check": "PASS",
+  "model_array_bounds_and_nonoverlap": "PASS",
+  "RGB8_match_frozen_model": "PASS",
+  "warmup_and_group_checksums": "PASS",
+  "saved_input9_mse": 18.296296296296298,
+  "timing_scope": "INPUT_SELECTION_PREDICTION_CHECKSUM; SINGLE_CONDITION_FIRMWARE",
+  "warmup_calls": 10,
+  "groups": 5,
+  "calls_per_group": 100,
+  "timed_calls_total": 500,
+  "mean_us_per_inference": 516.92,
+  "sample_sd_of_group_means_us": 0.012247448713904752,
+  "device_printed_mean_us": 516.92,
+  "device_printed_sample_sd_us": 0.0122,
+  "runtime_peak_stack_measured": false,
+  "declared_work_arrays_bytes": 800,
+  "device_static_ram_bytes": null,
+  "device_flash_bytes": null,
+  "original_log_sha256": "0765fe1588c95b0783c822c66ba35a36a0952fc2c1048eee5b5c1df65c16db8f",
+  "host_sketch_path": "h50/h50_dense/h50_dense.ino",
+  "model_header_path": "h50/h50_dense/h50_parameters.h",
+  "host_sketch_source_sha256": "6104ba1b445701bee5117c81e2f3c0c3e1d8c544472cbcfbc93c5078a891187d",
+  "model_header_sha256": "33871e5c32b9dbbc21e759b261fa102f8a2b3421638b210239480a51e8fdf442"
+}

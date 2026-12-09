@@ -36,7 +36,7 @@ def _save(fig, output, name):
 
 
 def _flow(output, physical):
-    measured_count=len(physical['completed_conditions'])
+    measured_count=sum(c['H'] in [40,60,80,100] for c in physical['completed_conditions'])
     fig, ax = plt.subplots(figsize=(10.8, 7.5))
     fig.subplots_adjust(left=.015, right=.985, bottom=.01, top=.995)
     ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis('off')
@@ -141,7 +141,8 @@ def create_method_figures(training_csv, output, root, physical):
         'chart_role': 'TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV',
         'new_sensor_capture': False,
         'workflow': 'TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_RECEIVED_DEVICE_TIMING',
-        'device_timing_conditions':physical['completed_conditions'],
+        'device_timing_conditions':[c for c in physical['completed_conditions'] if c['H'] in [40,60,80,100]],
+        'additional_H50_device_timing_conditions':[c for c in physical['completed_conditions'] if c['H']==50],
     }
     (output / 'method_figures.json').write_text(
         json.dumps(record, ensure_ascii=False, indent=2) + '\n')

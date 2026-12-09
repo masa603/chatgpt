@@ -53,7 +53,7 @@ def build():
             files = {f'{name}/{name}.ino': source,
                      f'{name}/h50_parameters.h': parameters}
             target_status = json.loads((ROOT / 'h50/target_build_summary.json').read_text())['Arduino_target_compile']
-            already_measured = False
+            already_measured = (hidden, fmt) in measured
             role = 'ADDITIONAL_H50_SEPARATE_TRAINING'
         else:
             text = base.decode().replace('#define RAM_H 40\n', f'#define RAM_H {hidden}\n', 1)

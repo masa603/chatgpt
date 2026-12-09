@@ -33,7 +33,10 @@ def build():
     record=json.loads((REPORT/'verification.json').read_text())
     assert record['RAM_target_compile_results_available']
     assert record['RAM_device_execution_measured'] and record['RAM_device_timing_measured']
-    physical,physical_runs,physical_pairs=load_device_results(HERE)
+    physical,all_physical_runs,all_physical_pairs=load_device_results(HERE)
+    physical_runs={k:v for k,v in all_physical_runs.items() if k[0] in [40,60,80,100]}
+    physical_pairs=[p for p in all_physical_pairs if p['H'] in [40,60,80,100]]
+    h50_run=all_physical_runs[50,'DENSE']
     pair40=next(p for p in physical_pairs if p['H']==40)
     stats={(int(r['H']),r['format']):r for r in read_rows(OLD/'data/physical10_mse_summary.csv')}
     reads={(int(r['capture_counter']),int(r['H']),r['format']):r for r in read_rows(OLD/'data/physical10_mse_all80.csv')}
@@ -126,6 +129,9 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'H50_FLASH':f"{h50['flash_bytes']:,}",'H50_RAM':f"{h50['static_RAM_bytes']:,}",
         'H50_MODEL_BYTES':f"{h50['model_array_bytes']:,}",
         'H50_MEAN':mse_text(h50_stats['mean_mse']),'H50_PASS':h50_stats['mse_le300_reads'],
+        'H50_DEVICE_US':f"{h50_run['mean_us_per_inference']:.3f}",
+        'H50_DEVICE_SD':f"{h50_run['sample_sd_of_group_means_us']:.4f}",
+        'H50_DEVICE_MSE9':mse_text(h50_run['saved_input9_mse']),
         'DENSE_CODE':dense,'NORMALIZE_CODE':normalize,'TRAIN_FLOW_CODE':train_flow,
         'LOSS_ROWS_CODE':loss_rows,'FULL_LOSS_CODE':full_loss,'CSR_BODY':csr,'TIMER_BODY':timer,'MSE_CODE':mse_code,
         'TAU60':f"{selections[60]['selected']['threshold']:.8f}",
@@ -199,7 +205,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'all8_colour_results_from_received_physical_logs':True,
         'physical_colour_chart_captures':10,
         'PC_replay_role':'CROSSCHECK_OF_RECEIVED_PHYSICAL_RGB_AND_MSE',
-        'next_measurement_task':'REMAINING_SAVED_INPUT_INFERENCE_TIMING_ONLY',
+        'next_measurement_task':None,
+        'prepared_build_successful_conditions_timed':True,
         'Arduino_device_execution_and_timing_received_conditions':physical['completed_conditions'],
         'Arduino_device_timing_pairs':physical_pairs,
         'unmeasured_primary_timing_conditions':[{'H':h,'format':fmt} for h in [40,60,80,100] for fmt in ['DENSE','CSR'] if (h,fmt) not in physical_runs],
@@ -211,7 +218,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,
         'programs_commands_and_recording_workflow_covered':True,
         'additional_H50_target_compile':h50['Arduino_target_compile'],
-        'additional_H50_physical_execution':h50['Arduino_execution_status'],
+        'additional_H50_physical_execution':'PASS_RECEIVED_DEVICE_LOG',
+        'additional_H50_device_measurement':h50_run,
         'protected_report_code_and_measurements_unchanged':before,
         'new_sensor_capture':False,'retraining':False,
         'source_files_sha256':{str(p.relative_to(ROOT)):sha(p) for p in paths.values()},
@@ -223,7 +231,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
 
 最新の[実験レポート](../report/report.pdf)の内容を，38項目・39ページで説明するA5の資料です．式17個・使用コード・容量計算・精度に加え，どのプログラムで何を入力・出力し，どうログを保存したかを説明しています．
 
-**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．受領済みの実機計時を27へ反映し，同じHの両方式がそろう場合だけ時間短縮率を算出しました．未計時の条件と最大スタック量は未測定として保持しています．
+**操作と記録を聞かれたら33〜36，追加の50次元は37，式を文章で話す練習は38を先に読んでください．** 主比較のビルドは全8条件を確認済みです．主比較の成功5条件の実機計時を27へ反映し，同じHの両方式がそろう場合だけ時間短縮率を算出しました．追加のH50 Denseも実機で確認し，37へ反映しています．ビルド失敗条件の時間と最大スタック量は未測定として保持しています．
 
 原稿は[oral_guide.md](oral_guide.md)，照合記録は[oral_verification.json](oral_verification.json)です．元のレポート・学習済みモデル・測定データは変更していません．保存後は図も含めてオフラインで読めます．
 

@@ -41,7 +41,7 @@ def build():
         'verified_all8_target_builds':[{k:c[k] for k in ['H','format','status','physical_execution']} for c in all_builds['conditions']] if all_builds else [],
         'verified_H60_target_builds':[{k:c[k] for k in ['H','format','status','physical_execution']} for c in h60['conditions']] if h60 else [],
         'additional_H50_target_compile':additional['Arduino_target_compile'] if additional else None,
-        'additional_H50_physical_execution':additional['Arduino_execution_status'] if additional else None,
+        'additional_H50_physical_execution':'PASS_RECEIVED_DEVICE_LOG' if any(c['H']==50 and c['format']=='DENSE' for c in measured) else (additional['Arduino_execution_status'] if additional else None),
         'files':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,
                   'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}
     (ROOT/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')

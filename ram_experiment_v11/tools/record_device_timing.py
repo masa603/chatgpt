@@ -1,4 +1,4 @@
-"""Validate a received RAM_PROBE_V11 device log and preserve its measured values."""
+"""Validate received RAM_PROBE_V11 or additional H50 device logs without changing measurements."""
 
 import argparse
 import csv
@@ -44,7 +44,8 @@ def predict_reference(hidden, fmt):
     inputs = np.array([[r['input_' + c] for c in 'rgb'] for r in rows], np.float32)
     targets = np.array([[int(r['target_' + c + '8']) for c in 'rgb'] for r in rows])
     if fmt == 'DENSE':
-        with np.load(MODELS / f'models/h{hidden}/model_arrays.npz') as arrays:
+        arrays_path = ROOT / 'h50/model/model_arrays.npz' if hidden == 50 else MODELS / f'models/h{hidden}/model_arrays.npz'
+        with np.load(arrays_path) as arrays:
             layers = [(arrays[f'weight_{i}'].copy(), arrays[f'bias_{i}'].copy()) for i in range(1, 4)]
     else:
         layers = []
@@ -103,11 +104,14 @@ def refresh_index():
                           'dense_record': dense['record_directory'], 'csr_record': csr['record_directory']})
     if pairs:
         save_csv(folder / 'paired_timing.csv', pairs)
-    index = {'scope': 'RECEIVED_PHYSICAL_RAM_PROBE_DEVICE_LOGS;NO_NEW_SENSOR_READINGS',
+    completed=[{'H': h, 'format': fmt, 'record_directory': row['record_directory']}
+               for (h, fmt), row in sorted(latest.items())]
+    index = {'scope': 'RECEIVED_PHYSICAL_DEVICE_LOGS;PRIMARY_FROZEN_V10_AND_ADDITIONAL_H50;NO_NEW_SENSOR_READINGS',
              'latest_date_received_japan': max(r['date_received_japan'] for r in runs),
              'received_benchmark_runs': len(runs),
-             'completed_conditions': [{'H': h, 'format': fmt, 'record_directory': row['record_directory']}
-                                      for (h, fmt), row in sorted(latest.items())],
+             'completed_conditions': completed,
+             'primary_completed_conditions':[c for c in completed if c['H'] in [40,60,80,100]],
+             'additional_completed_conditions':[c for c in completed if c['H']==50],
              'valid_same_environment_pairs': pairs,
              'peak_stack_measured': False, 'IDE_memory_lines_received': False,
              'records': [{k: row[k] for k in fields} for row in runs]}
@@ -119,6 +123,7 @@ def refresh_index():
     for (h, fmt), row in sorted(latest.items()):
         lines.append(f"| {h} | {fmt} | {row['mean_us_per_inference']:.4f} | {row['sample_sd_of_group_means_us']:.4f} | {row['saved_input9_mse']:.6f} | [ログ]({row['record_directory']}/submitted_log.txt) |")
     lines += ['', '各runは，ウォームアップ10推論後の100推論×5組である．SDは5組の1推論当たり平均時間のばらつきであり，500回の個々の推論時間のSDではない．', '',
+              'H50 Denseは新しい初期値から学習した追加モデルである．主比較のH40・60・80・100とは別に扱い，次元だけを変えた比較には含めない．', '',
               '保存9入力を実機で再生した計測であり，新しい紙の読取ではない．このMSEは過去の新規10回の平均MSEと区別する．受領日は日本の日付であり，測定時の年月日時刻はログに記録されていない．', '',
               'モデル配列の容量とアドレスは確認したが，IDE表示の全体Flash・静的RAM使用量は今回のログには含まれていない．最大スタック使用量も未測定である．', '',
               '今回の実機コンパイラはログに記載された版であり，12月4日のクラウド上のGCC 7.3.1によるビルド結果とは分けて記録する．']
@@ -134,17 +139,34 @@ def record(log_path, received):
     original = log_path.read_text()
     text = normalize(original)
     info = text.split('========== RAM SAVED INPUT REPLAY START', 1)[0]
-    assert value(info, 'FIRMWARE') == 'RAM_PROBE_V11'
     assert value(info, 'MODEL_STORAGE') == 'MUTABLE_RAM; ONE_MODEL_PER_BUILD'
     hidden = int(value(info, 'H')); fmt = value(info, 'FORMAT')
-    assert hidden in [40, 60, 80, 100] and fmt in ['DENSE', 'CSR']
+    firmware = value(info, 'FIRMWARE')
+    assert hidden in [40, 50, 60, 80, 100] and fmt in ['DENSE', 'CSR']
     assert all(int(v) == hidden for v in re.findall(r'(?m)^H=(\d+)$', text))
     assert all(v == fmt for v in re.findall(r'(?m)^FORMAT=(DENSE|CSR)$', text))
     sources = re.findall(r'(?m)^INPUT_SOURCE=([^\n]+)$', text)
     assert sources and all(v == 'ARCHIVED_REAL9; NO_NEW_SENSOR_CAPTURE' for v in sources)
-    conditions = json.loads((ROOT / 'ram_probe_v11/conditions.json').read_text())
-    meta = next(c for c in conditions['conditions'] if c['H'] == hidden and c['format'] == fmt)
-    assert value(info, 'FROZEN_V10_MODEL_SOURCE_SHA256') == meta['model_source_sha256']
+    if hidden == 50:
+        assert firmware == 'H50_DENSE' and fmt == 'DENSE'
+        recorded = json.loads((ROOT / 'h50/h50_dense/model_metadata.json').read_text())
+        sketch_path = ROOT / 'h50/h50_dense/h50_dense.ino'
+        header_path = ROOT / 'h50/h50_dense/h50_parameters.h'
+        assert sha(sketch_path) == recorded['firmware_sha256']
+        assert sha(header_path) == recorded['header_sha256']
+        assert sha(ROOT / 'h50/model/model_arrays.npz') == recorded['model_arrays_sha256']
+        summary = json.loads((ROOT / 'h50/model/summary.json').read_text())
+        meta = {'arrays':recorded['arrays'], 'model_array_bytes':recorded['model_array_bytes'],
+                'model_source_sha256':recorded['model_arrays_sha256'], 'threshold':0,
+                'saved_input9_mse':summary['saved9_mse_rgb8']}
+        assert value(info, 'MODEL_SOURCE_SHA256') == meta['model_source_sha256']
+    else:
+        assert firmware == 'RAM_PROBE_V11'
+        conditions = json.loads((ROOT / 'ram_probe_v11/conditions.json').read_text())
+        meta = next(c for c in conditions['conditions'] if c['H'] == hidden and c['format'] == fmt)
+        sketch_path = ROOT / 'ram_probe_v11/ram_probe_v11.ino'
+        header_path = ROOT / 'ram_probe_v11/ram_model_v11.h'
+        assert value(info, 'FROZEN_V10_MODEL_SOURCE_SHA256') == meta['model_source_sha256']
     assert abs(float(value(info, 'THRESHOLD')) - meta['threshold']) < 1e-15
     assert int(value(info, 'MODEL_ARRAY_BYTES')) == meta['model_array_bytes']
     assert value(info, 'RAM_ADDRESS_CHECK') == 'PASS'
@@ -174,6 +196,7 @@ def record(log_path, received):
     blocks = re.findall(r'=+ RAM SINGLE MODEL BENCHMARK START =+\n(.*?)\n=+ RAM SINGLE MODEL BENCHMARK END =+', text, re.S)
     assert len(blocks) == 1, 'Save one benchmark per run directory.'
     bench = blocks[0]
+    assert value(bench, 'FIRMWARE') == firmware + '; MODEL_STORAGE=MUTABLE_RAM'
     assert 'WARMUP_CALLS=10; CALLS_PER_GROUP=100; GROUPS=5' in bench
     assert value(bench, 'TIMING_SCOPE') == 'INPUT_SELECTION_PREDICTION_CHECKSUM; SINGLE_CONDITION_FIRMWARE'
     assert 'SENSOR_SERIAL_MSE_AND_RAM_PREPARATION_EXCLUDED_FROM_TIMER' in bench
@@ -194,7 +217,8 @@ def record(log_path, received):
     assert abs(float(value(bench, 'SAMPLE_SD_US')) - sd) < 5.1e-5
     result = {'role': 'RECEIVED_PHYSICAL_DEVICE_LOG_VALIDATED_AGAINST_FROZEN_MODEL',
               'date_received_japan': received, 'measurement_wall_clock_timestamp': None,
-              'H': hidden, 'format': fmt, 'firmware': 'RAM_PROBE_V11',
+              'H': hidden, 'format': fmt, 'firmware': firmware,
+              'model_role':'ADDITIONAL_H50_FRESH_INITIALIZATION' if hidden == 50 else 'PRIMARY_FROZEN_V10',
               'compiler': value(info, 'COMPILER'), 'f_cpu_hz': int(value(info, 'F_CPU_HZ')),
               'model_source_sha256': meta['model_source_sha256'], 'threshold': meta['threshold'],
               'model_array_bytes': meta['model_array_bytes'], 'model_arrays': addresses,
@@ -210,8 +234,10 @@ def record(log_path, received):
               'runtime_peak_stack_measured': False, 'declared_work_arrays_bytes': 800,
               'device_static_ram_bytes': None, 'device_flash_bytes': None,
               'original_log_sha256': sha(log_path),
-              'host_sketch_source_sha256': sha(ROOT / 'ram_probe_v11/ram_probe_v11.ino'),
-              'model_header_sha256': sha(ROOT / 'ram_probe_v11/ram_model_v11.h')}
+              'host_sketch_path':str(sketch_path.relative_to(ROOT)),
+              'model_header_path':str(header_path.relative_to(ROOT)),
+              'host_sketch_source_sha256': sha(sketch_path),
+              'model_header_sha256': sha(header_path)}
     output = log_path.parent
     (output / 'normalized_log.txt').write_text(text)
     save_csv(output / 'timing_groups.csv', groups)

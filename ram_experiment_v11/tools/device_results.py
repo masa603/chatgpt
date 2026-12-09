@@ -53,8 +53,10 @@ def load_device_results(root):
         run = folder / item['record_directory']
         result = json.loads((run / 'verification.json').read_text())
         assert result['original_log_sha256'] == hashlib.sha256((run / 'submitted_log.txt').read_bytes()).hexdigest()
-        assert result['host_sketch_source_sha256'] == hashlib.sha256((root / 'ram_probe_v11/ram_probe_v11.ino').read_bytes()).hexdigest()
-        assert result['model_header_sha256'] == hashlib.sha256((root / 'ram_probe_v11/ram_model_v11.h').read_bytes()).hexdigest()
+        sketch = root / result.get('host_sketch_path','ram_probe_v11/ram_probe_v11.ino')
+        header = root / result.get('model_header_path','ram_probe_v11/ram_model_v11.h')
+        assert result['host_sketch_source_sha256'] == hashlib.sha256(sketch.read_bytes()).hexdigest()
+        assert result['model_header_sha256'] == hashlib.sha256(header.read_bytes()).hexdigest()
         assert result['RAM_address_check'] == result['RGB8_match_frozen_model'] == 'PASS'
         with (run / 'timing_groups.csv').open() as stream:
             groups = list(csv.DictReader(stream))

@@ -1,6 +1,6 @@
 {
-  "date_japan": "2026-12-04",
-  "scope": "H50_GENUINE_TRAINING_HOST_VERIFICATION_AND_ARM_COMPILE;NO_NEW_SENSOR_CAPTURE",
+  "date_japan": "2026-12-09",
+  "scope": "H50_GENUINE_TRAINING_HOST_VERIFICATION_ARM_COMPILE_AND_RECEIVED_DEVICE_TIMING;NO_NEW_SENSOR_CAPTURE",
   "files": [
     {
       "path": ".gitattributes",
@@ -9,8 +9,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5841,
-      "sha256": "418a487a2906d94313071c0ad2e422358f44f4bf980882c4cce2c4d1d1131edb"
+      "bytes": 6719,
+      "sha256": "54bfb8e87a275f71e8b2de076ae4c978f2a4995d6bb3d833d0cd6009e86e410d"
     },
     {
       "path": "build_evidence/compile.json",
@@ -317,5 +317,12 @@
       "bytes": 575,
       "sha256": "49f2bb693399e13e390ce329c1ffa0df366404c38fd9249519e297a00050d53e"
     }
-  ]
+  ],
+  "build_records_date_japan": "2026-12-04",
+  "current_device_execution_record": {
+    "path": "../device_measurements/2026-12-09/h50_dense/run_01/verification.json",
+    "sha256": "7b99c1da19fcf4967fdad52f99b32878a7364a5b974009af0ad97faf52e8841a",
+    "status": "PASS_RECEIVED_DEVICE_LOG"
+  },
+  "dated_build_and_training_artifacts_preserved": true
 }
