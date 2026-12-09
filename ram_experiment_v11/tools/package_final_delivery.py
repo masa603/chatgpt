@@ -76,13 +76,29 @@ def build():
     omitted = {name for name in names if name.endswith('.zip') and name.startswith((
         'ram_experiment_v11/local_checks/', 'ram_experiment_v11/local_timing/',
         'ram_experiment_v11/downloads/', 'ram_experiment_v11/h50/downloads/'))}
+    omitted.update(name for name in names if name.startswith('archive/')
+                   and Path(name).suffix not in SOURCE_SUFFIXES
+                   and name != 'archive/moved_paths.json')
+    omitted.update(name for name in names if name.startswith('ram_experiment_v11/')
+                   and (Path(name).suffix in {'.elf','.bin','.hex'}
+                        or name.endswith('/artifacts.zip')))
+    omitted.update({'ram_experiment_v11/report/report.pdf',
+                    'ram_experiment_v11/report/report.docx',
+                    'ram_experiment_v11/explanation/oral_guide.pdf'})
     project = {name: (ROOT / name).read_bytes() for name in sorted(names - omitted)}
     portable = dict(upstream)
     portable['files'] = [entry for entry in upstream['files'] if 'ram_experiment_v11/' + entry['path'] in project]
     portable['portable_selection'] = True
     portable['upstream_manifest_sha256'] = digest((HERE / 'manifest.json').read_bytes())
-    portable['omitted_redundant_download_archives'] = sorted(omitted)
+    portable['omitted_from_portable_selection'] = sorted(omitted)
     project['ram_experiment_v11/manifest.json'] = (json.dumps(portable, ensure_ascii=False, indent=2) + '\n').encode()
+    h50_name = 'ram_experiment_v11/h50/manifest.json'
+    h50_manifest = json.loads(project[h50_name])
+    h50_manifest['files'] = [e for e in h50_manifest['files']
+                             if 'ram_experiment_v11/h50/' + e['path'] in project]
+    h50_manifest['portable_selection'] = True
+    h50_manifest['upstream_manifest_sha256'] = digest((ROOT / h50_name).read_bytes())
+    project[h50_name] = (json.dumps(h50_manifest, ensure_ascii=False, indent=2) + '\n').encode()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     inventory = {'date_japan': '2026-12-09', 'source_commit': commit,
                  'scope': 'UNCHANGED_SOURCE_AND_SCIENTIFIC_RECORDS;PORTABLE_MANIFEST_ADAPTED_TO_SELECTED_FILES',
@@ -114,7 +130,7 @@ def build():
     contents['checksums.json'] = (json.dumps(checksums, ensure_ascii=False, indent=2) + '\n').encode()
     write_zip(OUT / 'submission_bundle.zip', contents)
     checksums['project_files'] = len(project)
-    checksums['omitted_redundant_archives'] = sorted(omitted)
+    checksums['omitted_from_portable_selection'] = sorted(omitted)
     checksums['files'].append({'path': 'submission_bundle.zip', 'bytes': (OUT / 'submission_bundle.zip').stat().st_size,
                               'sha256': digest((OUT / 'submission_bundle.zip').read_bytes())})
     (OUT / 'manifest.json').write_text(json.dumps(checksums, ensure_ascii=False, indent=2) + '\n')
