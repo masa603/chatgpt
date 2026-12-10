@@ -1,5 +1,5 @@
 {
-  "date_japan": "2026-12-09",
+  "date_japan": "2026-12-10",
   "role": "PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_VERIFIED_DEVICE_TIMING",
   "physical_colour_readings_completed": true,
   "physical_colour_chart_captures": 10,
@@ -38,6 +38,30 @@
     }
   ],
   "physical_colour_program": "teacher_fresh_v10.ino",
+  "physical_colour_program_scope": "ARCHIVED_SOURCE;BUTTON_SETTINGS_DIFFER_FROM_USER_CONFIRMED_OPERATION",
+  "button_operation_confirmation": {
+    "date_user_confirmed_japan": "2026-12-10",
+    "evidence": "USER_CONFIRMATION_IN_CONVERSATION",
+    "reported_operation": {
+      "D2": "BLACK_THEN_WHITE_CALIBRATION",
+      "D3": "ONE_COLOUR_READ_PER_PRESS"
+    },
+    "reported_wiring": {
+      "buttons": 2,
+      "each_input_to_GND_ohms": 10000,
+      "pressed_voltage_V": 3.3
+    },
+    "archived_source": "experiment_report_v10/code/teacher_fresh_v10/teacher_fresh_v10.ino",
+    "archived_source_sha256": "167a49c122c497111bb7c9dc8741fc19182a6d93ab91442bf6c4b609670009ad",
+    "archived_USE_PHYSICAL_BUTTONS": 0,
+    "archived_pin_mode": "INPUT_PULLUP",
+    "archived_pressed_state": "LOW",
+    "measurement_source_settings_verified": false,
+    "scope": "USER_REPORTED_BUTTON_OPERATION;ARCHIVED_DISABLED_SOURCE_SETTINGS_NOT_MATCHED_TO_MEASUREMENT_SOURCE",
+    "archived_code_modified": false,
+    "original_logs_modified": false,
+    "new_measurements": 0
+  },
   "physical_colour_mse_count": 80,
   "physical_colour_source_hashes": {
     "experiment_report_v10/raw_logs/physical10/capture_01/submitted_log.txt": "51a56ba7fe6c0caa28b353aa273e99e9988358892972face9497754d914fc7cb",

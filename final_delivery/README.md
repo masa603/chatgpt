@@ -1,6 +1,6 @@
 # 提出用ファイルと保存用資料
 
-2026年12月9日．提出用の最新版は **report.pdf** である．口頭説明の練習には **oral_guide.pdf** を使う．report.docxは編集用の控えであり，提出先が指定したファイルを提出する．
+2026年12月10日．提出用の最新版は **report.pdf** である．口頭説明の練習には **oral_guide.pdf** を使う．report.docxは編集用の控えであり，提出先が指定したファイルを提出する．
 
 | ファイル | 内容 |
 | --- | --- |
@@ -29,7 +29,9 @@ submission_bundle.zipは上記の保存用一式である．コードと学習�
 
 ## コードとデータの開き方
 
-Arduinoの設定済みコードはcode.zip内のarduinoにある．measuredは主比較の計時済み5条件，additionalは追加50次元Dense，build_checksはビルド確認用のDense60・80・100である．同じフォルダの数値ヘッダを残し，同名の.inoを開く．colour_captureは9色×10回を採取した時のプログラムで，速度計測とは別である．コードZIPには実行に必要な重みヘッダを含み，学習CSV・元ログはデータZIPに分けた．
+Arduinoの設定済みコードはcode.zip内のarduinoにある．measuredは主比較の計時済み5条件，additionalは追加50次元Dense，build_checksはビルド確認用のDense60・80・100である．同じフォルダの数値ヘッダを残し，同名の.inoを開く．colour_captureは採取用プログラムの保存ソースで，速度計測とは別である．コードZIPには実行に必要な重みヘッダを含み，学習CSV・元ログはデータZIPに分けた．
+
+測定者は，色の採取時にD2で黒白校正，D3で色読取を行ったと確認している．保存ソースはボタン無効のUSE_PHYSICAL_BUTTONS=0であり，測定時にボタンを有効にしたソースとの照合は未完了である．操作の申告と保存コードの設定を区別し，reference/button_operation_confirmation.jsonに記録した．元コードや元ログを，申告に合わせて変更していない．速度測定のi・tはシリアル操作である．
 
 Python処理や原稿を確認する場合は，code.zipとdata.zipを同じ場所へ展開して，両方のprojectフォルダを結合する．記録の検算に再学習は不要である．必要パッケージはproject/experiment_report_v10/requirements.txt，現在の処理はproject/ram_experiment_v11/toolsにある．PDFはPandoc・XeLaTeX・Noto CJKで作成した．原稿から作り直す場合は，build_report.py，build_oral_guide.pyの順で実行する．
 

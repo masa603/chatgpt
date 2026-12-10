@@ -27,7 +27,7 @@ def write_zip(path, files):
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, data in sorted(files.items()):
             assert not name.startswith('/') and '..' not in Path(name).parts
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 9, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 10, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             archive.writestr(info, data, compresslevel=9)
@@ -100,7 +100,7 @@ def build():
     h50_manifest['upstream_manifest_sha256'] = digest((ROOT / h50_name).read_bytes())
     project[h50_name] = (json.dumps(h50_manifest, ensure_ascii=False, indent=2) + '\n').encode()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    inventory = {'date_japan': '2026-12-09', 'source_commit': commit,
+    inventory = {'date_japan': verified['date_japan'], 'source_commit': commit,
                  'scope': 'UNCHANGED_SOURCE_AND_SCIENTIFIC_RECORDS;PORTABLE_MANIFEST_ADAPTED_TO_SELECTED_FILES',
                  'files': [{'path': name, 'bytes': len(data), 'sha256': digest(data)} for name, data in sorted(project.items())]}
     code, data = {}, {}
@@ -124,7 +124,7 @@ def build():
     write_zip(OUT / 'data.zip', data)
     contents = {p.name: p.read_bytes() for p in sorted(OUT.iterdir())
                 if p.is_file() and p.name not in ['manifest.json', 'submission_bundle.zip']}
-    checksums = {'date_japan': '2026-12-09', 'source_commit': commit,
+    checksums = {'date_japan': verified['date_japan'], 'source_commit': commit,
                  'files': [{'path': name, 'bytes': len(content), 'sha256': digest(content)}
                            for name, content in sorted(contents.items())]}
     contents['checksums.json'] = (json.dumps(checksums, ensure_ascii=False, indent=2) + '\n').encode()

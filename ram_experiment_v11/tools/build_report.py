@@ -161,7 +161,11 @@ def build():
     physical_runs={k:v for k,v in all_physical_runs.items() if k[0] in [40,60,80,100]}
     physical_pairs=[p for p in all_physical_pairs if p['H'] in [40,60,80,100]]
     h50_run=all_physical_runs[50,'DENSE']
-    report_date='2026-12-09'  # Document revision date; device-log reception dates stay unchanged.
+    button_path=HERE/'reference/button_operation_confirmation.json'
+    button_operation=json.loads(button_path.read_text())
+    assert button_operation['archived_source_sha256']==sha(ROOT/button_operation['archived_source'])
+    assert not button_operation['measurement_source_settings_verified']
+    report_date='2026-12-10'  # Document revision date; measurement and reception dates stay unchanged.
     year,month,day=map(int,report_date.split('-'))
     measured_conditions=physical['completed_conditions']
     pair40=next(p for p in physical_pairs if p['H']==40)
@@ -269,6 +273,8 @@ def build():
         'physical_colour_readings_completed':True,'physical_colour_chart_captures':10,
         'physical_colour_conditions':[{'H':h,'format':fmt} for h in [40,60,80,100] for fmt in ['DENSE','CSR']],
         'physical_colour_program':'teacher_fresh_v10.ino',
+        'physical_colour_program_scope':'ARCHIVED_SOURCE;BUTTON_SETTINGS_DIFFER_FROM_USER_CONFIRMED_OPERATION',
+        'button_operation_confirmation':button_operation,
         'physical_colour_mse_count':80,'physical_colour_source_hashes':colour_sources,
         'physical_colour_MSE_primary_source':'experiment_report_v10/data/physical10_mse_all80.csv',
         'PC_replay_role':'CROSSCHECK_OF_RECEIVED_PHYSICAL_RGB_AND_MSE',

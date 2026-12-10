@@ -217,6 +217,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'version_labels_omitted_from_prose':True,'MSE_display':'TRUNCATE_THIRD_AND_LATER_DECIMALS',
         'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,
         'programs_commands_and_recording_workflow_covered':True,
+        'button_operation_confirmation':record['button_operation_confirmation'],
+        'user_reported_button_operation_distinguished_from_archived_disabled_setting':True,
         'additional_H50_target_compile':h50['Arduino_target_compile'],
         'additional_H50_physical_execution':'PASS_RECEIVED_DEVICE_LOG',
         'additional_H50_device_measurement':h50_run,

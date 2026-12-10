@@ -1,11 +1,11 @@
 {
-  "date_japan": "2026-12-09",
+  "date_japan": "2026-12-10",
   "role": "ORAL_EXPLANATION_OF_CURRENT_REPORT",
   "pages": 39,
   "topics": 38,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "df0319cedb849b782698239ef68226710c5ef89b2e4b87e3646ae9a8e85eb292",
-  "source_report_md_sha256": "a9994bdec92909edafd7a8eb0b3987c566776ac2b5f88f7070f26c7fb43a370f",
+  "source_report_pdf_sha256": "a3a83aa82a248a047d4e89c3a4b5233d560e41ab46fae5f73029123bb9bfc7ce",
+  "source_report_md_sha256": "60348a5d758cdcf269a6f6883c0b7242577451f967c78b9da5da88c9ee024d3f",
   "equations_covered": [
     1,
     2,
@@ -129,6 +129,30 @@
   "code_excerpts_match_used_sources": true,
   "illustrative_values_labelled": true,
   "programs_commands_and_recording_workflow_covered": true,
+  "button_operation_confirmation": {
+    "date_user_confirmed_japan": "2026-12-10",
+    "evidence": "USER_CONFIRMATION_IN_CONVERSATION",
+    "reported_operation": {
+      "D2": "BLACK_THEN_WHITE_CALIBRATION",
+      "D3": "ONE_COLOUR_READ_PER_PRESS"
+    },
+    "reported_wiring": {
+      "buttons": 2,
+      "each_input_to_GND_ohms": 10000,
+      "pressed_voltage_V": 3.3
+    },
+    "archived_source": "experiment_report_v10/code/teacher_fresh_v10/teacher_fresh_v10.ino",
+    "archived_source_sha256": "167a49c122c497111bb7c9dc8741fc19182a6d93ab91442bf6c4b609670009ad",
+    "archived_USE_PHYSICAL_BUTTONS": 0,
+    "archived_pin_mode": "INPUT_PULLUP",
+    "archived_pressed_state": "LOW",
+    "measurement_source_settings_verified": false,
+    "scope": "USER_REPORTED_BUTTON_OPERATION;ARCHIVED_DISABLED_SOURCE_SETTINGS_NOT_MATCHED_TO_MEASUREMENT_SOURCE",
+    "archived_code_modified": false,
+    "original_logs_modified": false,
+    "new_measurements": 0
+  },
+  "user_reported_button_operation_distinguished_from_archived_disabled_setting": true,
   "additional_H50_target_compile": "PASS",
   "additional_H50_physical_execution": "PASS_RECEIVED_DEVICE_LOG",
   "additional_H50_device_measurement": {
@@ -211,12 +235,12 @@
     "record_directory": "2026-12-09/h50_dense/run_01"
   },
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "df0319cedb849b782698239ef68226710c5ef89b2e4b87e3646ae9a8e85eb292",
-    "ram_experiment_v11/report/report.md": "a9994bdec92909edafd7a8eb0b3987c566776ac2b5f88f7070f26c7fb43a370f",
-    "ram_experiment_v11/report/report.docx": "3c550aacc0efce237f353a44057058fa0469738145446653453ce3550b2303a2",
-    "ram_experiment_v11/report/report.tex": "3baca6c288d2e5c2ced67cfd0ca8ad8f8a948b85ee29d4bd24f8dcdb250926f4",
+    "ram_experiment_v11/report/report.pdf": "a3a83aa82a248a047d4e89c3a4b5233d560e41ab46fae5f73029123bb9bfc7ce",
+    "ram_experiment_v11/report/report.md": "60348a5d758cdcf269a6f6883c0b7242577451f967c78b9da5da88c9ee024d3f",
+    "ram_experiment_v11/report/report.docx": "b195b0d472c846e322e1edd84e2a56a13d77dcec7c566b7209149edf9ab8920e",
+    "ram_experiment_v11/report/report.tex": "3142e4e2eacca136345d68b5961d07cde2315396d505dd8b77507e50e64c98b8",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
-    "ram_experiment_v11/report/verification.json": "0b290a6e852d41de0fd584f23c251e302c0431b1e0864ce84074aff44b66d54a",
+    "ram_experiment_v11/report/verification.json": "f0b882ca2a9b0af10094fe174b3a555ca4788d26981245436994285b44b3c0d1",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",
