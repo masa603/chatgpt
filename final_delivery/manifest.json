@@ -1,26 +1,26 @@
 {
-  "date_japan": "2026-12-09",
-  "source_commit": "c8d87d5f53029008a962d3b565085c0e168ecf11",
+  "date_japan": "2026-12-10",
+  "source_commit": "10c80e1151b417da6d6fcdec36a18099de3985fd",
   "files": [
     {
       "path": "README.md",
-      "bytes": 5283,
-      "sha256": "877a8cf00ce8f99c2401a55b6d73c55f147d9b3a430c707ea6c0400329a57f79"
+      "bytes": 5785,
+      "sha256": "8f10a4e254bb3f7f56cc099c8f5d98f484f4ef2be8889093766b3da45e020ec8"
     },
     {
       "path": "code.zip",
-      "bytes": 4324591,
-      "sha256": "7a4c8def26694140184a8895f018a6ba368c5d7eb4302305b587c5dc12cb1fd3"
+      "bytes": 4326484,
+      "sha256": "2bc91250b6a7c8abdd5a106312bf3b4973635b3230392e8db3e48c8cd4620894"
     },
     {
       "path": "data.zip",
-      "bytes": 11171547,
-      "sha256": "2c06784833a863f30031b5d8481475289f8b7bc797d9dc118cab6cded21049f7"
+      "bytes": 11173369,
+      "sha256": "50c6fcab054b18c41a36db13a91793caa7e2204d3a3f2b72b1a2ccb35c39f968"
     },
     {
       "path": "final_verification.json",
-      "bytes": 1058,
-      "sha256": "71a057c3d9ec97b46180b122478beac1ff05b015b1ddc4a8461bc7e124317a19"
+      "bytes": 1398,
+      "sha256": "e7d85ddb176bffa5655adc34ba23a910874b94d99b468b7dc7714019017b9f3c"
     },
     {
       "path": "mse_summary.csv",
@@ -29,23 +29,23 @@
     },
     {
       "path": "oral_guide.pdf",
-      "bytes": 503752,
-      "sha256": "193f2dbfe528d69d8e9323069813d4f518c87d94a94ef704ba55c7d2a213662d"
+      "bytes": 504018,
+      "sha256": "0d8e6f4c60ffabdffc8a94a1faeeecc53a6e1517787983e9680cdeeafe202d43"
     },
     {
       "path": "report.docx",
-      "bytes": 1294620,
-      "sha256": "3c550aacc0efce237f353a44057058fa0469738145446653453ce3550b2303a2"
+      "bytes": 1294832,
+      "sha256": "b195b0d472c846e322e1edd84e2a56a13d77dcec7c566b7209149edf9ab8920e"
     },
     {
       "path": "report.pdf",
-      "bytes": 1481744,
-      "sha256": "df0319cedb849b782698239ef68226710c5ef89b2e4b87e3646ae9a8e85eb292"
+      "bytes": 1482953,
+      "sha256": "a3a83aa82a248a047d4e89c3a4b5233d560e41ab46fae5f73029123bb9bfc7ce"
     },
     {
       "path": "requirements_check.md",
-      "bytes": 2270,
-      "sha256": "ba08b039910adc047408ed62e2bb7348b535c6c8f925abb210d4d8585cbc6edc"
+      "bytes": 2617,
+      "sha256": "54f762e527fcef69c4fdd73776af9b45be8450fc18447100867b7bf17632efaf"
     },
     {
       "path": "timing_summary.csv",
@@ -54,11 +54,11 @@
     },
     {
       "path": "submission_bundle.zip",
-      "bytes": 18384174,
-      "sha256": "796c7c929ac2a3de95e5b9758f1d94c311046040e90890b2ae89ee3f5bf1c20d"
+      "bytes": 18390278,
+      "sha256": "673a99e97bd8e2345f20ecb0b9ab691520bc9c97868feea0e5b16a3b102ae2a8"
     }
   ],
-  "project_files": 1322,
+  "project_files": 1323,
   "omitted_from_portable_selection": [
     "archive/calibration_retraining/.gitignore",
     "archive/calibration_retraining/capture_output.cpp",

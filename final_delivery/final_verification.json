@@ -1,10 +1,10 @@
 {
-  "date_japan": "2026-12-09",
-  "source_commit": "c8d87d5f53029008a962d3b565085c0e168ecf11",
+  "date_japan": "2026-12-10",
+  "source_commit": "10c80e1151b417da6d6fcdec36a18099de3985fd",
   "report_pages": 20,
   "oral_guide_pages": 39,
   "separate_code_and_data_archives": true,
-  "restored_project_files_checked": 1322,
+  "restored_project_files_checked": 1323,
   "original_capture_records": 10,
   "original_mse_count": 80,
   "original_rgb_components": 2160,
@@ -23,5 +23,11 @@
   "user_supplied_circuit_image_unchanged": true,
   "unknown_colour_generalization_and_peak_stack_remain_unmeasured": true,
   "no_new_measurement_or_training_performed_by_packaging": true,
-  "status": "PASS"
+  "status": "PASS",
+  "user_confirmed_D2_calibration_D3_colour_reading": true,
+  "measurement_source_settings_verified": false,
+  "archived_button_disabled_source_preserved": true,
+  "button_source_discrepancy_disclosed_in_report_and_oral_guide": true,
+  "program_and_recording_workflow_expanded": true,
+  "last_numerical_regression_date_japan": "2026-12-09"
 }
