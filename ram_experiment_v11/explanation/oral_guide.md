@@ -852,7 +852,7 @@ iで条件・配列のRAMアドレス・容量・参照RGB一致を確認し，t
 
 計時は`micros()`の差で求め，入力選択・推論・出力合計を含む．センサ読取・シリアル表示・MSE計算は含まない．SDは5組の平均時間のばらつきである．
 
-`record_device_timing.py`で元の受領文を残し，`normalized_log.txt`，`timing_groups.csv`，`verification.json`へ整理した．RGB・チェックサム・RAM配置・平均・SDを検算している．
+`record_device_timing.py`が元ログを保持し，CSVと検算JSONへ整理する．組ごとの時間は`timing_groups.csv`に保存する．RGB・チェックサム・RAM配置・平均・SDを検算した．
 
 今回の配列容量・アドレスと，表4のクラウドビルドの全体静的RAMは分ける．IDEの残りRAMは最大スタック量ではない．
 

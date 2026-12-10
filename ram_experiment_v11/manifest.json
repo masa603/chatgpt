@@ -300,18 +300,18 @@
     },
     {
       "path": "explanation/oral_guide.md",
-      "bytes": 43214,
-      "sha256": "65ed9a21052fa6d6fe647a6af3fe617381e1dc0e067a0958a853b7aeedf41cbd"
+      "bytes": 43215,
+      "sha256": "6923da487069357b67adf072543cc3eb671a4bb7e814016e12eba74bb6aa361a"
     },
     {
       "path": "explanation/oral_guide.pdf",
-      "bytes": 504034,
-      "sha256": "81b71c6e97e26b84ca408f8fb14b7353cee0e67d1b322f6ca12f59abf1685ced"
+      "bytes": 504018,
+      "sha256": "0d8e6f4c60ffabdffc8a94a1faeeecc53a6e1517787983e9680cdeeafe202d43"
     },
     {
       "path": "explanation/oral_guide.tex",
-      "bytes": 59629,
-      "sha256": "94b84f3ccc2e9c9ef44c9bccd9d0ee451c2069304b2269008b7029e93b3527a8"
+      "bytes": 59615,
+      "sha256": "3c0683b2ac2503005923ff9d158e5f8dd3fd9d49143aae66d31d4d0bc0243f83"
     },
     {
       "path": "explanation/oral_header.tex",
@@ -965,8 +965,8 @@
     },
     {
       "path": "report_sources/oral_guide.md",
-      "bytes": 41364,
-      "sha256": "f954af6f7e0cd698eca2655852515d248f8b027ff6ca44816ae7d720044603bb"
+      "bytes": 41365,
+      "sha256": "147ba3e7abab8615ab3940b5e0bdc7336005e82044de75646e28113068d9280c"
     },
     {
       "path": "report_sources/results.md",
