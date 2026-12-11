@@ -1,0 +1,21 @@
+{
+  "archive": "compression_code_only.zip",
+  "bytes": 6164,
+  "sha256": "c155eab992ca855cadd2fe3821cf42dcc5f1a1874517025f40635f6e4f91ee56",
+  "source_commit": "de6cc6235945e11da7b552a537c215c6a87c8703",
+  "source_path": "archive/pruning/threshold_tools.py",
+  "source_sha256": "8ad448e7aa9c53f397c1a747db2283a52e468204f179bf31073bf60fdb0c5507",
+  "original_code_modified": false,
+  "files": [
+    {
+      "path": "threshold_tools.py",
+      "bytes": 15368,
+      "sha256": "8ad448e7aa9c53f397c1a747db2283a52e468204f179bf31073bf60fdb0c5507"
+    },
+    {
+      "path": "最初に読む.txt",
+      "bytes": 1443,
+      "sha256": "39594d85141e0bf2aa5f5a28f905bb800a3b32938d800f7cf1b4589a26a01096"
+    }
+  ]
+}
