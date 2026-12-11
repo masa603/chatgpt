@@ -1,10 +1,10 @@
 {
   "date_japan": "2026-12-11",
-  "source_commit": "33e9d1f3016ba64d3be0653b17da0abc29786a79",
-  "report_pages": 20,
+  "source_commit": "42fac486659dba2a87307c77f81ae6053e2dd88a",
+  "report_pages": 21,
   "oral_guide_pages": 39,
   "separate_code_and_data_archives": true,
-  "restored_project_files_checked": 1329,
+  "restored_project_files_checked": 1330,
   "original_capture_records": 10,
   "original_mse_count": 80,
   "original_rgb_components": 2160,
@@ -36,5 +36,13 @@
   "flowchart_branches_and_simple_arrows_checked": true,
   "scientific_source_files_unchanged": true,
   "CSR_and_COO_example_roundtrip_checked": true,
-  "current_bundle_all_included_file_hashes_verified": true
+  "current_bundle_all_included_file_hashes_verified": true,
+  "threshold_selection_logic_and_example_checked": true,
+  "threshold_selection_audited_H": [
+    40,
+    60,
+    80,
+    100
+  ],
+  "thresholds_changed": false
 }

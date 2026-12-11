@@ -66,6 +66,7 @@ def build():
         'row_weights':OLD/'source_snapshot/teacher_result_v10/data_weights.py',
         'threshold_selector':OLD/'source_snapshot/teacher_result_v10/select_compression.py',
         'threshold_finalizer':OLD/'source_snapshot/teacher_result_v10/finalize_compression.py',
+        'threshold_selection_trace':REPORT/'threshold_selection_trace.json',
         'capture_recorder':OLD/'source_snapshot/teacher_result_v10/record_fresh_capture.py',
         'comparison_scanner':OLD/'code/teacher_compare_v10/teacher_compare_v10.ino',
         'original_memory_probe':OLD/'code/memory_probe_v10/memory_probe_v10.ino',
@@ -121,6 +122,11 @@ mse+=static_cast<double>(error)*error/27.0;'''
     for line in mse_code.split(';'):
         if line.strip():assert tokens(line+';') in tokens(inference)
     changes=100*(float(stats[60,'CSR']['mean_mse'])/float(stats[60,'DENSE']['mean_mse'])-1)
+    threshold_trace=json.loads(paths['threshold_selection_trace'].read_text())
+    threshold_case=threshold_trace['conditions']['60']
+    threshold_example='\n'.join(
+        f"| {float(row['threshold']):.8f} | {int(row['csr_bytes']):,} | {mse_text(row['training9_mse'])} |"
+        for row in [threshold_case['previous_rejected'],threshold_case['selected']])
     substitutions={
         'H40_TIME_REDUCTION':f"{pair40['time_reduction_percent']:.2f}",
         'H40_RAM':f"{target_conditions[40,'DENSE']['static_ram_bytes']:,}",
@@ -141,6 +147,8 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'H60_FIRST':mse_text(reads[1,60,'DENSE']['mse_from_received_ppm']),
         'H60_SECOND':mse_text(reads[2,60,'DENSE']['mse_from_received_ppm']),
         'H60_MSE_CHANGE':f'{changes:.2f}',
+        'SELECTION_EXAMPLE_ORAL':threshold_example,
+        'H60_PRECEDING_FAILURES':str(threshold_case['preceding_checked_failures']),
         'TEACHER_RUNS':str(correction['corrected_reference']['runs_at_H']),
         'TEACHER_FAILS':str(correction['corrected_reference']['compile_fails_at_H']),
         'MEAN_TABLE':'\n'.join(f"| {h} | {mse_text(stats[h,'DENSE']['mean_mse'])} | {mse_text(stats[h,'CSR']['mean_mse'])} |" for h in selections),
@@ -217,6 +225,7 @@ mse+=static_cast<double>(error)*error/27.0;'''
         'version_labels_omitted_from_prose':True,'MSE_display':'TRUNCATE_THIRD_AND_LATER_DECIMALS',
         'code_excerpts_match_used_sources':True,'illustrative_values_labelled':True,
         'programs_commands_and_recording_workflow_covered':True,
+        'threshold_selection_reason_and_recorded_example_covered':True,
         'button_operation_confirmation':record['button_operation_confirmation'],
         'user_reported_button_operation_distinguished_from_archived_disabled_setting':True,
         'additional_H50_target_compile':h50['Arduino_target_compile'],

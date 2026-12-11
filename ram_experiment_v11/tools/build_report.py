@@ -74,6 +74,46 @@ def annotate(code):
     return annotated
 
 
+def audit_threshold_selection(selections):
+    """Explain the frozen selection from preserved records without selecting again."""
+    trace = {}
+    for hidden, summary in sorted(selections.items()):
+        path = OLD / f'source_snapshot/teacher_result_v10/selection/h{hidden}/candidates.csv'
+        candidates = read(path)
+        eligible = sorted((row for row in candidates if row['plan_eligible'] == 'True'),
+                          key=lambda row: (int(row['csr_bytes']), float(row['validation_mse']), float(row['threshold'])))
+        chosen = summary['selected']
+        position = next(i for i, row in enumerate(eligible)
+                        if float(row['threshold']) == chosen['threshold'])
+        checked = eligible[:position+1]
+        for i, row in enumerate(checked):
+            assert int(row['csr_bytes']) < int(row['dense_bytes'])
+            assert float(row['validation_mse']) <= summary['dense_validation_mse'] * 1.05
+            assert row['training9_mse'] not in ['', 'None']
+            assert (float(row['training9_mse']) <= 300) == (i == position)
+        assert all(row['training9_mse'] in ['', 'None'] for row in eligible[position+1:])
+        assert int(checked[-1]['csr_bytes']) == chosen['csr_bytes']
+        assert float(checked[-1]['training9_mse']) == chosen['training9_mse']
+        trace[hidden] = {
+            'source_path': str(path.relative_to(ROOT)), 'source_sha256': sha(path),
+            'candidate_count': len(candidates), 'capacity_and_validation_pass_count': len(eligible),
+            'training9_checked_count': len(checked), 'preceding_checked_failures': position,
+            'previous_rejected': checked[-2] if position else None,
+            'selected': chosen, 'selection_status': summary['selection_status'],
+        }
+    record = {'role': 'EXPLANATION_AND_AUDIT_OF_FROZEN_SELECTION;NO_RESELECTION',
+              'objective': 'Minimum numeric-array bytes subject to recorded validation and known-colour limits',
+              'order': ['csr_bytes', 'validation_mse', 'threshold'],
+              'conditions': trace, 'new_readings_or_new_training': False}
+    (OUT/'threshold_selection_trace.json').write_text(json.dumps(record, ensure_ascii=False, indent=2)+'\n')
+    case = trace[60]
+    example = []
+    for row, label in [(case['previous_rejected'], '不採用'), (case['selected'], '採用')]:
+        change = 100*(float(row['validation_mse'])/selections[60]['dense_validation_mse']-1)
+        example.append(f"| {float(row['threshold']):.8f} | {int(row['csr_bytes']):,} | {change:+.2f}% | {mse(row['training9_mse'])} | {label} |")
+    return record, '\n'.join(example), case['preceding_checked_failures']
+
+
 def plots(rows,device):
     plt.rcParams.update({'font.family':'Noto Sans CJK JP','font.size':12,
         'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
@@ -136,6 +176,7 @@ def build():
         assert abs(float(previous['mean_mse'])-float(row['mean_mse']))<1e-10
         assert abs(float(previous['sample_stddev_mse'])-float(row['sample_stddev_mse']))<1e-10
     selections={h:json.loads((OLD/f'source_snapshot/teacher_result_v10/selection/h{h}/summary.json').read_text()) for h in device}
+    selection_trace, selection_example, preceding_failures = audit_threshold_selection(selections)
     correction_path=HERE/'reference/instructor_correction.json'
     correction=json.loads(correction_path.read_text())
     assert sha(ROOT/correction['original_document'])==correction['original_document_sha256']
@@ -247,6 +288,7 @@ def build():
         'INSTRUCTOR_REFERENCE':"教授から指定された60次元の条件を実際にコンパイルして確認した．DenseはRAM上のヒープとスタックの領域重複によってリンクで失敗し，枝刈り＋CSRは成功した．",
         'SUMMARY':'\n'.join(f"| {r['H']} | {r['format']} | {mse(r['mean_mse'])} | {mse(r['sample_stddev_mse'])} | {mse(r['min_mse'])} | {mse(r['max_mse'])} | {r['reads_with_mse_le300']}/10 |" for r in stats),
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
+        'SELECTION_EXAMPLE':selection_example,'H60_PRECEDING_FAILURES':str(preceding_failures),
         'RAM_STATUS':'\n'.join(statuses),
         'OLD_TIMING':'\n'.join(f"| {h} | {float(d['dense_mean_us']):.3f} ± {float(d['dense_group_sample_stddev_us']):.4f} | {float(d['csr_mean_us']):.3f} ± {float(d['csr_group_sample_stddev_us']):.4f} | {-float(d['csr_time_change_percent']):.2f}% |" for h,d in device.items()),
     }
@@ -291,6 +333,7 @@ def build():
         'all17_equations_explained_in_prose':explained,
         'introduction_and_ending_have_no_subsections':True,
         'experiment_workflow_and_training_data_figures':method_figures,
+        'threshold_selection_explanation_audit':selection_trace,
         'discussion_located_with_results':True,
         'program_and_recording_workflow_explained':True,
         'compiler_static_RAM_totals_available':True,'runtime_RAM_peak_measured':False,'RAM_device_timing_measured':True,
