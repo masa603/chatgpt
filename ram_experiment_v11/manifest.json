@@ -1374,6 +1374,11 @@
       "sha256": "4e418bf86cbbe13f3e0fb17d3d4592544780b587442cb911af1a3405837f0b9b"
     },
     {
+      "path": "tools/package_measurement_records.py",
+      "bytes": 12064,
+      "sha256": "87a3d992d5d5d896cda96448617726e719dbd18280133cb9788f2b67dedbbe3f"
+    },
+    {
       "path": "tools/package_timing_ready.py",
       "bytes": 5359,
       "sha256": "b0e1f483f25bada321d82eec8b75b79d0729126b0d9c5ba21ceb007ee2768b3d"

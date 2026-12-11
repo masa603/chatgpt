@@ -11,6 +11,7 @@
 | 提出用レポート | [PDF](final_delivery/report.pdf) ／ [編集用Word](final_delivery/report.docx) |
 | 口頭説明の練習 | [口頭説明PDF](final_delivery/oral_guide.pdf) |
 | 一式を保存 | [保存用ZIP](final_delivery/submission_bundle.zip) |
+| 元ログ・CSV・全PPM画像を保存 | [測定記録とPPMのZIP](final_delivery/measurement_records/measurement_records_and_ppm.zip) |
 | コードだけ保存 | [code.zip](final_delivery/code.zip) |
 | 学習データ・元ログを保存 | [data.zip](final_delivery/data.zip) |
 | 配布資料の指定との対応 | [確認表](final_delivery/requirements_check.md) |
