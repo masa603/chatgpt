@@ -9,23 +9,24 @@ import re
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.transforms import Bbox
 import numpy as np
 
 
-def _box(ax, x, y, width, height, title, detail, color='#edf3fa'):
-    ax.add_patch(FancyBboxPatch(
-        (x, y), width, height, boxstyle='round,pad=0.008,rounding_size=0.012',
-        facecolor=color, edgecolor='#43566b', linewidth=1.2))
-    ax.text(x + width / 2, y + height * .67, title,
-            ha='center', va='center', fontsize=16, fontweight='bold')
+def _box(ax, x, y, width, height, title, detail, color='white'):
+    ax.add_patch(Rectangle((x, y), width, height,
+                           facecolor='white', edgecolor='black', linewidth=.9))
+    ax.text(x + width / 2, y + height * .66, title,
+            ha='center', va='center', fontsize=13.5)
     ax.text(x + width / 2, y + height * .27, detail,
-            ha='center', va='center', fontsize=12.5, linespacing=1.3)
+            ha='center', va='center', fontsize=11.5, linespacing=1.25)
 
 
 def _arrow(ax, start, end):
-    ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>',
-                               mutation_scale=17, linewidth=1.35, color='#43566b'))
+    ax.add_patch(FancyArrowPatch(start, end, arrowstyle='->',
+                               mutation_scale=11, linewidth=.9, color='black',
+                               shrinkA=0, shrinkB=0))
 
 
 def _save(fig, output, name):
@@ -36,39 +37,111 @@ def _save(fig, output, name):
 
 
 def _flow(output, physical):
-    measured_count=sum(c['H'] in [40,60,80,100] for c in physical['completed_conditions'])
-    fig, ax = plt.subplots(figsize=(10.8, 7.5))
-    fig.subplots_adjust(left=.015, right=.985, bottom=.01, top=.995)
+    measured_count = sum(c['H'] in [40,60,80,100] for c in physical['completed_conditions'])
+    fig, ax = plt.subplots(figsize=(10.5, 8.0))
+    fig.subplots_adjust(left=.01, right=.99, bottom=.01, top=.99)
     ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis('off')
-    stages = [
-        (.855, '学習データ135行でモデルを学習',
-         '3×3由来111行＋6×4由来24行　／　H＝40・60・80・100'),
-        (.705, '枝刈り閾値を選択し，8条件を固定',
-         '検証128入力＋学習内9入力　／　Denseと枝刈り＋CSR'),
-        (.555, '紙の3×3チャートを10回読み取り，記録を保存',
-         '9色×10回＝90入力　／　全8条件のRGB・MSEを実機で保存'),
-        (.405, '固定モデルを変更可能なRAM配列へ出力',
-         '同じ重み・バイアス・閾値を使用'),
+    _box(ax, .08, .865, .84, .11, '135行の学習データでモデルを学習',
+         '隠れ層の次元H＝40・60・80・100')
+    _box(ax, .08, .705, .84, .11, '枝刈り閾値を選択し，モデルと閾値を固定',
+         'Denseと枝刈り＋CSRの8条件')
+    _arrow(ax, (.5, .865), (.5, .815))
+    centers = [.255, .745]
+    ax.plot([.5, .5], [.705, .68], color='black', linewidth=.9)
+    ax.plot(centers, [.68, .68], color='black', linewidth=.9)
+    left = [
+        ('黒白校正と9色読取を10回実施', '同じ読取入力を8条件へ与える'),
+        ('実機の出力RGB・MSEを保存', '9入力×10回　8条件の結果'),
+        ('10回のMSEを集計し，PCで照合', '計80個のMSEで精度を比較'),
     ]
-    for y, title, detail in stages:
-        _box(ax, .055, y, .89, .105, title, detail)
-    for upper, lower in zip(stages, stages[1:]):
-        _arrow(ax, (.5, upper[0] - .009), (.5, lower[0] + .114))
-    _box(ax, .025, .18, .445, .145, '実機MSEの集計・PC照合',
-         '実機で保存した80MSEを集計\nPC再計算で元の出力との一致を確認', '#edf6f0')
-    _box(ax, .53, .18, .445, .145, '必要RAM・ビルド・実機計時',
-         f'全8条件のビルドとモデル配列容量を確認\n保存9入力で{measured_count}条件を実機計時', '#edf6f0')
-    for x in [.2475, .7525]:
-        ax.plot([.5, x], [.367, .367], color='#43566b', linewidth=1.35)
-        _arrow(ax, (x, .367), (x, .334))
-    ax.plot([.5, .5], [.395, .367], color='#43566b', linewidth=1.35)
-    _box(ax, .055, .015, .89, .105, '容量削減・補正精度・推論時間を比較して考察',
-         f'精度は全8条件の実機読取値　／　推論時間は取得済み{measured_count}条件', '#fff5e9')
-    for x in [.2475, .7525]:
-        ax.plot([x, x], [.171, .146], color='#43566b', linewidth=1.35)
-    ax.plot([.2475, .7525], [.146, .146], color='#43566b', linewidth=1.35)
-    _arrow(ax, (.5, .146), (.5, .129))
+    right = [
+        ('固定モデルをRAM配列へ出力', '重み・バイアス・閾値を維持'),
+        ('8条件をボード向けにビルド', '配列容量・静的RAM・成否を確認'),
+        (f'成功した{measured_count}条件を実機で計時', '保存9入力　100推論×5組'),
+    ]
+    for x, items in [(.03, left), (.52, right)]:
+        center = x + .225
+        for y, (title, detail) in zip([.515, .335, .155], items):
+            _box(ax, x, y, .45, .12, title, detail)
+        _arrow(ax, (center, .68), (center, .635))
+        _arrow(ax, (center, .515), (center, .455))
+        _arrow(ax, (center, .335), (center, .275))
+        ax.plot([center, center], [.155, .125], color='black', linewidth=.9)
+    ax.plot(centers, [.125, .125], color='black', linewidth=.9)
+    _arrow(ax, (.5, .125), (.5, .105))
+    _box(ax, .08, .015, .84, .09, '容量・精度・推論時間の関係を考察',
+         '50次元Denseは主比較とは別の追加確認として集計')
     _save(fig, output, 'experiment_flow')
+
+
+def _comparison(output):
+    fig, ax = plt.subplots(figsize=(10.5, 2.4))
+    fig.subplots_adjust(left=.01, right=.99, bottom=.03, top=.97)
+    ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis('off')
+    stages = [(.02, '同じ正規化入力', 'RGBの3成分'),
+              (.365, '2方式で推論', 'Dense／枝刈り＋CSR'),
+              (.71, '同じ指標で比較', '精度・モデル容量・時間')]
+    for x, title, detail in stages:
+        _box(ax, x, .25, .27, .50, title, detail)
+    _arrow(ax, (.29, .5), (.365, .5))
+    _arrow(ax, (.635, .5), (.71, .5))
+    _save(fig, output, 'comparison_flow')
+
+
+def _storage_formats(output):
+    # An illustrative matrix only; no model weights or measurements are changed.
+    before = np.array([[.03, .5, -.02], [-.2, .01, .1]])
+    after = np.where(np.abs(before) < .05, 0, before)
+    values = after[after != 0]
+    row_ind, col_ind = np.nonzero(after)
+    row_ptr = np.r_[0, np.cumsum(np.count_nonzero(after, axis=1))]
+    restored_csr = np.zeros_like(after)
+    for row in range(len(after)):
+        start, end = row_ptr[row:row+2]
+        restored_csr[row, col_ind[start:end]] = values[start:end]
+    restored_coo = np.zeros_like(after)
+    restored_coo[row_ind, col_ind] = values
+    assert np.array_equal(restored_csr, after) and np.array_equal(restored_coo, after)
+    assert list(row_ptr) == [0, 1, 3] and list(row_ind) == [0, 1, 1]
+    fig, ax = plt.subplots(figsize=(10.5, 5.6))
+    fig.subplots_adjust(left=.01, right=.99, bottom=.01, top=.99)
+    ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis('off')
+    for x, matrix, title in [(.10, before, '枝刈り前'), (.62, after, '枝刈り後')]:
+        ax.text(x+.14, .96, title, ha='center', va='center', fontsize=14)
+        for row in range(2):
+            ax.text(x-.025, .80-row*.105, f'行{row}', ha='right', va='center', fontsize=11)
+            for col in range(3):
+                if row == 0: ax.text(x+.045+col*.095, .89, f'列{col}', ha='center', fontsize=11)
+                ax.add_patch(Rectangle((x+col*.095, .755-row*.105), .09, .09,
+                                       facecolor='white', edgecolor='black', linewidth=.8))
+                ax.text(x+.045+col*.095, .80-row*.105, f'{matrix[row,col]:g}',
+                        ha='center', va='center', fontsize=13)
+    _arrow(ax, (.41, .75), (.57, .75))
+    ax.text(.49, .84, '|w| < 0.05 を0にする', ha='center', fontsize=11)
+    ax.text(.5, .58, '同じ枝刈り後の行列を表す2つの格納形式', ha='center', fontsize=13)
+    for x, title, lines in [
+        (.03, 'CSR（本実装）', [
+            'values   = [ 0.5, -0.2, 0.1 ]',
+            'col_idx  = [   1,    0,   2 ]',
+            'row_ptr  = [   0,    1,   3 ]',
+            '行の開始位置と終端を保存']),
+        (.52, 'COO（比較用）', [
+            'values   = [ 0.5, -0.2, 0.1 ]',
+            'col_ind  = [   1,    0,   2 ]',
+            'row_ind  = [   0,    1,   1 ]',
+            '各非ゼロ値の行番号を保存'])]:
+        ax.add_patch(Rectangle((x, .045), .45, .465, facecolor='white', edgecolor='black', linewidth=.9))
+        ax.text(x+.225, .465, title, ha='center', va='center', fontsize=14)
+        for y, text in zip([.375, .295, .215, .11], lines):
+            ax.text(x+.025, y, text, ha='left', va='center', fontsize=12,
+                    fontfamily='DejaVu Sans Mono' if '=' in text else 'Noto Sans CJK JP')
+    # The pruning topic in the A5 guide uses only the matrix comparison;
+    # the following topic explains both complete storage representations.
+    bounds = Bbox.from_bounds(0, 5.6 * .60, 10.5, 5.6 * .40)
+    fig.savefig(output / 'theory_pruning_only.png', dpi=240, facecolor='white', bbox_inches=bounds)
+    fig.savefig(output / 'theory_pruning_only.pdf', facecolor='white', bbox_inches=bounds,
+                metadata={'CreationDate': None, 'ModDate': None})
+    _save(fig, output, 'theory_pruning_csr')
 
 
 def _training_charts(rows):
@@ -133,6 +206,8 @@ def create_method_figures(training_csv, output, root, physical):
     plt.rcParams.update({'font.family': 'Noto Sans CJK JP', 'pdf.fonttype': 42})
     assert any(p['H']==40 for p in physical['valid_same_environment_pairs'])
     _flow(output, physical)
+    _comparison(output)
+    _storage_formats(output)
     _training(output, charts)
     record = {
         'source': str(training_csv.relative_to(root)),
@@ -140,7 +215,11 @@ def create_method_figures(training_csv, output, root, physical):
         'training_rows': len(rows), 'charts': charts,
         'chart_role': 'TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV',
         'new_sensor_capture': False,
-        'workflow': 'TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_RECEIVED_DEVICE_TIMING',
+        'workflow': 'TRAIN;SELECT_AND_FREEZE;BRANCH_PHYSICAL10_AND_RAM_EXPORT_BUILD_TIMING;COMPARE',
+        'storage_format_definitions': {'CSR': 'values,column indices,row start pointers and terminal',
+                                       'COO': 'values,column indices,row index per value'},
+        'illustrative_CSR_row_ptr': [0, 1, 3], 'illustrative_COO_row_ind': [0, 1, 1],
+        'flow_style': 'BLACK_WHITE_RECTANGLES_ORTHOGONAL_CONNECTORS_OPEN_ARROWHEADS',
         'device_timing_conditions':[c for c in physical['completed_conditions'] if c['H'] in [40,60,80,100]],
         'additional_H50_device_timing_conditions':[c for c in physical['completed_conditions'] if c['H']==50],
     }

@@ -195,7 +195,22 @@
   },
   "chart_role": "TEACHER_RGB_VALUES_RECONSTRUCTED_FROM_USED_TRAINING_CSV",
   "new_sensor_capture": false,
-  "workflow": "TRAIN;SELECT_AND_FREEZE;PHYSICAL10;EXPORT_RAM;PC_REPLAY_AND_TARGET_BUILDS_AND_RECEIVED_DEVICE_TIMING",
+  "workflow": "TRAIN;SELECT_AND_FREEZE;BRANCH_PHYSICAL10_AND_RAM_EXPORT_BUILD_TIMING;COMPARE",
+  "storage_format_definitions": {
+    "CSR": "values,column indices,row start pointers and terminal",
+    "COO": "values,column indices,row index per value"
+  },
+  "illustrative_CSR_row_ptr": [
+    0,
+    1,
+    3
+  ],
+  "illustrative_COO_row_ind": [
+    0,
+    1,
+    1
+  ],
+  "flow_style": "BLACK_WHITE_RECTANGLES_ORTHOGONAL_CONNECTORS_OPEN_ARROWHEADS",
   "device_timing_conditions": [
     {
       "H": 40,

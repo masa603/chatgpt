@@ -1,11 +1,11 @@
 {
-  "date_japan": "2026-12-10",
+  "date_japan": "2026-12-11",
   "role": "ORAL_EXPLANATION_OF_CURRENT_REPORT",
   "pages": 39,
   "topics": 38,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "a3a83aa82a248a047d4e89c3a4b5233d560e41ab46fae5f73029123bb9bfc7ce",
-  "source_report_md_sha256": "60348a5d758cdcf269a6f6883c0b7242577451f967c78b9da5da88c9ee024d3f",
+  "source_report_pdf_sha256": "47333603e69f170f1c6f06baab3d9d74b94df324686b7da585583adb984297b8",
+  "source_report_md_sha256": "a37fcdae83fffd543793a11171c8f37d9761baf8fb33e1adfe3b24a6c3b7bc42",
   "equations_covered": [
     1,
     2,
@@ -235,12 +235,12 @@
     "record_directory": "2026-12-09/h50_dense/run_01"
   },
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "a3a83aa82a248a047d4e89c3a4b5233d560e41ab46fae5f73029123bb9bfc7ce",
-    "ram_experiment_v11/report/report.md": "60348a5d758cdcf269a6f6883c0b7242577451f967c78b9da5da88c9ee024d3f",
-    "ram_experiment_v11/report/report.docx": "b195b0d472c846e322e1edd84e2a56a13d77dcec7c566b7209149edf9ab8920e",
-    "ram_experiment_v11/report/report.tex": "3142e4e2eacca136345d68b5961d07cde2315396d505dd8b77507e50e64c98b8",
+    "ram_experiment_v11/report/report.pdf": "47333603e69f170f1c6f06baab3d9d74b94df324686b7da585583adb984297b8",
+    "ram_experiment_v11/report/report.md": "a37fcdae83fffd543793a11171c8f37d9761baf8fb33e1adfe3b24a6c3b7bc42",
+    "ram_experiment_v11/report/report.docx": "8e95ea6d490d2c1684961e7906409d7b4364629970b9ca360d2e582aadaaf3d7",
+    "ram_experiment_v11/report/report.tex": "0611e40e8b14691344fc8ff6cfb8f9dae62af5acf93a8c68be1c3be32a67ff91",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
-    "ram_experiment_v11/report/verification.json": "f0b882ca2a9b0af10094fe174b3a555ca4788d26981245436994285b44b3c0d1",
+    "ram_experiment_v11/report/verification.json": "7d276fa2cac5808ea30799693e4c073b1256fa07da082fa5c5ef5e5a47f35846",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",

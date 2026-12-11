@@ -1,10 +1,10 @@
 {
-  "date_japan": "2026-12-10",
-  "source_commit": "10c80e1151b417da6d6fcdec36a18099de3985fd",
+  "date_japan": "2026-12-11",
+  "source_commit": "33e9d1f3016ba64d3be0653b17da0abc29786a79",
   "report_pages": 20,
   "oral_guide_pages": 39,
   "separate_code_and_data_archives": true,
-  "restored_project_files_checked": 1323,
+  "restored_project_files_checked": 1329,
   "original_capture_records": 10,
   "original_mse_count": 80,
   "original_rgb_components": 2160,
@@ -29,5 +29,12 @@
   "archived_button_disabled_source_preserved": true,
   "button_source_discrepancy_disclosed_in_report_and_oral_guide": true,
   "program_and_recording_workflow_expanded": true,
-  "last_numerical_regression_date_japan": "2026-12-09"
+  "last_numerical_regression_date_japan": "2026-12-09",
+  "CSR_and_COO_definitions_checked": true,
+  "hidden_dimension_H_defined": true,
+  "RAM_and_SRAM_relationship_explained": true,
+  "flowchart_branches_and_simple_arrows_checked": true,
+  "scientific_source_files_unchanged": true,
+  "CSR_and_COO_example_roundtrip_checked": true,
+  "current_bundle_all_included_file_hashes_verified": true
 }
