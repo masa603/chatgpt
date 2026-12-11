@@ -9,7 +9,7 @@ import re
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, Rectangle, Ellipse
 from matplotlib.transforms import Bbox
 import numpy as np
 
@@ -86,6 +86,44 @@ def _comparison(output):
     _arrow(ax, (.29, .5), (.365, .5))
     _arrow(ax, (.635, .5), (.71, .5))
     _save(fig, output, 'comparison_flow')
+
+
+def _network(output):
+    fig, ax = plt.subplots(figsize=(10.5, 4.5))
+    fig.subplots_adjust(left=.01, right=.99, bottom=.02, top=.99)
+    ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis('off')
+    xs = [.065, .355, .645, .935]
+    groups = [(['R', 'G', 'B'], [.78, .61, .44]),
+              (['h1[0]', 'h1[H-1]'], [.78, .44]),
+              (['h2[0]', 'h2[H-1]'], [.78, .44]),
+              (["R'", "G'", "B'"], [.78, .61, .44])]
+    for i in range(3):
+        for y1 in groups[i][1]:
+            for y2 in groups[i+1][1]:
+                ax.plot([xs[i]+.055, xs[i+1]-.055], [y1, y2], color='.65', linewidth=.75)
+    titles = ['入力層\n3次元', '隠れ層1\nH次元', '隠れ層2\nH次元', '出力層\n3次元']
+    for i, (labels, ys) in enumerate(groups):
+        ax.text(xs[i], .935, titles[i], ha='center', va='center', fontsize=13)
+        for label, y in zip(labels, ys):
+            ax.add_patch(Ellipse((xs[i], y), .11, .105, facecolor='white', edgecolor='black', linewidth=.9))
+            ax.text(xs[i], y, label, ha='center', va='center', fontsize=10.5)
+        if i in [1, 2]:
+            ax.text(xs[i], .61, r'$\vdots$', ha='center', va='center', fontsize=18)
+    ax.plot([.01, .99], [.345, .345], color='.4', linewidth=.7)
+    ax.text(.01, .315, '隠れ層のニューロン1個の計算', ha='left', va='center', fontsize=12)
+    for label, weight, y in [('R', 'wR', .23), ('G', 'wG', .14), ('B', 'wB', .05)]:
+        ax.text(.035, y, label, ha='center', va='center', fontsize=12)
+        ax.add_patch(Rectangle((.10, y-.033), .15, .066, facecolor='white', edgecolor='black', linewidth=.8))
+        ax.text(.175, y, '× '+weight, ha='center', va='center', fontsize=11)
+        _arrow(ax, (.055, y), (.10, y))
+        ax.plot([.25, .39], [y, .14], color='.45', linewidth=.8)
+    for x, width, label in [(.40, .22, '積の合計＋b'), (.73, .18, 'ReLU')]:
+        ax.add_patch(Rectangle((x, .09), width, .10, facecolor='white', edgecolor='black', linewidth=.9))
+        ax.text(x+width/2, .14, label, ha='center', va='center', fontsize=12)
+    _arrow(ax, (.62, .14), (.73, .14))
+    _arrow(ax, (.91, .14), (.99, .14))
+    ax.text(.82, .035, '負なら0　それ以外はそのまま', ha='center', va='center', fontsize=10.5)
+    _save(fig, output, 'theory_network')
 
 
 def _storage_formats(output):
@@ -207,6 +245,7 @@ def create_method_figures(training_csv, output, root, physical):
     assert any(p['H']==40 for p in physical['valid_same_environment_pairs'])
     _flow(output, physical)
     _comparison(output)
+    _network(output)
     _storage_formats(output)
     _training(output, charts)
     record = {
@@ -220,6 +259,7 @@ def create_method_figures(training_csv, output, root, physical):
                                        'COO': 'values,column indices,row index per value'},
         'illustrative_CSR_row_ptr': [0, 1, 3], 'illustrative_COO_row_ind': [0, 1, 1],
         'flow_style': 'BLACK_WHITE_RECTANGLES_ORTHOGONAL_CONNECTORS_OPEN_ARROWHEADS',
+        'network_layer_dimensions': [3, 'H', 'H', 3], 'hidden_layer_count': 2,
         'device_timing_conditions':[c for c in physical['completed_conditions'] if c['H'] in [40,60,80,100]],
         'additional_H50_device_timing_conditions':[c for c in physical['completed_conditions'] if c['H']==50],
     }

@@ -4,8 +4,8 @@
   "pages": 39,
   "topics": 38,
   "format": "A5,14pt body,10pt code,one topic per page",
-  "source_report_pdf_sha256": "aeb5bcf017a4b924fcfadef3fed28220177233ad943a42b79b1bb1d7234cff84",
-  "source_report_md_sha256": "ce726fd47cbae906c9b4e39f0812249c23e042dada9988a05bd9772a68c5329b",
+  "source_report_pdf_sha256": "56b5da2304e150dfaafd34ceea99101632041e5eaa099afcc4939dc240b74ef5",
+  "source_report_md_sha256": "880bf3ebb41e60732ef433f75f267ef0fb1b1524af6fe91867548aaa6e002a44",
   "equations_covered": [
     1,
     2,
@@ -236,12 +236,12 @@
     "record_directory": "2026-12-09/h50_dense/run_01"
   },
   "protected_report_code_and_measurements_unchanged": {
-    "ram_experiment_v11/report/report.pdf": "aeb5bcf017a4b924fcfadef3fed28220177233ad943a42b79b1bb1d7234cff84",
-    "ram_experiment_v11/report/report.md": "ce726fd47cbae906c9b4e39f0812249c23e042dada9988a05bd9772a68c5329b",
-    "ram_experiment_v11/report/report.docx": "3271bea4b47b6b557fc79a3c52bb67c9ab4a1abca254f0141a666a8ba065afdb",
-    "ram_experiment_v11/report/report.tex": "01d170f9ce8b9a9bfb5b161620c12270e3ce84253e242eaa8abd7f6346cc93c5",
+    "ram_experiment_v11/report/report.pdf": "56b5da2304e150dfaafd34ceea99101632041e5eaa099afcc4939dc240b74ef5",
+    "ram_experiment_v11/report/report.md": "880bf3ebb41e60732ef433f75f267ef0fb1b1524af6fe91867548aaa6e002a44",
+    "ram_experiment_v11/report/report.docx": "39ee89410bfb7fa0cdd69661a9fa9378e4d7215efdde8f12ec1b77d2f594c114",
+    "ram_experiment_v11/report/report.tex": "f8f4d7b164fffac68a3bd83f7cd3e8fd320b6342e3a5ed7b4ec7b02a993be305",
     "ram_experiment_v11/report/equations.json": "5de16ade1d7f33a0f9acbb9ff12ba885605e624a54744898ce60a50b035d9e48",
-    "ram_experiment_v11/report/verification.json": "4fcd5b7006db48ac74300a33a628d6e9e0a89d12305380399e988f60402de4ca",
+    "ram_experiment_v11/report/verification.json": "3757f34558b88f7a8ddc7e70925aed9bb2a29a9136bbe72bb0d3269895216e1c",
     "ram_experiment_v11/pc_replay_mse_all80.csv": "39e90eaef43f47d86b29994396f6657396b05dc63754c5bd5c8576a53b2e853b",
     "ram_experiment_v11/pc_replay_mse_summary.csv": "9eb6700de86f0779b0a0fa7085f90c9f3a82e944bb288f3f4e99daec8284b7b4",
     "ram_experiment_v11/host_verification.json": "b737a1b6b69397d01b7d6a300eca9fc6ee69caf44fc4b453a984f0fcd2b61b97",

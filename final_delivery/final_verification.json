@@ -1,10 +1,10 @@
 {
   "date_japan": "2026-12-11",
-  "source_commit": "42fac486659dba2a87307c77f81ae6053e2dd88a",
+  "source_commit": "aa21bc2421d61fba51e57cd139ca0cb26b646a69",
   "report_pages": 21,
   "oral_guide_pages": 39,
   "separate_code_and_data_archives": true,
-  "restored_project_files_checked": 1330,
+  "restored_project_files_checked": 1332,
   "original_capture_records": 10,
   "original_mse_count": 80,
   "original_rgb_components": 2160,
@@ -44,5 +44,13 @@
     80,
     100
   ],
-  "thresholds_changed": false
+  "thresholds_changed": false,
+  "record_recalculation_review_date_japan": "2026-12-11",
+  "record_recalculation_report": "ram_experiment_v11/report/review_checks.json",
+  "evaluation_program_storage_scopes_distinguished": true,
+  "circuit_image_single_button_difference_disclosed": true,
+  "memory_units_disambiguated": true,
+  "network_H_labels_clarified": true,
+  "display_truncation_difference_explained": true,
+  "comprehensive_report_review_completed": true
 }

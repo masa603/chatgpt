@@ -1,0 +1,52 @@
+{
+  "scope": "REVIEW_OF_PRESERVED_RECORDS_AND_REPORT;NO_NEW_MEASUREMENTS_OR_TRAINING",
+  "physical_captures": 10,
+  "MSEs_recalculated_from_received_PPM": 80,
+  "RGB_components": 2160,
+  "calibration_ranges_positive_in_all10": true,
+  "MSE_means_SD_min_max_and_goal_counts_match": true,
+  "dense_CSR_bytes_and_reconstruction_match": [
+    {
+      "H": 40,
+      "dense_bytes": 7692,
+      "csr_bytes": 2854
+    },
+    {
+      "H": 60,
+      "dense_bytes": 16332,
+      "csr_bytes": 6449
+    },
+    {
+      "H": 80,
+      "dense_bytes": 28172,
+      "csr_bytes": 9229
+    },
+    {
+      "H": 100,
+      "dense_bytes": 43212,
+      "csr_bytes": 13094
+    }
+  ],
+  "training_rows": 135,
+  "training_chart_counts": {
+    "train_3x3": 111,
+    "train_6x4": 24
+  },
+  "all_3x3_training_targets_match_teacher_reference": true,
+  "validation_read_counts": {
+    "1": 64,
+    "2": 64
+  },
+  "validation_zero_input_counts": {
+    "2": 6
+  },
+  "actual_timing_runs_checked": 6,
+  "same_environment_timing_pairs": [
+    40
+  ],
+  "circuit_image_preserved": true,
+  "circuit_buttons_drawn": 1,
+  "user_reported_buttons": 2,
+  "measurement_source_settings_verified": false,
+  "status": "PASS_WITH_DISCLOSED_PROVENANCE_LIMITS"
+}

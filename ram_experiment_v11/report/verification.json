@@ -1185,6 +1185,13 @@
       1
     ],
     "flow_style": "BLACK_WHITE_RECTANGLES_ORTHOGONAL_CONNECTORS_OPEN_ARROWHEADS",
+    "network_layer_dimensions": [
+      3,
+      "H",
+      "H",
+      3
+    ],
+    "hidden_layer_count": 2,
     "device_timing_conditions": [
       {
         "H": 40,
