@@ -978,13 +978,18 @@
     "captions_and_cover_keep_center_alignment": true
   },
   "section_first_paragraph_indented": true,
+  "all_tables_numbered_and_captioned": true,
+  "table_count": 15,
+  "table_numbering_record": "tables.json",
   "appendix_tables_numbered": [
-    6,
-    7,
-    8,
-    9
+    12,
+    13,
+    14,
+    15
   ],
   "table6_used_in_results_discussion": true,
+  "reference_timing_table_number": 12,
+  "reference_timing_table_used_in_results_discussion": true,
   "introduction_and_ending_have_no_subsections": true,
   "experiment_workflow_and_training_data_figures": {
     "source": "experiment_report_v10/data/training135.csv",

@@ -1,8 +1,28 @@
 """Indent report prose in Word while keeping captions, code and table cells aligned."""
 
+import re
+
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt
+
+
+def check_numbered_tables(markdown):
+    """Reject a report containing an untitled table or inconsistent table numbers."""
+    pattern = r'(?m)^\|[^\n]*\n\|[ :|\-]+\n(?:\|[^\n]*(?:\n|$))+'
+    tables = []
+    for match in re.finditer(pattern, markdown):
+        preceding_line = markdown[:match.start()].rstrip().splitlines()[-1]
+        caption = re.fullmatch(r'表(\d+)　(.+)', preceding_line)
+        assert caption, f'Table without a numbered caption: {match[0].splitlines()[0]}'
+        tables.append({'number': int(caption[1]), 'caption': caption[2],
+                       'header': match[0].splitlines()[0]})
+    assert [table['number'] for table in tables] == list(range(1, len(tables) + 1))
+    captions = re.findall(r'(?m)^表\d+　.+$', markdown)
+    assert len(captions) == len(tables)
+    references = re.findall(r'表\d+(?:[・〜～](?:表)?\d+)*', markdown)
+    assert all(1 <= int(n) <= len(tables) for ref in references for n in re.findall(r'\d+', ref))
+    return tables
 
 
 def finish_paragraph_indents(path):

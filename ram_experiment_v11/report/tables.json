@@ -1,0 +1,80 @@
+{
+  "count": 15,
+  "tables": [
+    {
+      "number": 1,
+      "caption": "CSRとCOOが保存する情報の比較",
+      "header": "| 形式 | 非ゼロ値 | 列の情報 | 行の情報 |"
+    },
+    {
+      "number": 2,
+      "caption": "CSRモデル配列の容量の内訳",
+      "header": "| H | 非ゼロ重み | 列番号 | 行位置 | バイアス | 合計byte |"
+    },
+    {
+      "number": 3,
+      "caption": "使用データと評価操作",
+      "header": "| 用途 | データ・操作 |"
+    },
+    {
+      "number": 4,
+      "caption": "装置と実行環境",
+      "header": "| 項目 | 条件 |"
+    },
+    {
+      "number": 5,
+      "caption": "60次元の枝刈り閾値候補と採否",
+      "header": "| 閾値の候補 | 配列容量 byte | 検証MSE増加率 | 学習内9入力MSE | 判定 |"
+    },
+    {
+      "number": 6,
+      "caption": "採用閾値における検証入力と学習内9入力のMSE",
+      "header": "| H | 検証Dense MSE | 検証CSR MSE | 変化率 | 学習内9入力CSR MSE |"
+    },
+    {
+      "number": 7,
+      "caption": "実機の色読取10回分のMSE",
+      "header": "| H | 方式 | 平均MSE | 標本SD | 最小 | 最大 | 300以下の回数 |"
+    },
+    {
+      "number": 8,
+      "caption": "同じ入力回におけるCSR−Denseの差",
+      "header": "| H | 平均差 | 差の標本SD | 平均MSEの相対増加 |"
+    },
+    {
+      "number": 9,
+      "caption": "枝刈り閾値とモデル配列の論理RAM容量",
+      "header": "| H | 閾値 | NNZ | 疎性 | Dense byte | CSR byte | 削減率 |"
+    },
+    {
+      "number": 10,
+      "caption": "UNO R4 WiFi向けビルドの確認状況",
+      "header": "| H | 方式 | モデル配列 byte | 静的RAM byte | ビルド結果 |"
+    },
+    {
+      "number": 11,
+      "caption": "RAM配列を用いた実機推論時間（µs/推論）",
+      "header": "| H | Dense 平均±SD | CSR 平均±SD | 時間短縮率 |"
+    },
+    {
+      "number": 12,
+      "caption": "読取専用配列を用いた実機推論時間の参考値（µs/推論）",
+      "header": "| H | Dense 平均±SD | CSR 平均±SD | 時間短縮率 |"
+    },
+    {
+      "number": 13,
+      "caption": "実機読取10回分のDense MSE",
+      "header": "| 回 | H40 | H60 | H80 | H100 |"
+    },
+    {
+      "number": 14,
+      "caption": "実機読取10回分の枝刈り＋CSR MSE",
+      "header": "| 回 | H40 | H60 | H80 | H100 |"
+    },
+    {
+      "number": 15,
+      "caption": "学習135行と3×3学習111行の重みなしMSE",
+      "header": "| H | 学習135行のMSE | うち3×3の111行のMSE |"
+    }
+  ]
+}

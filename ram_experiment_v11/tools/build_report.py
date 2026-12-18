@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from report_figures import create_method_figures
-from report_document_layout import finish_paragraph_indents
+from report_document_layout import finish_paragraph_indents,check_numbered_tables
 from device_results import load_device_results,timing_condition_text,timing_table_rows,unpaired_timing_note
 
 HERE=Path(__file__).resolve().parents[1]
@@ -237,11 +237,11 @@ def build():
     appendix=appendix.replace('使用コード・集計CSV・元ログと再計算手順は同梱READMEに，各ファイルのSHA-256（256-bit Secure Hash Algorithm）は `manifest.json` に示す．',
         '使用コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit Secure Hash Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは採取時の記録として保持した．')
     appendix=appendix.replace('## 実機読取10回分のDense MSE\n\n',
-        '## 実機読取10回分のDense MSE\n\n各回のDenseのMSEを表7に示す．\n\n表7　実機読取10回分のDense MSE\n\n')
+        '## 実機読取10回分のDense MSE\n\n各回のDenseのMSEを表13に示す．\n\n表13　実機読取10回分のDense MSE\n\n')
     appendix=appendix.replace('## 実機読取10回分の枝刈り＋CSR MSE\n\n',
-        '## 実機読取10回分の枝刈り＋CSR MSE\n\n各回の枝刈り＋CSRのMSEを表8に示す．\n\n表8　実機読取10回分の枝刈り＋CSR MSE\n\n')
+        '## 実機読取10回分の枝刈り＋CSR MSE\n\n各回の枝刈り＋CSRのMSEを表14に示す．\n\n表14　実機読取10回分の枝刈り＋CSR MSE\n\n')
     appendix=appendix.replace('全行の重要度を等しくしたMSEを示す．学習損失や新規10回のMSEとは異なる．',
-        '表9に，全行の重要度を等しくした学習入力のMSEを示す．学習損失や新規10回のMSEとは異なる．\n\n表9　学習135行と3×3学習111行の重みなしMSE')
+        '表15に，全行の重要度を等しくした学習入力のMSEを示す．学習損失や新規10回のMSEとは異なる．\n\n表15　学習135行と3×3学習111行の重みなしMSE')
     appendix=appendix.replace('## 学習135行の重みなしMSE',
         '\\Needspace{14\\baselineskip}\n\n## 学習135行の重みなしMSE')
     appendix=appendix.replace('\\Needspace{16\\baselineskip}', '\\Needspace{22\\baselineskip}')
@@ -252,11 +252,11 @@ def build():
     reference_timing='''
 ## 以前の構成で取得した推論時間
 
-以下は読取専用配列と8条件を含む以前のプログラムで，保存9入力，10推論の準備後に100推論×5組を測定した参考値である．現在のRAM配列・単独条件の表5とは構成が異なるため，現在の速度短縮率へ混ぜない．
+以下は読取専用配列と8条件を含む以前のプログラムで，保存9入力，10推論の準備後に100推論×5組を測定した参考値である．現在のRAM配列・単独条件の表11とは構成が異なるため，現在の速度短縮率へ混ぜない．
 
 \\Needspace{11\\baselineskip}
 
-表6　読取専用配列を用いた実機推論時間の参考値（µs/推論）
+表12　読取専用配列を用いた実機推論時間の参考値（µs/推論）
 
 | H | Dense 平均±SD | CSR 平均±SD | 時間短縮率 |
 | --- | ---: | ---: | ---: |
@@ -313,6 +313,9 @@ def build():
     for key,value in replacements.items():report=report.replace('@@'+key+'@@',value)
     assert '@@' not in report and '。' not in report and '、' not in report
     assert 'RAM版' not in report and 'RAM配置版' not in report
+    tables=check_numbered_tables(report)
+    assert len(tables)==15
+    (OUT/'tables.json').write_text(json.dumps({'count':len(tables),'tables':tables},ensure_ascii=False,indent=2)+'\n')
     (OUT/'report.md').write_text(report)
     equation_count=write_equation_record(OUT/'equations.json',report);assert equation_count==17
     shutil.copyfile(HERE/'report_sources/header.tex',OUT/'header.tex')
@@ -352,8 +355,12 @@ def build():
         'all17_equations_explained_in_prose':explained,
         'report_paragraph_layout':paragraph_layout,
         'section_first_paragraph_indented':True,
-        'appendix_tables_numbered':[6,7,8,9],
+        'all_tables_numbered_and_captioned':True,'table_count':len(tables),
+        'table_numbering_record':'tables.json',
+        'appendix_tables_numbered':[12,13,14,15],
         'table6_used_in_results_discussion':True,
+        'reference_timing_table_number':12,
+        'reference_timing_table_used_in_results_discussion':True,
         'introduction_and_ending_have_no_subsections':True,
         'experiment_workflow_and_training_data_figures':method_figures,
         'threshold_selection_explanation_audit':selection_trace,
@@ -376,7 +383,7 @@ def build():
 
 [口頭説明用PDF](../explanation/oral_guide.pdf)は，使用プログラム・操作・記録方法・式・コード・結果を38項目で説明する39ページの資料です．本文にも式17個の計算目的と記号の意味，元ログの保存・検算方法を追記しました．
 
-色の読取は実機で9色×10回行い，全8条件のRGBと80MSEを取得済みです．表1・2と図7はこの実測結果を集計し，PCでの再計算を照合として残しています．モデル配列の容量手計算と全8条件のボード向けビルド結果も反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．[受領した実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度を確認し，同じHの両方式がそろわない時間も表5へ単独で掲載しています．表6は以前の構成の参考値です．
+色の読取は実機で9色×10回行い，全8条件のRGBと80MSEを取得済みです．表7・8と図7はこの実測結果を集計し，PCでの再計算を照合として残しています．モデル配列の容量手計算と全8条件のボード向けビルド結果も反映しました．DenseはH40が成功，H60・80・100がRAM容量・配置の問題でリンク失敗となりました．CSRは全4次元で成功しました．[全8条件の結果と元ログ](../target_builds/full8/README.md)を保存しています．[受領した実機ログ](../device_measurements/README.md)からRAM配置・出力一致・速度を確認し，同じHの両方式がそろわない時間も表11へ単独で掲載しています．表12は以前の構成の参考値です．
 
 教授から指定された60次元を実際に試し，DenseのRAM領域重複エラーをクリーンビルドでも再現しました．[元ログと結果](../target_builds/h60/README.md)を保持しています．CSRはコンパイル成功です．結果は今回のクラウド上の環境に対する確認であり，全ての環境で同じ搭載限界になるとは断定しません．
 

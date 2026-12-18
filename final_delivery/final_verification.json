@@ -1,10 +1,10 @@
 {
   "date_japan": "2026-12-11",
-  "source_commit": "28a52c0b47bd7e415f180fda402d99a7f3663109",
+  "source_commit": "688b79ad8970f53e4eeda27af873a557b319d94b",
   "report_pages": 22,
   "oral_guide_pages": 39,
   "separate_code_and_data_archives": true,
-  "restored_project_files_checked": 1334,
+  "restored_project_files_checked": 1335,
   "original_capture_records": 10,
   "original_mse_count": 80,
   "original_rgb_components": 2160,
@@ -65,11 +65,36 @@
   },
   "section_first_paragraph_indentation_checked_in_PDF_and_Word": true,
   "appendix_tables_numbered_and_captioned": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "table6_numerical_results_discussed_in_results_section": true,
+  "current_revision_no_scientific_record_changes": true,
+  "all_report_tables_numbered_and_captioned": true,
+  "table_count": 15,
+  "table_numbers_in_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
     6,
     7,
     8,
-    9
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
   ],
-  "table6_numerical_results_discussed_in_results_section": true,
-  "current_revision_no_scientific_record_changes": true
+  "table_caption_source": "ram_experiment_v11/report/tables.json",
+  "all_15_table_bodies_unchanged": true,
+  "table_references_updated_in_report_oral_guide_and_requirements": true,
+  "validation_MSE_table_number": 6,
+  "reference_timing_table_number": 12,
+  "reference_timing_table_discussed_in_results": true
 }
