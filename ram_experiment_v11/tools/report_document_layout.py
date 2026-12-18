@@ -1,0 +1,41 @@
+"""Indent report prose in Word while keeping captions, code and table cells aligned."""
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Pt
+
+
+def finish_paragraph_indents(path):
+    document = Document(path)
+    prose_styles = {'Normal', 'Body Text', 'First Paragraph'}
+    for name in ['Body Text', 'First Paragraph']:
+        if name in document.styles:
+            document.styles[name].paragraph_format.first_line_indent = Pt(10)
+    if 'Compact' in document.styles:
+        document.styles['Compact'].paragraph_format.first_line_indent = Pt(0)
+    count = 0
+    for paragraph in document.paragraphs:
+        if not paragraph.text.strip() or paragraph.style.name not in prose_styles:
+            continue
+        if paragraph.alignment == WD_ALIGN_PARAGRAPH.CENTER:
+            continue
+        properties = paragraph._p.pPr
+        if properties is not None and properties.numPr is not None:
+            continue
+        paragraph.paragraph_format.first_line_indent = Pt(10)
+        count += 1
+    cells = 0
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    paragraph.paragraph_format.first_line_indent = Pt(0)
+                    cells += 1
+    for section in document.sections:
+        for part in [section.header, section.footer]:
+            for paragraph in part.paragraphs:
+                paragraph.paragraph_format.first_line_indent = Pt(0)
+    document.save(path)
+    return {'first_line_indent_pt': 10, 'prose_paragraphs_indented': count,
+            'table_cell_paragraphs_with_zero_indent': cells,
+            'captions_and_cover_keep_center_alignment': True}

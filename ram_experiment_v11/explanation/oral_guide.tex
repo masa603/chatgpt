@@ -569,34 +569,34 @@ Smooth L1の \(\beta\) は損失の切替値，枝刈りの \(\tau\)
 
 \newpage
 
-\section{16　CSRとCOOの行情報の違い}\label{csrux3068cooux306eux884cux60c5ux5831ux306eux9055ux3044}
+\section{16　CSRとCOOの利点と採用理由}\label{csrux3068cooux306eux5229ux70b9ux3068ux63a1ux7528ux7406ux7531}
 
 \textbf{対応：レポート2.2，図3}
 
-\textbf{「CSRは行ごとの開始位置，COOは値ごとの行番号を保存します．」}
+\textbf{「PCで一度変換し，Arduinoで行単位の推論を繰り返すため，CSRを選びました．」}
 
 座標形式（Coordinate
-Format：COO）との違いを，同じ説明用行列で示す．番号は0から数える．
+Format：COO）とCSRは，同じ非ゼロ値を保存する．説明用の例では次のようになる．
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{        列0   列1  列2}
-\NormalTok{行0      0    0.5   0}
-\NormalTok{行1    {-}0.2    0   0.1}
-
+\NormalTok{行列 = [[0, 0.5, 0], [{-}0.2, 0, 0.1]]}
 \NormalTok{values  = [0.5, {-}0.2, 0.1]}
 \NormalTok{col\_idx = [1,    0,   2  ]}
-
 \NormalTok{CSR：row\_ptr = [0, 1, 3]}
 \NormalTok{COO：row\_ind = [0, 1, 1]}
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{本実装はCSR}であり，コード中の\texttt{row}が\texttt{row\_ptr}に相当する．行0は\texttt{values{[}0:1{]}}，行1は\texttt{values{[}1:3{]}}を使う．最後の3は終端である．
+CSRは行ごとの開始位置と終端を，COOは各値の行番号を持つ．実装の\texttt{row}は\texttt{row\_ptr}に相当する．
 
-COOの行番号は，3個の値が行0・行1・行1にあることを示す．CSRの行位置は行数＋1個，COOの行番号は非ゼロ値の数だけ保存する．
+\textbf{COOの利点}は，値と行・列番号を並べれば構築でき，要素を追加しやすい点である．
 
-両形式とも枝刈り後の同じ行列を表せる．今回の容量と推論コードはCSRについて評価した．
+\textbf{CSRの利点}は，行ごとの範囲を直接読み，積和を1個の累積値へ加算できる点である．行番号の繰返し保存も省ける．構築には個数集計と累積和が必要だが，今回はその処理をPC側で一度だけ行う．
+
+H60の同じ非ゼロ配置では，行・列番号8ビット，CSRの行位置16ビットとすると，COOは7,338
+byte，CSRは6,449
+byteとなる．これは手計算であり，COOの実機速度は比較していない．
 
 \newpage
 

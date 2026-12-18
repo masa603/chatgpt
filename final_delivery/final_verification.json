@@ -1,10 +1,10 @@
 {
   "date_japan": "2026-12-11",
-  "source_commit": "aa21bc2421d61fba51e57cd139ca0cb26b646a69",
-  "report_pages": 21,
+  "source_commit": "28a52c0b47bd7e415f180fda402d99a7f3663109",
+  "report_pages": 22,
   "oral_guide_pages": 39,
   "separate_code_and_data_archives": true,
-  "restored_project_files_checked": 1332,
+  "restored_project_files_checked": 1334,
   "original_capture_records": 10,
   "original_mse_count": 80,
   "original_rgb_components": 2160,
@@ -52,5 +52,24 @@
   "memory_units_disambiguated": true,
   "network_H_labels_clarified": true,
   "display_truncation_difference_explained": true,
-  "comprehensive_report_review_completed": true
+  "comprehensive_report_review_completed": true,
+  "CSR_and_COO_benefits_and_CSR_selection_reason_explained": true,
+  "CSR_COO_H60_capacity_example": {
+    "scope": "THEORETICAL_SAME_NONZERO_PATTERN_NOT_COO_DEVICE_MEASUREMENT",
+    "nonzero_weights": 1141,
+    "COO_bytes": 7338,
+    "CSR_bytes": 6449,
+    "difference_bytes": 889,
+    "COO_row_and_column_index_bits": 8,
+    "CSR_row_pointer_bits": 16
+  },
+  "section_first_paragraph_indentation_checked_in_PDF_and_Word": true,
+  "appendix_tables_numbered_and_captioned": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "table6_numerical_results_discussed_in_results_section": true,
+  "current_revision_no_scientific_record_changes": true
 }

@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from report_figures import create_method_figures
+from report_document_layout import finish_paragraph_indents
 from device_results import load_device_results,timing_condition_text,timing_table_rows,unpaired_timing_note
 
 HERE=Path(__file__).resolve().parents[1]
@@ -235,11 +236,20 @@ def build():
     appendix=appendix.replace('## 全10回の枝刈り＋CSR MSE','## 実機読取10回分の枝刈り＋CSR MSE')
     appendix=appendix.replace('使用コード・集計CSV・元ログと再計算手順は同梱READMEに，各ファイルのSHA-256（256-bit Secure Hash Algorithm）は `manifest.json` に示す．',
         '使用コード・PC再評価CSV・実機取得手順は同梱READMEに示す．SHA-256（256-bit Secure Hash Algorithm）で元モデルと出力ファイルを識別した．元の実測ログは採取時の記録として保持した．')
+    appendix=appendix.replace('## 実機読取10回分のDense MSE\n\n',
+        '## 実機読取10回分のDense MSE\n\n各回のDenseのMSEを表7に示す．\n\n表7　実機読取10回分のDense MSE\n\n')
+    appendix=appendix.replace('## 実機読取10回分の枝刈り＋CSR MSE\n\n',
+        '## 実機読取10回分の枝刈り＋CSR MSE\n\n各回の枝刈り＋CSRのMSEを表8に示す．\n\n表8　実機読取10回分の枝刈り＋CSR MSE\n\n')
+    appendix=appendix.replace('全行の重要度を等しくしたMSEを示す．学習損失や新規10回のMSEとは異なる．',
+        '表9に，全行の重要度を等しくした学習入力のMSEを示す．学習損失や新規10回のMSEとは異なる．\n\n表9　学習135行と3×3学習111行の重みなしMSE')
+    appendix=appendix.replace('## 学習135行の重みなしMSE',
+        '\\Needspace{14\\baselineskip}\n\n## 学習135行の重みなしMSE')
+    appendix=appendix.replace('\\Needspace{16\\baselineskip}', '\\Needspace{22\\baselineskip}')
     implementation=(HERE/'ram_probe_v11/ram_probe_v11.ino').read_text()
     csr=annotate(function(implementation,'void sparseLayer('))
     timer=annotate(function(implementation,'RAM_NOINLINE uint32_t timeGroup('))
     appendix+='\n## コメント付きコード\n\n### CSR層の推論\n\n```cpp\n'+csr+'\n```\n\n### 100推論の時間計測\n\n```cpp\n'+timer+'\n```\n'
-    appendix+='''
+    reference_timing='''
 ## 以前の構成で取得した推論時間
 
 以下は読取専用配列と8条件を含む以前のプログラムで，保存9入力，10推論の準備後に100推論×5組を測定した参考値である．現在のRAM配列・単独条件の表5とは構成が異なるため，現在の速度短縮率へ混ぜない．
@@ -252,6 +262,9 @@ def build():
 | --- | ---: | ---: | ---: |
 @@OLD_TIMING@@
 '''
+    appendix_title='# 付録：実機読取の各回MSEと使用コード\n\n'
+    assert appendix.startswith(appendix_title)
+    appendix=appendix_title+reference_timing+'\n'+appendix[len(appendix_title):]
     report+=bibliography+appendix
     paired=[]
     for h in device:
@@ -290,6 +303,11 @@ def build():
         'PAIRED':'\n'.join(paired),'PAYLOAD':'\n'.join(payload),'VALIDATION':'\n'.join(validation),
         'SELECTION_EXAMPLE':selection_example,'H60_PRECEDING_FAILURES':str(preceding_failures),
         'RAM_STATUS':'\n'.join(statuses),
+        'OLD_H60_DENSE_US':f"{float(device[60]['dense_mean_us']):.3f}",
+        'OLD_H60_CSR_US':f"{float(device[60]['csr_mean_us']):.3f}",
+        'OLD_H60_REDUCTION':f"{-float(device[60]['csr_time_change_percent']):.2f}",
+        'OLD_MIN_REDUCTION':f"{min(-float(v['csr_time_change_percent']) for v in device.values()):.2f}",
+        'OLD_MAX_REDUCTION':f"{max(-float(v['csr_time_change_percent']) for v in device.values()):.2f}",
         'OLD_TIMING':'\n'.join(f"| {h} | {float(d['dense_mean_us']):.3f} ± {float(d['dense_group_sample_stddev_us']):.4f} | {float(d['csr_mean_us']):.3f} ± {float(d['csr_group_sample_stddev_us']):.4f} | {-float(d['csr_time_change_percent']):.2f}% |" for h,d in device.items()),
     }
     for key,value in replacements.items():report=report.replace('@@'+key+'@@',value)
@@ -297,7 +315,7 @@ def build():
     assert 'RAM版' not in report and 'RAM配置版' not in report
     (OUT/'report.md').write_text(report)
     equation_count=write_equation_record(OUT/'equations.json',report);assert equation_count==17
-    shutil.copyfile(OLD/'header.tex',OUT/'header.tex')
+    shutil.copyfile(HERE/'report_sources/header.tex',OUT/'header.tex')
     common=['pandoc','report.md','--from=markdown-implicit_figures','--standalone','--number-sections','--resource-path=.',
         '--lua-filter='+str(LAYOUT/'caption_layout.lua'),'--lua-filter='+str(LAYOUT/'report_layout.lua'),
         '-V','mainfont=Noto Serif CJK JP','-V','sansfont=Noto Sans CJK JP','-V','monofont=Noto Sans Mono CJK JP',
@@ -308,6 +326,7 @@ def build():
         if result.returncode:raise RuntimeError(result.stderr)
         (OUT/('build_'+options[-1].split('.')[-1]+'.log')).write_text(result.stderr)
     finish_docx(OUT/'report.docx',equation_count)
+    paragraph_layout=finish_paragraph_indents(OUT/'report.docx')
     record={'date_japan':report_date,'role':'PHYSICAL_COLOUR_RESULTS_WITH_PC_CROSSCHECK_TARGET_BUILDS_AND_VERIFIED_DEVICE_TIMING',
         'physical_colour_readings_completed':True,'physical_colour_chart_captures':10,
         'physical_colour_conditions':[{'H':h,'format':fmt} for h in [40,60,80,100] for fmt in ['DENSE','CSR']],
@@ -331,6 +350,10 @@ def build():
         'additional_H50_physical_execution':'PASS_RECEIVED_DEVICE_LOG',
         'additional_H50_device_measurement':h50_run,
         'all17_equations_explained_in_prose':explained,
+        'report_paragraph_layout':paragraph_layout,
+        'section_first_paragraph_indented':True,
+        'appendix_tables_numbered':[6,7,8,9],
+        'table6_used_in_results_discussion':True,
         'introduction_and_ending_have_no_subsections':True,
         'experiment_workflow_and_training_data_figures':method_figures,
         'threshold_selection_explanation_audit':selection_trace,
